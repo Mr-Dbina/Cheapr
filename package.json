@@ -1,0 +1,12 @@
+{
+  "name": "cheapr",
+  "version": "1.0.0",
+  "directories": {
+    "doc": "docs"
+  },
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "playwright": "^1.66.0"
+  }
+}
