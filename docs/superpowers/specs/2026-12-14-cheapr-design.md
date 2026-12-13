@@ -25,7 +25,7 @@ Cheapr compares prices for an item plus brand in the Philippines. Today there is
 | Scraper | Playwright worker on the user's PC | Worked in the test. Cloud hosting is untested |
 | Shopee | Apify actor, 20 results per search | Replaceable behind the same adapter |
 | Matching | Plain TypeScript rules | Only about 40 listings per search, so `pg_trgm` is not needed |
-| AI in the app | Claude Haiku 5.5 (`claude-haiku-5-5`), unclear pairs only | $0.10 in / $0.50 out per 1M tokens. Added only if rules miss the 90% target |
+| AI in the app (chosen by the user) | Groq, `openai/gpt-oss-120b`, unclear pairs only | JSON schema output. Free plan: 30 requests/min, 1,000/day, 200K tokens/day. Paid: $0.33 in / $0.71 out per 1M tokens. Added only if rules miss the 90% target |
 | AI for building | Claude Code | Already in use |
 
 ## Approaches considered
