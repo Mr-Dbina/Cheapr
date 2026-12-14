@@ -1,5 +1,13 @@
 # Cheapr: design and first steps
 
+> **Change, 2026-12-14 (user decision):** use only Playwright + Crawlee (TypeScript) for now. No paid scraper.
+> Shopee showed a login page to Playwright and to Crawlee, so v1 has Lazada only, behind an adapter so other sources can be added.
+> A second source is still undecided. This note overrides any Shopee or Apify text below, including the Shopee pass marks.
+>
+> **Lazada coverage result:** 25 of 30 searches had 10+ relevant listings (pass mark 24), 0 blocks, LazMall mark present.
+> Price spot check still to do. Groq graded relevance and accepted some likely fakes, so 25 is probably generous.
+> Outside LazMall, a price far below the usual price gets a warning and never wins "Cheapest".
+
 ## Context
 Cheapr compares prices for an item plus brand in the Philippines. Today there is a logo, a hero page mock with fake data, a handoff document and an empty project folder. The tech, AI and data source were undecided.
 
@@ -14,7 +22,7 @@ Cheapr compares prices for an item plus brand in the Philippines. Today there is
 - Listed price of one Shopee scraper covering PH: $2 per 1,000 results. Not yet tested.
 
 ## Decisions
-**Chosen by the user:** live search with saved results, no affiliate program in v1, free Playwright scraper for Lazada, paid scraper for Shopee only.
+**Chosen by the user:** live search with saved results, no affiliate program in v1, free Playwright + Crawlee scraper, no paid scraper for now.
 
 **Proposed here; approving this plan accepts them:**
 
@@ -22,8 +30,7 @@ Cheapr compares prices for an item plus brand in the Philippines. Today there is
 |---|---|---|
 | Web app | Next.js + Tailwind, TypeScript, on Vercel | One codebase. NestJS is not needed |
 | Database, login | Supabase (Postgres, Google login) | Also stores saved results and the job queue, so no Redis or BullMQ |
-| Scraper | Playwright worker on the user's PC | Worked in the test. Cloud hosting is untested |
-| Shopee | Apify actor, 20 results per search | Replaceable behind the same adapter |
+| Scraper | Playwright + Crawlee worker on the user's PC | Worked in the test. Cloud hosting is untested |
 | Matching | Plain TypeScript rules | Only about 40 listings per search, so `pg_trgm` is not needed |
 | AI in the app (chosen by the user) | Groq, `openai/gpt-oss-120b`, unclear pairs only | JSON schema output. Free plan: 30 requests/min, 1,000/day, 200K tokens/day. Paid: $0.33 in / $0.71 out per 1M tokens. Added only if rules miss the 90% target |
 | AI for building | Claude Code | Already in use |
@@ -38,8 +45,7 @@ Cheapr compares prices for an item plus brand in the Philippines. Today there is
 Browser -> Next.js (Vercel) -> Supabase: searches, listings
                                   ^
                  worker on PC polls for pending searches
-                   |-- Lazada adapter (Playwright, free)
-                   |-- Shopee adapter (Apify, paid)
+                   |-- Lazada adapter (Playwright + Crawlee)
 ```
 1. A saved result under 6 hours old is shown at once, at no cost.
 2. Otherwise an invited user's search becomes a `pending` row. The worker runs both adapters, normalizes them to one `Listing` shape, and saves them.
@@ -48,13 +54,12 @@ Browser -> Next.js (Vercel) -> Supabase: searches, listings
 
 **Rules**
 - Only emails on an invite list can start a new search. Visitors see saved searches only. The server and database policies enforce this, not just the button.
-- A monthly Shopee search cap is checked before each paid call. A spending limit is also set in Apify.
 - "Official stores only" is on by default. A listing is official only if the platform marks it so.
 - Rank by item price and label it "shipping not included". The mock's "shipping included" copy must change.
 - Matching requires the same brand, and the same style code when present. When unsure, do not match.
 - The Lazada scraper runs one search at a time and stops if it meets a login page or CAPTCHA. It never tries to bypass one, and never uses a personal account.
 
-**Not in v1:** affiliate links, TikTok Shop, shipping totals, vouchers, price alerts, price-history screen, wishlists, browser extension, landing page.
+**Not in v1:** Shopee, affiliate links, TikTok Shop, shipping totals, vouchers, price alerts, price-history screen, wishlists, browser extension, landing page.
 
 ## Steps after approval
 1. **Set up the project record.** In `C:\Projects\Cheapr`: run `git init`, delete `.playwright-mcp`, and add `.gitignore`. Copy the mock to `docs/hero-mock.html` and the untouched template to `BLUEPRINT_TEMPLATE.md`. Save this design to `docs/superpowers/specs/2026-12-14-cheapr-design.md` and commit.
