@@ -1,8 +1,8 @@
 # Cheapr: design and first steps
 
 > **Change, 2026-12-14 (user decision):** use only Playwright + Crawlee (TypeScript) for now. No paid scraper.
-> Shopee showed a login page to Playwright and to Crawlee, so v1 has Lazada only, behind an adapter so other sources can be added.
-> A second source is still undecided. This note overrides any Shopee or Apify text below, including the Shopee pass marks.
+> Shopee showed a login page to Playwright and to Crawlee, so it is not in v1.
+> **v1 scope (user decision):** gadgets only, from Lazada, Datablitz, PCWorx, DynaQuest, Digital Walker and Beyond the Box. This note overrides any Shopee or Apify text below, including the Shopee pass marks.
 >
 > **Lazada coverage result:** 25 of 30 searches had 10+ relevant listings (pass mark 24), 0 blocks, LazMall mark present.
 > Price spot check still to do. Groq graded relevance and accepted some likely fakes, so 25 is probably generous.
