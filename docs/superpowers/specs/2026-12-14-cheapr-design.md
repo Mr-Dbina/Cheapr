@@ -15,6 +15,12 @@
 > - Not settled: BeautyMNL, ShopSM, Robinsons Dept. Store, GoRobinsons, VillMan, Colourette, Savers, Sole Academy.
 > Outside LazMall, a price far below the usual price gets a warning and never wins "Cheapest".
 
+> **Shopify connector, 2026-12-14** (branch `feat/shopify-connector`): five stores are searched live through `/search/suggest.json`.
+> Do not merge to `main` until these are closed (tracked in `docs/TRACKER.md`):
+> 1. Search is not invite-only yet. There is no login, so anyone could trigger store requests.
+> 2. The rate limit and the cache are per serverless instance, not shared.
+> 3. Not checked yet: 10 prices against the live product pages, and whether the stores accept requests from Vercel's servers.
+
 ## Context
 Cheapr compares prices for an item plus brand in the Philippines. Today there is a logo, a hero page mock with fake data, a handoff document and an empty project folder. The tech, AI and data source were undecided.
 
