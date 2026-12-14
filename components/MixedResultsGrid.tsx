@@ -1,28 +1,30 @@
 import { formatPeso } from '@/lib/format'
 import type { RankedListing } from '@/lib/rank'
+import { STORES } from '@/lib/stores'
 import { ListingTags } from './ListingTags'
+import { ProductIcon } from './ProductIcon'
 import { StoreBadge } from './StoreBadge'
 
+// These are different products, so nothing here is called "cheapest".
 export function MixedResultsGrid({ listings }: { listings: RankedListing[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-3.5 lg:grid-cols-4">
+    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {listings.map(l => (
         <li key={l.id}>
           <a
             href={l.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-full flex-col gap-1.5 rounded-2xl border border-line bg-surface p-3 hover:border-accent"
+            className="flex h-full flex-col gap-2 rounded-2xl border border-line bg-surface p-3 transition-colors hover:border-accent"
           >
-            <div aria-hidden className="grid h-28 place-items-center rounded-xl bg-surface-2 text-4xl">{l.emoji}</div>
-            <div className="flex flex-wrap items-center gap-1.5">
-              <StoreBadge store={l.store} />
-              {/* These are different products, so "Cheapest" would mislead here. */}
-              <ListingTags listing={{ ...l, cheapest: false }} />
+            <div className="grid h-28 place-items-center rounded-lg bg-surface-2 text-muted">
+              <ProductIcon kind={l.kind} className="size-10" />
             </div>
-            <h2 className="text-sm leading-snug font-semibold break-words">{l.title}</h2>
-            <p className="text-xs text-muted">{l.seller}</p>
-            <p className="mt-auto text-lg font-extrabold tabular-nums">{formatPeso(l.price)}</p>
+            <h2 className="text-sm leading-snug font-medium break-words">{l.title}</h2>
+            <p className="text-xl font-semibold tabular-nums">{formatPeso(l.price)}</p>
+            <StoreBadge store={l.store} />
+            {l.seller !== STORES[l.store].name && <p className="text-sm break-words text-muted">{l.seller}</p>}
+            <div className="flex flex-wrap gap-1 empty:hidden"><ListingTags listing={l} /></div>
             <span className="sr-only">Opens in a new tab</span>
           </a>
         </li>

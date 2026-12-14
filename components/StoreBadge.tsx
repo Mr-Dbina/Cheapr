@@ -4,7 +4,8 @@ import type { StoreId } from '@/lib/types'
 export function StoreBadge({ store }: { store: StoreId }) {
   const { name, color } = STORES[store]
   return (
-    <span style={{ backgroundColor: color }} className="inline-block rounded-[7px] px-2.5 py-0.5 text-xs font-bold whitespace-nowrap text-white">
+    <span className="inline-flex items-center gap-2 text-sm font-medium">
+      <span aria-hidden style={{ backgroundColor: color }} className="size-2.5 flex-none rounded-[3px] ring-1 ring-text/20" />
       {name}
     </span>
   )

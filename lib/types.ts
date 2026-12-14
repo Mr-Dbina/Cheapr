@@ -1,5 +1,7 @@
 export type StoreId = 'lazada' | 'datablitz' | 'pcworx' | 'dynaquest' | 'digitalwalker' | 'beyondthebox'
 
+export type ProductKind = 'mouse' | 'keyboard' | 'gpu' | 'audio' | 'battery' | 'other'
+
 export interface Listing {
   id: string
   store: StoreId
@@ -10,8 +12,8 @@ export interface Listing {
   /** Sold by the retailer itself, or carrying Lazada's LazMall mark. */
   official: boolean
   url: string
-  /** Placeholder picture until listings have real images. */
-  emoji: string
+  /** Picks the placeholder icon until listings have real images. */
+  kind: ProductKind
 }
 
 export interface ProductCluster {

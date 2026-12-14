@@ -9,10 +9,8 @@
   --muted: #5d6472;
   --line: #dde1e8;
   --accent: #c2410c;
-  --accent-soft: #ffeee8;
+  --accent-ink: #fff;
   --ok: #15803d;
-  --ok-soft: #dcfce7;
-  --ok-ink: #fff;
   --warn: #92400e;
   --wordmark: #0b1437;
 }
@@ -26,10 +24,8 @@
     --muted: #9aa3b2;
     --line: #262c3b;
     --accent: #ff6a3d;
-    --accent-soft: #2a1510;
+    --accent-ink: #1a0a04;
     --ok: #22c55e;
-    --ok-soft: #0f2a1b;
-    --ok-ink: #04130a;
     --warn: #f59e0b;
     --wordmark: #eef1f6;
   }
@@ -43,15 +39,10 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
   --color-ok: var(--ok);
-  --color-ok-soft: var(--ok-soft);
-  --color-ok-ink: var(--ok-ink);
   --color-warn: var(--warn);
   --color-wordmark: var(--wordmark);
-  --background-image-brand: linear-gradient(135deg, #ff9a00, #ff2d6f 55%, #7b1fe0);
-  /* Darker end of the brand gradient: white text on the orange end is unreadable. */
-  --background-image-brand-button: linear-gradient(135deg, #d81b60, #7b1fe0);
   --background-image-wordmark-r: linear-gradient(160deg, #ff8a00, #ff3d12);
 }
 

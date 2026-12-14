@@ -16,7 +16,7 @@ export function SearchResults({ result }: { result: SearchResult }) {
   if (!all.length) {
     return (
       <div className="py-14 text-center">
-        <h1 className="text-lg font-bold break-words">No sample products for “{result.query}”</h1>
+        <h1 className="text-xl font-semibold break-words">No sample products for “{result.query}”</h1>
         <p className="mt-1 text-muted">This preview only has a few gadgets.</p>
         <ExampleChips />
       </div>
@@ -26,13 +26,13 @@ export function SearchResults({ result }: { result: SearchResult }) {
   const stores = new Set(listings.map(l => l.store)).size
   return (
     <section>
-      <div className="my-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <div className="min-w-0">
-          <h1 className="text-lg font-bold break-words">Results for “{result.query}”</h1>
+          <h1 className="text-2xl font-semibold tracking-tight break-words">Results for “{result.query}”</h1>
           <p aria-live="polite" className="text-sm text-muted">
             {result.mode === 'matched'
-              ? `${listings.length} prices from ${stores} stores for the same product`
-              : `${listings.length} products. Add a brand and model to compare one product.`}
+              ? `${listings.length} ${listings.length === 1 ? 'price' : 'prices'} from ${stores} ${stores === 1 ? 'store' : 'stores'}, shipping not included`
+              : `${listings.length} ${listings.length === 1 ? 'product' : 'products'}, shipping not included. Add a brand and model to compare one product.`}
           </p>
         </div>
         <OfficialOnlyToggle checked={officialOnly} onChange={setOfficialOnly} />

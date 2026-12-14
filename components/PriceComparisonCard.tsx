@@ -2,44 +2,76 @@ import { formatPeso } from '@/lib/format'
 import type { RankedListing } from '@/lib/rank'
 import { STORES } from '@/lib/stores'
 import { ListingTags } from './ListingTags'
+import { ProductIcon } from './ProductIcon'
 import { StoreBadge } from './StoreBadge'
 
+/** `listings` comes from rankListings and is not empty, so the first one is the cheapest. */
 export function PriceComparisonCard({ name, listings }: { name: string; listings: RankedListing[] }) {
+  const [best, ...others] = listings
+  // A price that looks fake must not affect the savings shown.
+  const saving = Math.max(...listings.filter(l => !l.tooLow).map(l => l.price)) - best.price
+
   return (
-    <article className="overflow-hidden rounded-2xl border border-line bg-surface">
-      <header className="flex items-center gap-3.5 p-4.5">
-        <div aria-hidden className="grid size-16 flex-none place-items-center rounded-xl bg-surface-2 text-3xl">{listings[0]?.emoji}</div>
-        <div className="min-w-0">
-          <h2 className="text-lg leading-snug font-bold break-words">{name}</h2>
-          <p className="text-sm text-muted">Item prices only, shipping not included</p>
+    <div className="grid items-start gap-4 md:grid-cols-[320px_1fr] lg:grid-cols-[360px_1fr]">
+      <article className="rounded-2xl border border-line bg-surface p-5">
+        <div className="flex items-center gap-4">
+          <div className="grid size-14 flex-none place-items-center rounded-xl bg-surface-2 text-muted">
+            <ProductIcon kind={best.kind} className="size-7" />
+          </div>
+          <h2 className="min-w-0 leading-snug font-medium break-words">{name}</h2>
         </div>
-      </header>
-      <ul>
-        {listings.map(l => (
-          <li
-            key={l.id}
-            className={`grid grid-cols-[1fr_auto] items-center gap-x-3.5 gap-y-2 border-t border-line px-4.5 py-3.5 sm:grid-cols-[130px_1fr_auto_auto] ${l.cheapest ? 'bg-ok-soft' : ''}`}
-          >
-            <div><StoreBadge store={l.store} /></div>
-            <div className="col-start-1 flex min-w-0 flex-wrap items-center gap-1.5 text-sm sm:col-start-2">
-              <span className="font-semibold break-words">{l.seller}</span>
-              <ListingTags listing={l} />
-            </div>
-            <div className="col-start-2 row-span-2 row-start-1 text-right text-xl font-extrabold tabular-nums sm:col-start-3 sm:row-span-1">
-              {formatPeso(l.price)}
-            </div>
-            <a
-              href={l.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Go to ${STORES[l.store].name}, ${l.seller} (opens in a new tab)`}
-              className={`col-span-2 inline-flex min-h-11 items-center justify-center rounded-[10px] px-3.5 text-sm font-semibold sm:col-span-1 sm:col-start-4 sm:row-start-1 ${l.cheapest ? 'bg-brand-button text-white' : 'border border-line bg-surface hover:border-accent'}`}
-            >
-              Go to store
-            </a>
-          </li>
-        ))}
-      </ul>
-    </article>
+        <p className="mt-6 text-sm text-muted">Cheapest price</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">{formatPeso(best.price)}</p>
+        {saving > 0 && <p className="mt-2 text-sm font-medium text-ok">{formatPeso(saving)} less than the highest price here</p>}
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <StoreBadge store={best.store} />
+          <Seller listing={best} />
+          <ListingTags listing={best} />
+        </div>
+        <StoreLink listing={best} className="mt-4 w-full bg-accent text-accent-ink hover:opacity-90" />
+      </article>
+
+      {others.length > 0 && (
+        <section aria-labelledby="others" className="rounded-2xl border border-line bg-surface">
+          <h2 id="others" className="px-5 pt-5 pb-3 font-medium">Other prices</h2>
+          <ul>
+            {others.map(l => (
+              <li key={l.id} className="flex items-center gap-3 border-t border-line px-5 py-3 sm:gap-5">
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
+                  <StoreBadge store={l.store} />
+                  <Seller listing={l} />
+                  <div className="flex flex-wrap gap-1 empty:hidden"><ListingTags listing={l} /></div>
+                </div>
+                <div className="text-right tabular-nums">
+                  <p className="text-lg font-semibold">{formatPeso(l.price)}</p>
+                  {!l.tooLow && l.price > best.price && <p className="text-sm text-muted">{formatPeso(l.price - best.price)} more</p>}
+                </div>
+                <StoreLink listing={l} className="border border-line hover:border-accent" />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  )
+}
+
+/** Shown only when it adds something: a store selling its own stock would repeat its name. */
+function Seller({ listing }: { listing: RankedListing }) {
+  if (listing.seller === STORES[listing.store].name) return null
+  return <span className="max-w-full text-sm break-words text-muted">{listing.seller}</span>
+}
+
+function StoreLink({ listing, className }: { listing: RankedListing; className: string }) {
+  return (
+    <a
+      href={listing.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Go to store: ${STORES[listing.store].name}, ${listing.seller} (opens in a new tab)`}
+      className={`inline-flex min-h-11 flex-none items-center justify-center rounded-[10px] px-4 text-sm font-medium transition ${className}`}
+    >
+      Go to store
+    </a>
   )
 }

@@ -21,7 +21,7 @@ export default async function SearchPage({ searchParams }: Props) {
   if (!query) redirect('/')
   const result = await searchMock(query)
   return (
-    <div className="pt-3 pb-12">
+    <div className="pt-2 pb-16">
       <SearchBar key={query} defaultValue={query} />
       <SearchResults result={result} />
     </div>
