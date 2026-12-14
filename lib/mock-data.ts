@@ -1,9 +1,9 @@
 import { STORES } from './stores.ts'
 import type { Listing, ProductKind, SearchResult, StoreId } from './types'
 
-// Sample data only. Replace searchMock with the real search; components depend on SearchResult alone.
+// Sample data only. search.ts uses it for the Lazada rows until Lazada has a connector.
 
-const BRANDS = [
+export const BRANDS = [
   'Logitech', 'Keychron', 'Royal Kludge', 'Razer', 'Anker', 'JBL', 'Sony', 'Samsung', 'Xiaomi',
   'Nvidia', 'ASUS', 'Gigabyte', 'MSI', 'SanDisk', 'TP-Link',
 ]

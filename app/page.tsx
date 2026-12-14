@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <>
       <section className="pt-12 pb-12 text-center sm:pt-20 sm:pb-16">
-        <p className="text-sm text-muted">Preview with sample data</p>
+        <p className="text-sm text-muted">Preview: Lazada prices are sample data</p>
         <h1 className="mx-auto mt-4 mb-4 max-w-[780px] text-[clamp(2.25rem,6.5vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-balance">
           Stop overpaying. Find the <span className="text-accent">cheapest</span> gadget price
         </h1>

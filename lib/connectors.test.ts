@@ -1,0 +1,141 @@
+import assert from 'node:assert/strict'
+import { afterEach, mock, test } from 'node:test'
+import { createSearchAll } from './connectors/index.ts'
+import { lowestVariant, parseSuggest, shopifyConnector } from './connectors/shopify.ts'
+import type { Connector, Listing as StoreListing } from './connectors/types.ts'
+import { rankListings } from './rank.ts'
+import { sameProduct, toResult } from './search.ts'
+import type { Listing } from './types.ts'
+
+const STORE = { storeId: 'pcworx', origin: 'https://pcworx.ph', notBrands: ['My Store'] } as const
+const CHECKED = '2026-12-14T00:00:00.000Z'
+const store = { ...STORE, notBrands: [...STORE.notBrands] }
+
+const product = (over: Record<string, unknown> = {}) => ({
+  title: 'Logitech G304', url: '/products/g304?_pos=1', available: true, vendor: 'Logitech',
+  price: '1599.00', price_min: '1599.00', price_max: '1599.00', image: 'https://cdn.shopify.com/a.jpg', ...over,
+})
+const suggest = (...products: unknown[]) => ({ resources: { results: { products } } })
+const item = (over: Partial<StoreListing> = {}): StoreListing => ({
+  storeId: 'pcworx', title: 'Logitech G304', brand: null, model: null, variantTitle: null, url: `https://pcworx.ph/${over.title ?? 'g304'}`,
+  price: 1000, currency: 'PHP', inStock: true, official: true, lastChecked: CHECKED, ...over,
+})
+const fake = (storeId: Connector['storeId'], search: Connector['search']): Connector => ({ storeId, search })
+const reply = (body: unknown, init: ResponseInit = {}) =>
+  new Response(JSON.stringify(body), { headers: { 'content-language': 'en-PH' }, ...init })
+
+mock.method(console, 'warn', () => {})
+afterEach(() => { mock.restoreAll(); mock.method(console, 'warn', () => {}) })
+
+test('a product becomes a listing, and missing fields are null', () => {
+  const [{ listing }] = parseSuggest(suggest(product({ vendor: 'My Store', image: null, available: false })), store, CHECKED)
+  assert.deepEqual(listing, {
+    storeId: 'pcworx', title: 'Logitech G304', brand: null, model: null, variantTitle: null, url: 'https://pcworx.ph/products/g304',
+    imageUrl: undefined, price: 1599, currency: 'PHP', inStock: false, official: true, lastChecked: CHECKED,
+  })
+})
+
+test('zero prices are dropped, repeated links are merged, no results is fine', () => {
+  const rows = parseSuggest(suggest(product(), product({ url: '/products/g304?_pos=2' }), product({ url: '/products/free', price_min: '0.00' })), store, CHECKED)
+  assert.equal(rows.length, 1)
+  assert.deepEqual(parseSuggest(suggest(), store, CHECKED), [])
+})
+
+test('a changed response or a link to another site is an error, not a crash', () => {
+  for (const body of [null, [], {}, suggest('x'), suggest(product({ title: 5 })), suggest(product({ available: undefined })), suggest(product({ url: 'https://evil.example/x' }))]) {
+    assert.throws(() => parseSuggest(body, store, CHECKED), /unexpected response/)
+  }
+})
+
+test('the lowest variant is one you can buy, if there is any', () => {
+  const black = { title: 'Black', price: 90000, available: false }
+  const white = { title: 'White', price: 120050, available: true }
+  assert.deepEqual(lowestVariant({ variants: [black, white] }), { price: 1200.5, variantTitle: 'White' })
+  assert.deepEqual(lowestVariant({ variants: [black] }), { price: 900, variantTitle: 'Black' })
+  assert.equal(lowestVariant({}), null)
+})
+
+test('a price range asks for the variant, and survives when that fails', async () => {
+  const ranged = suggest(product({ price_max: '2000.00' }))
+  for (const [variant, title] of [[reply({ variants: [{ title: 'White', price: 159900, available: true }] }), 'White'], [reply({}, { status: 500 }), null]] as const) {
+    const answers = [reply(ranged), variant]
+    const calls = mock.method(globalThis, 'fetch', async () => answers.shift()!)
+    const [row] = await shopifyConnector(store, 0).search('g304', AbortSignal.timeout(1000))
+    assert.equal(calls.mock.callCount(), 2)
+    assert.deepEqual([row.price, row.variantTitle], [1599, title])
+  }
+})
+
+test('http errors and a non-PH storefront fail the store', async () => {
+  mock.method(globalThis, 'fetch', async () => reply({}, { status: 429 }))
+  await assert.rejects(shopifyConnector(store, 0).search('g304', AbortSignal.timeout(1000)), /http 429/)
+  mock.method(globalThis, 'fetch', async () => reply(suggest(product()), { headers: { 'content-language': 'en-US' } }))
+  await assert.rejects(shopifyConnector(store, 0).search('g304', AbortSignal.timeout(1000)), /PH storefront/)
+})
+
+test('requests to one store are spaced out', async () => {
+  const times: number[] = []
+  mock.method(globalThis, 'fetch', async () => { times.push(performance.now()); return reply(suggest()) })
+  const c = shopifyConnector(store, 100)
+  await Promise.all(['a', 'b', 'c'].map(q => c.search(q, AbortSignal.timeout(1000))))
+  assert.ok(times[1] - times[0] > 80 && times[2] - times[1] > 80, times.join())
+})
+
+test('a hanging store times out, a broken one is reported, the others still answer', async () => {
+  const searchAll = createSearchAll([
+    fake('datablitz', async () => [item({ storeId: 'datablitz' })]),
+    fake('pcworx', () => new Promise(() => {})),
+    fake('dynaquest', async () => { throw new Error('http 503') }),
+  ], 50)
+  // AbortSignal.timeout does not keep the process alive by itself.
+  const alive = setTimeout(() => {}, 1000)
+  const { listings, errors } = await searchAll('g304')
+  clearTimeout(alive)
+  assert.deepEqual(listings.map(l => l.storeId), ['datablitz'])
+  assert.deepEqual(errors, [{ storeId: 'pcworx', reason: 'timeout' }, { storeId: 'dynaquest', reason: 'http 503' }])
+})
+
+test('answers are cached, failures are not, and bad queries send nothing', async () => {
+  let good = 0, bad = 0
+  const searchAll = createSearchAll([
+    fake('datablitz', async () => { good++; return [] }),
+    fake('pcworx', async () => { bad++; throw new Error('down') }),
+  ])
+  await assert.rejects(searchAll('   '), RangeError)
+  await assert.rejects(searchAll('x'.repeat(81)), RangeError)
+  assert.deepEqual([good, bad], [0, 0])
+  await searchAll('G304')
+  await searchAll(' g304 ')
+  assert.deepEqual([good, bad], [1, 2])
+})
+
+test('only the searched product is matched', () => {
+  const names = (q: string, ...titles: string[]) => sameProduct(q, titles.map(title => item({ title }))).map(l => l.title)
+  assert.deepEqual(names('logitech g304',
+    'Logitech G304 Lightspeed Wireless Mouse', 'Logitech G304 X Lightspeed', 'PULSAR Glass Skates For Logitech G304 / G305', 'Logitech G335 Headset',
+  ), ['Logitech G304 Lightspeed Wireless Mouse'])
+  assert.deepEqual(names('JBL Go 4', 'JBL Go 4 Ultra-Portable Speaker', 'JBL Go 4 DUO Ultra-Portable Speaker'), ['JBL Go 4 Ultra-Portable Speaker'])
+  assert.deepEqual(names('Keychron K2', 'Keychron K2 HE Keyboard'), [])
+  assert.deepEqual(names('Samsung 990 Pro', 'Samsung 990 Pro 1TB', 'Samsung 990 Pro 2TB'), [], 'sizes are different products')
+  assert.deepEqual(names('Anker 20000mAh', 'Anker Zolo 20000mAh'), [], 'a size is not a model')
+  assert.deepEqual(names('RTX 4060', 'MSI RTX 4060 Ventus'), [], 'no brand')
+})
+
+test('sold-out and sample prices are shown but never the cheapest', () => {
+  const lazada: Listing = { id: 'l', store: 'lazada', title: 'G304', seller: 'x', price: 100, official: true, url: 'x', kind: 'mouse' }
+  const r = toResult('logitech g304', {
+    listings: [item({ price: 500, inStock: false }), item({ storeId: 'datablitz', price: 1600 }), item({ storeId: 'datablitz', price: 1700 })],
+    errors: [{ storeId: 'dynaquest', reason: 'timeout' }],
+  }, [lazada])
+  assert.equal(r.mode, 'matched')
+  if (r.mode !== 'matched') return
+  assert.deepEqual(r.failed, ['dynaquest'])
+  const rows = rankListings(r.cluster.listings, true)
+  assert.deepEqual(rows.map(l => [l.store, l.cheapest]), [['datablitz', true], ['pcworx', false], ['lazada', false]])
+  assert.ok(rankListings(r.cluster.listings.slice(1), true).every(l => !l.cheapest))
+})
+
+test('unrelated products that stores add are removed', () => {
+  const r = toResult('wireless mouse', { listings: [item({ title: 'Aula Wireless Mouse' }), item({ title: 'Logitech Headset' })], errors: [] }, [])
+  assert.deepEqual(r.mode === 'mixed' && r.listings.map(l => l.title), ['Aula Wireless Mouse'])
+})

@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </header>
           <main className="flex-1">{children}</main>
           <footer className="border-t border-line py-6 text-center text-sm text-muted">
-            Cheapr preview. Prices are sample data, not real offers.
+            Cheapr preview. Lazada prices are sample data, not real offers.
           </footer>
         </div>
       </body>

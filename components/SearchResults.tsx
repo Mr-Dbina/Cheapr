@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { rankListings } from '@/lib/rank'
+import { STORES } from '@/lib/stores'
 import type { SearchResult } from '@/lib/types'
 import { ExampleChips } from './ExampleChips'
 import { MixedResultsGrid } from './MixedResultsGrid'
@@ -12,18 +13,24 @@ export function SearchResults({ result }: { result: SearchResult }) {
   const [officialOnly, setOfficialOnly] = useState(true)
   const all = result.mode === 'matched' ? result.cluster.listings : result.listings
   const listings = rankListings(all, officialOnly)
+  const missing = result.failed?.length
+    ? <p className="mt-1 text-sm text-warn">Could not check {result.failed.map(id => STORES[id].name).join(', ')}. Try again later.</p>
+    : null
 
   if (!all.length) {
     return (
       <div className="py-14 text-center">
-        <h1 className="text-xl font-semibold break-words">No sample products for “{result.query}”</h1>
-        <p className="mt-1 text-muted">This preview only has a few gadgets.</p>
+        <h1 className="text-xl font-semibold break-words">No products found for “{result.query}”</h1>
+        <p className="mt-1 text-muted">Check the spelling, or try a brand and model.</p>
+        {missing}
         <ExampleChips />
       </div>
     )
   }
 
-  const stores = new Set(listings.map(l => l.store)).size
+  // Sample rows are not prices we found.
+  const found = listings.filter(l => !l.sample)
+  const stores = new Set(found.map(l => l.store)).size
   return (
     <section>
       <div className="mt-8 mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -31,9 +38,10 @@ export function SearchResults({ result }: { result: SearchResult }) {
           <h1 className="text-2xl font-semibold tracking-tight break-words">Results for “{result.query}”</h1>
           <p aria-live="polite" className="text-sm text-muted">
             {result.mode === 'matched'
-              ? `${listings.length} ${listings.length === 1 ? 'price' : 'prices'} from ${stores} ${stores === 1 ? 'store' : 'stores'}, shipping not included`
-              : `${listings.length} ${listings.length === 1 ? 'product' : 'products'}, shipping not included. Add a brand and model to compare one product.`}
+              ? `${found.length} ${found.length === 1 ? 'price' : 'prices'} from ${stores} ${stores === 1 ? 'store' : 'stores'}, shipping not included`
+              : `${found.length} ${found.length === 1 ? 'product' : 'products'}, shipping not included. Add a brand and model to compare one product.`}
           </p>
+          {missing}
         </div>
         <OfficialOnlyToggle checked={officialOnly} onChange={setOfficialOnly} />
       </div>

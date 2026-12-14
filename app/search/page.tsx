@@ -2,8 +2,8 @@ import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
 import { SearchBar } from '@/components/SearchBar'
 import { SearchResults } from '@/components/SearchResults'
-import { searchMock } from '@/lib/mock-data'
 import { MAX_QUERY_LENGTH } from '@/lib/query'
+import { search } from '@/lib/search'
 
 type Props = { searchParams: Promise<{ q?: string | string[] }> }
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function SearchPage({ searchParams }: Props) {
   const query = await readQuery(searchParams)
   if (!query) redirect('/')
-  const result = await searchMock(query)
+  const result = await search(query)
   return (
     <div className="pt-2 pb-16">
       <SearchBar key={query} defaultValue={query} />
