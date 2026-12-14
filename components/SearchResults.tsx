@@ -1,0 +1,49 @@
+'use client'
+
+import { useState } from 'react'
+import { rankListings } from '@/lib/rank'
+import type { SearchResult } from '@/lib/types'
+import { ExampleChips } from './ExampleChips'
+import { MixedResultsGrid } from './MixedResultsGrid'
+import { OfficialOnlyToggle } from './OfficialOnlyToggle'
+import { PriceComparisonCard } from './PriceComparisonCard'
+
+export function SearchResults({ result }: { result: SearchResult }) {
+  const [officialOnly, setOfficialOnly] = useState(true)
+  const all = result.mode === 'matched' ? result.cluster.listings : result.listings
+  const listings = rankListings(all, officialOnly)
+
+  if (!all.length) {
+    return (
+      <div className="py-14 text-center">
+        <h1 className="text-lg font-bold break-words">No sample products for “{result.query}”</h1>
+        <p className="mt-1 text-muted">This preview only has a few gadgets.</p>
+        <ExampleChips />
+      </div>
+    )
+  }
+
+  const stores = new Set(listings.map(l => l.store)).size
+  return (
+    <section>
+      <div className="my-3.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <div className="min-w-0">
+          <h1 className="text-lg font-bold break-words">Results for “{result.query}”</h1>
+          <p aria-live="polite" className="text-sm text-muted">
+            {result.mode === 'matched'
+              ? `${listings.length} prices from ${stores} stores for the same product`
+              : `${listings.length} products. Add a brand and model to compare one product.`}
+          </p>
+        </div>
+        <OfficialOnlyToggle checked={officialOnly} onChange={setOfficialOnly} />
+      </div>
+      {!listings.length ? (
+        <p className="py-10 text-center text-muted">No official-store results. Turn off the filter to see all sellers.</p>
+      ) : result.mode === 'matched' ? (
+        <PriceComparisonCard name={result.cluster.name} listings={listings} />
+      ) : (
+        <MixedResultsGrid listings={listings} />
+      )}
+    </section>
+  )
+}
