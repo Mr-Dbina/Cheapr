@@ -6,6 +6,13 @@
 >
 > **Lazada coverage result:** 25 of 30 searches had 10+ relevant listings (pass mark 24), 0 blocks, LazMall mark present.
 > Price spot check still to do. Groq graded relevance and accepted some likely fakes, so 25 is probably generous.
+> **Site test, 2026-12-14** (one search each, robots.txt obeyed, no login or CAPTCHA bypass; scripts in `spike/sites*.ts`):
+> - Works: Lazada, AliExpress, Carousell, Nike, Wilcon, and 15 Shopify stores: Datablitz, PC Express, PCWorx, DynaQuest, Octagon,
+>   Power Mac Center, Beyond the Box, Digital Walker, Kimstore, Robinsons Appliances, Toby's, Titan 22, Rustan's, Penshoppe, Bench.
+>   The 12 of those checked for product overlap all answered `/search/suggest.json`, so one adapter can serve them.
+> - Login, CAPTCHA or refused: Shopee, TikTok Shop, Temu, Shein, Amazon, eBay, Galleon, H&M.
+> - robots.txt disallows search: Zalora, Watsons, Sephora, Uniqlo, Adidas, Decathlon, IKEA, Abenson, Anson's, SM Markets, LOOK, Miniso, Ubuy, Facebook.
+> - Not settled: BeautyMNL, ShopSM, Robinsons Dept. Store, GoRobinsons, VillMan, Colourette, Savers, Sole Academy.
 > Outside LazMall, a price far below the usual price gets a warning and never wins "Cheapest".
 
 ## Context
