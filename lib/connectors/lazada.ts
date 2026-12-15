@@ -1,6 +1,7 @@
 // Lazada PH through a real browser on this PC. Imports only Playwright and ./types, so the Supabase worker can copy it as is.
 import { setTimeout as sleep } from 'node:timers/promises'
-import { chromium, type Browser } from 'playwright'
+// Type only: Playwright itself loads on first use, so a host without it (Vercel) never loads it (it crashed /search there).
+import type { Browser } from 'playwright'
 import type { Connector, Listing } from './types'
 
 // Everything that depends on Lazada's page lives in this block: a layout change is fixed here.
@@ -90,7 +91,7 @@ const state = (g.__cheaprLazada ??= { queue: Promise.resolve(), nextStart: 0 })
 
 function browser(): Promise<Browser> {
   // Playwright closes it when the server process exits (handleSIGINT, SIGTERM and SIGHUP are on by default).
-  state.browser ??= chromium.launch({ channel: 'chrome', headless: false }).then(
+  state.browser ??= import('playwright').then(({ chromium }) => chromium.launch({ channel: 'chrome', headless: false })).then(
     b => { b.on('disconnected', () => { state.browser = undefined }); return b },
     e => { state.browser = undefined; throw e },
   )
