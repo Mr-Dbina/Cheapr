@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { judge, loadFixture, loadGrades, loadQueries, type MatchQuery, RESULTS_FILE } from '../spike/match-judge.ts'
+import { HOLDOUT_SET, judge, loadFixture, loadGrades, loadQueries, type MatchQuery, REGRESSION_SET, RESULTS_FILE } from '../spike/match-judge.ts'
 import type { Listing } from './connectors/types.ts'
 import { sameProduct, toResult } from './search.ts'
 
@@ -46,6 +46,26 @@ for (const [id, kept, rule] of [
 test('A8 q08: "sunsilk shampoo" names no model, so it is a mixed grid', () => {
   assert.deepEqual(groupOf('q08'), [])
   assert.equal(toResult('sunsilk shampoo', loadFixture('q08')!).mode, 'mixed')
+})
+
+// A8b: h01 and h02 were tuned on, so they are regression tests now, judged on their saved fixtures and grades.
+const regGrades = loadGrades(REGRESSION_SET)
+for (const [id, size, rule] of [
+  ['h01', 36, 'the WH-CH520 / WH-CH530 title (a hyphenated code is one token)'],
+  ['h02', 2, 'nothing it should keep: "Powerbank" counts as "power bank"'],
+] as const) {
+  const q = loadQueries(REGRESSION_SET).find(x => x.id === id)!
+  test(`A8b regression ${id} "${q.query}" passes, groups ${size} and drops ${rule}`, () => {
+    const f = loadFixture(id, REGRESSION_SET)!
+    const v = judge(q, f, regGrades)
+    assert.equal(v.status, 'pass', JSON.stringify(v))
+    assert.equal(sameProduct(q.query, f.listings).length, size)
+  })
+}
+test('A8b h03: an invalid hold-out (no store listed the HD9252) is a safe mixed grid on its saved fixture', () => {
+  const q = loadQueries(HOLDOUT_SET).find(x => x.id === 'h03')!
+  assert.equal(q.invalid, 'invalid hold-out: no store listed the product')
+  assert.equal(toResult(q.query, loadFixture('h03', HOLDOUT_SET)!).mode, 'mixed')
 })
 
 // The judge itself, on made-up rows (not fixtures).

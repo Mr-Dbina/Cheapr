@@ -5,7 +5,8 @@ import { sameProduct, toResult } from '../lib/search.ts'
 import type { StoreId } from '../lib/types.ts'
 
 export type Expect = 'grouped-one-product' | 'mixed-grid' | 'no-brand-grid'
-export interface MatchQuery { id: string; query: string; kind: string; why: string; expect: Expect; notes?: string }
+/** invalid: why a query cannot be judged ("no store listed the product"); it is reported, never scored. */
+export interface MatchQuery { id: string; query: string; kind: string; why: string; expect: Expect; notes?: string; invalid?: string }
 
 /** What one store did for one query. */
 export type StoreRun = { status: 'ok'; rows: number } | { status: 'empty' } | { status: 'failed' | 'blocked'; reason: string } | { status: 'skipped'; reason: string }
@@ -43,6 +44,11 @@ export interface QuerySet { tag: string; queries: string; count: number | null; 
 export const A7_SET: QuerySet = { tag: 'A7', queries: QUERIES_FILE, count: 20, fixtures: FIXTURES_DIR, grades: GRADES_FILE, results: RESULTS_FILE }
 export const HOLDOUT_SET: QuerySet = {
   tag: 'hold-out', queries: 'spike/holdout-queries.json', count: null, fixtures: `${FIXTURES_DIR}/holdout`, grades: 'spike/holdout-grades.json', results: 'spike/holdout-results.json',
+}
+/** Former hold-out queries the rules were tuned on in A8b (h01, h02): kept so later steps cannot break them. Not SM-1, not hold-out. */
+export const REGRESSION_SET: QuerySet = {
+  tag: 'regression', queries: 'spike/regression-queries.json', count: null, fixtures: `${FIXTURES_DIR}/regression`, grades: 'spike/regression-grades.json',
+  results: 'spike/regression-results.json',
 }
 
 /** Stops with the exact problem when the query file is not `count` entries with id, query, kind, why and expect. */

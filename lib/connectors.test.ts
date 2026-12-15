@@ -399,6 +399,12 @@ test('A8b (h02): a joined word must equal the searched pair, so other products s
   assert.deepEqual(titles('acme zoom 4 speaker', 'Acme ZOOM4 Speaker', 'Acme Zoom 4 Speaker'), ['Acme Zoom 4 Speaker'])
 })
 
+test('A8b (h03): when no title carries the searched model, nothing is grouped (a safe grid)', () => {
+  const listings = acme('Acme Air Fryer AF231 6.2L', 'Acme Air Fryer AF221 4.2L', 'Acme Analog Air Fryer 3.2L', 'Acme Air Fryer AF100 Black')
+  assert.deepEqual(sameProduct('acme af252 air fryer', listings), [])
+  assert.equal(toResult('acme af252 air fryer', { listings, errors: [] }).mode, 'mixed')
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))

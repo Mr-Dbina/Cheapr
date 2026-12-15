@@ -1,26 +1,11 @@
 [
   {
-    "id": "h01",
-    "query": "sony wh-ch520 headphones",
-    "kind": "hold-out",
-    "why": "A8 hold-out, audio: hyphenated model code; never used while tuning the A8 rules",
-    "expect": "grouped-one-product",
-    "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1."
-  },
-  {
-    "id": "h02",
-    "query": "anker 622 power bank",
-    "kind": "hold-out",
-    "why": "A8 hold-out, power: digits-only model code next to the brand; never used while tuning the A8 rules",
-    "expect": "grouped-one-product",
-    "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1."
-  },
-  {
     "id": "h03",
     "query": "philips hd9252 air fryer",
     "kind": "hold-out",
     "why": "A8 hold-out, small kitchen appliance: letters-and-digits model code; never used while tuning the A8 rules",
     "expect": "grouped-one-product",
-    "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1."
+    "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1.",
+    "invalid": "invalid hold-out: no store listed the product"
   }
 ]

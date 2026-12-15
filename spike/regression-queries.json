@@ -1,0 +1,18 @@
+[
+  {
+    "id": "h01",
+    "query": "sony wh-ch520 headphones",
+    "kind": "regression",
+    "why": "A8 hold-out, audio: hyphenated model code; never used while tuning the A8 rules",
+    "expect": "grouped-one-product",
+    "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1. A8 hold-out 0 / 3; tuned on in A8b (P-20), so moved to the regression set and no longer counted as hold-out."
+  },
+  {
+    "id": "h02",
+    "query": "anker 622 power bank",
+    "kind": "regression",
+    "why": "A8 hold-out, power: digits-only model code next to the brand; never used while tuning the A8 rules",
+    "expect": "grouped-one-product",
+    "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1. A8 hold-out 0 / 3; tuned on in A8b (P-20), so moved to the regression set and no longer counted as hold-out."
+  }
+]

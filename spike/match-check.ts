@@ -1,5 +1,6 @@
 // A7 match check (SM-1, FR-7, FR-9). Live: node spike/match-check.ts   Score saved fixtures only, no network: node spike/match-check.ts --score
-// Rerun some queries live and keep the rest of the run: --only q19   The A8 hold-out set (own files, never tuned on): --holdout
+// Rerun some queries live and keep the rest of the run: --only q19   The hold-out set (own files, never tuned on): --holdout
+// The A8b regression set (h01, h02, tuned on, own files): --regression
 // Live runs the queries one at a time through searchAll (Lazada's own queue keeps 4 s between searches) and saves each
 // query's rows to the set's fixture folder exactly as the stores returned them. A Lazada block stops the run, never retried.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -9,10 +10,10 @@ import { shopifyConnector } from '../lib/connectors/shopify.ts'
 import { SHOPIFY_STORES } from '../lib/connectors/stores.ts'
 import type { StoreId } from '../lib/types.ts'
 import {
-  A7_SET, type Fixture, fixturePath, HOLDOUT_SET, judge, loadFixture, loadGrades, loadQueries, SHOPIFY_IDS, SM1_IDS, type StoreRun,
+  A7_SET, type Fixture, fixturePath, HOLDOUT_SET, judge, REGRESSION_SET, loadFixture, loadGrades, loadQueries, SHOPIFY_IDS, SM1_IDS, type StoreRun,
 } from './match-judge.ts'
 
-const set = process.argv.includes('--holdout') ? HOLDOUT_SET : A7_SET
+const set = process.argv.includes('--holdout') ? HOLDOUT_SET : process.argv.includes('--regression') ? REGRESSION_SET : A7_SET
 const only = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1]?.split(',') : null
 const queries = loadQueries(set)
 const STORE_IDS: StoreId[] = ['lazada', ...SHOPIFY_STORES.map(s => s.storeId)]
@@ -99,6 +100,7 @@ const verdicts = queries.map(q => {
     id: q.id, query: q.query, expect: q.expect, tag: set.tag, sm1: set === A7_SET && SM1_IDS.includes(q.id), shopifyA9: set === A7_SET && SHOPIFY_IDS.includes(q.id),
     ...(run.notes?.[q.id] && { note: run.notes[q.id] }),
   }
+  if (q.invalid) return { ...base, status: q.invalid }
   const f = loadFixture(q.id, set)
   if (!f || run.notRun[q.id]) return { ...base, status: run.notRun[q.id] ?? 'not run (no fixture)' }
   const v = judge(q, f, grades)
@@ -121,7 +123,9 @@ const scores = set === A7_SET
     sm1: { formula: 'SM-1 = passes / judged, over q01-q06 and q19; too-few-rows and not-run queries are excluded', ...score(SM1_IDS) },
     all20: { formula: 'passes / judged, over all 20 queries (reported beside SM-1, not SM-1)', ...score(allIds) },
   }
-  : { holdout: { formula: 'hold-out = passes / judged, over the hold-out queries only; not part of SM-1', ...score(allIds) } }
+  : set === HOLDOUT_SET
+    ? { holdout: { formula: 'hold-out = passes / judged, over the hold-out queries only; invalid queries are excluded; not part of SM-1', ...score(allIds) } }
+    : { regression: { formula: 'regression = passes / judged, over h01 and h02 (tuned on in A8b); not SM-1, not hold-out', ...score(allIds) } }
 writeFileSync(set.results, JSON.stringify({ run, ...scores, verdicts }, null, 2) + '\n')
 
 console.log(`\n[${set.tag}] id   status  expect -> got`)
