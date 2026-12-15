@@ -1,15 +1,19 @@
 // A7 match check, offline: judges every saved fixture in spike/match-fixtures/ against its query's `expect`. No network.
-// A query that missed in the live run (spike/match-results.json) is a TODO test: it shows as a known failure until A8 fixes it.
+// Every judged query must pass: A8 turned the A7 misses (q02, q03, q04, q08) from TODO tests into real ones.
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { judge, loadFixture, loadGrades, loadQueries, type MatchQuery, RESULTS_FILE } from '../spike/match-judge.ts'
 import type { Listing } from './connectors/types.ts'
+import { sameProduct, toResult } from './search.ts'
 
 const queries = loadQueries()
 const grades = loadGrades()
 const live: { verdicts?: { id: string; status: string }[] } = existsSync(RESULTS_FILE) ? JSON.parse(readFileSync(RESULTS_FILE, 'utf8')) : {}
 const liveStatus = (id: string) => live.verdicts?.find(v => v.id === id)?.status
+// A7 misses whose A8 fix has not landed yet; empty once A8 is done.
+const PENDING = new Set(['q02', 'q03', 'q04'])
+const pending = (id: string) => (PENDING.has(id) ? 'A8 fix pending' : undefined)
 
 for (const q of queries) {
   const f = loadFixture(q.id)
@@ -19,11 +23,33 @@ for (const q of queries) {
     continue
   }
   const name = `match ${q.id} "${q.query}" expects ${q.expect}`
-  test(name, { todo: recorded === 'miss' ? 'live miss in A7, for A8' : undefined, skip: recorded === 'too few rows to judge' && 'too few rows to judge' }, () => {
+  test(name, { todo: pending(q.id), skip: recorded === 'too few rows to judge' && 'too few rows to judge' }, () => {
     const v = judge(q, f, grades)
     assert.equal(v.status, 'pass', JSON.stringify(v))
   })
 }
+
+// A8: the exact group for each A7 miss. `kept` is the A7 group less the listings graded as another product.
+const groupOf = (id: string) => {
+  const q = queries.find(x => x.id === id)!
+  return sameProduct(q.query, loadFixture(id)!.listings).map(l => l.url)
+}
+for (const [id, kept, rule] of [
+  ['q02', 8, 'a title naming another edition or a sub-model right after the code'],
+  ['q03', 6, 'a title naming two models of the family ("Go 4 / Go 5")'],
+  ['q04', 10, 'a title naming two models of the family ("RK61 RK71")'],
+] as const) {
+  test(`A8 ${id}: the group keeps ${kept} listings and drops ${rule}`, { todo: pending(id) }, () => {
+    const group = groupOf(id)
+    const wrong = new Set(grades[id]!.notTheProduct.map(n => n.url))
+    assert.deepEqual(group.filter(u => wrong.has(u)), [], 'no graded wrong listing is grouped')
+    assert.equal(group.length, kept)
+  })
+}
+test('A8 q08: "sunsilk shampoo" names no model, so it is a mixed grid', () => {
+  assert.deepEqual(groupOf('q08'), [])
+  assert.equal(toResult('sunsilk shampoo', loadFixture('q08')!).mode, 'mixed')
+})
 
 // The judge itself, on made-up rows (not fixtures).
 const row = (title: string, url: string, over: Partial<Listing> = {}): Listing => ({

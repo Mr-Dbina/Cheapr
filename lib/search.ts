@@ -29,6 +29,8 @@ const rawWordsOf = (s: string) => s.replace(/[™®©]/g, ' ').split(/[^A-Za-z0-
 /**
  * A code without digits ("HHRCFS") is a model when it has 4+ letters, is typed in capitals or next to the brand,
  * and 2+ titles write it in capitals. Ordinary words ("Shirt", "Classic") are not written that way, so they never count.
+ * The capitals must also be most titles that name the word: a category noun ("Shampoo", "Mouse") sits in nearly every title
+ * and only a few sellers shout it, while a model code is written in capitals wherever it appears.
  */
 function isLetterModel(query: string, i: number, brandWords: Set<string>, listings: StoreListing[]): boolean {
   const raw = rawWordsOf(query)
@@ -38,8 +40,10 @@ function isLetterModel(query: string, i: number, brandWords: Set<string>, listin
   if (w !== w.toUpperCase() && !nextToBrand) return false
   const code = w.toUpperCase()
   // A title in all capitals writes every word that way, so it says nothing.
-  const inCapitals = listings.filter(l => /[a-z]/.test(l.title) && rawWordsOf(fullTitle(l)).includes(code))
-  return inCapitals.length >= 2
+  const mixedCase = listings.filter(l => /[a-z]/.test(l.title)).map(l => rawWordsOf(fullTitle(l)))
+  const inCapitals = mixedCase.filter(t => t.includes(code)).length
+  const naming = mixedCase.filter(t => t.some(x => x.toUpperCase() === code)).length
+  return inCapitals >= 2 && inCapitals * 2 > naming
 }
 
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''

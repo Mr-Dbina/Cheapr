@@ -307,6 +307,27 @@ test('a model code without digits counts when titles write it in capitals', () =
   assert.equal(toResult('Uniqlo shirt', { listings: shirts, errors: [] }).mode, 'mixed')
 })
 
+// A8 rule tests use made-up titles and brands, so they do not depend on the A7 fixtures.
+const acme = (...titles: string[]) =>
+  titles.map((title, n) => item({ storeId: 'lazada', title, brand: 'Acme', price: 100 + n, url: `https://www.lazada.com.ph/products/acme-${n}.html` }))
+
+test('A8 (q08): a category noun is never a model code, even when a few sellers write it in capitals', () => {
+  for (const noun of ['Shampoo', 'Mouse', 'Keyboard']) {
+    const up = noun.toUpperCase()
+    const listings = acme(`Acme ${noun} Smooth 350ml`, `Acme ${noun} Fresh 180ml`, `Acme Black ${noun} 485ml`, `Acme ${up} Repair 90ml`,
+      `Acme Silky ${up} 700ml`, `ACME ${up} SACHET`)
+    for (const q of [`acme ${noun.toLowerCase()}`, `Acme ${up}`]) assert.equal(toResult(q, { listings, errors: [] }).mode, 'mixed', q)
+  }
+})
+
+test('A8 (q08): a letter code written in capitals by most titles that name it is still a model', () => {
+  const listings = acme('Acme Rice Cooker ZRCFS 1.4L', 'Acme ZRCFS Rice Cooker 10L', 'Acme Zrcfs cooker', 'Acme Classic Rice Cooker')
+  // 2 of 3 titles naming it write it in capitals; the 1.4L and 10L sizes of one cooker group together.
+  assert.deepEqual(sameProduct('acme ZRCFS', listings).map(l => l.title), ['Acme Rice Cooker ZRCFS 1.4L', 'Acme ZRCFS Rice Cooker 10L', 'Acme Zrcfs cooker'])
+  // 2 of 4 is not most.
+  assert.deepEqual(sameProduct('acme ZRCFS', [...listings, ...acme('Acme Zrcfs steamer')]), [])
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
