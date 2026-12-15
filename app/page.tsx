@@ -1,7 +1,7 @@
 import { ExampleChips } from '@/components/ExampleChips'
 import { SearchBar } from '@/components/SearchBar'
 import { StoreBadge } from '@/components/StoreBadge'
-import { STORE_IDS } from '@/lib/stores'
+import { SHIPPED_STORE_IDS } from '@/lib/stores'
 
 const STEPS = [
   ['Search any item', 'Add a brand and model and we match the same product across stores. Stay broad and we show you a mix.'],
@@ -13,17 +13,17 @@ export default function Home() {
   return (
     <>
       <section className="pt-12 pb-12 text-center sm:pt-20 sm:pb-16">
-        <p className="text-sm text-muted">Preview: live prices from Lazada and five Philippine stores</p>
+        <p className="text-sm text-muted">Preview: live prices from Lazada and four Philippine stores</p>
         <h1 className="mx-auto mt-4 mb-4 max-w-[780px] text-[clamp(2.25rem,6.5vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-balance">
           Stop overpaying. Find the <span className="text-accent">cheapest</span> price
         </h1>
         <p className="mx-auto mb-8 max-w-[560px] text-muted sm:text-lg">
-          Type any item, plus a brand if you have one. We compare Lazada and five Philippine stores, lowest item price first.
+          Type any item, plus a brand if you have one. We compare Lazada and four Philippine stores, lowest item price first.
         </p>
         <SearchBar className="mx-auto max-w-[680px]" />
         <ExampleChips />
         <ul aria-label="Stores compared" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-2">
-          {STORE_IDS.map(id => (
+          {SHIPPED_STORE_IDS.map(id => (
             <li key={id}>
               <StoreBadge store={id} />
             </li>
