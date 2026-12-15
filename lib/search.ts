@@ -106,6 +106,34 @@ function splitConnectivity(matches: StoreListing[]): StoreListing[] {
   return matches.filter((_, i) => sides[i] === keep || sides[i] === null)
 }
 
+// Version-count words, one closed family (P-24): "Tri-Mode" and "Dual Mode" are two versions at two prices. Add a word only with a
+// test. A count counts only on "mode" ("Dual Mode", "dual-mode", "3-Mode", "Trimode"), so "Dual Microphones" names no version.
+const VERSION_COUNT = new Map([['single', '1'], ['dual', '2'], ['two', '2'], ['tri', '3'], ['triple', '3'], ['three', '3'], ['quad', '4'], ['four', '4']])
+const countOf = (w: string) => VERSION_COUNT.get(w) ?? (/^[1-4]$/.test(w) ? w : undefined)
+
+/**
+ * Titles naming different version counts are not grouped together. A title naming one count has that version; none, or two
+ * counts, has none and stays. Tri-mode titles often name every connection mode too, so only these words are compared here.
+ * The count with a strict majority stays; with no majority nothing is grouped (FR-9). A searched count is in every title.
+ */
+function splitVersionCount(matches: StoreListing[]): StoreListing[] {
+  const versions = matches.map(l => {
+    const words = wordsOf(fullTitle(l))
+    const s = new Set(words.flatMap((w, i) => {
+      const joined = w.match(/^([a-z0-9]+?)-?modes?$/)?.[1]
+      const c = joined ? countOf(joined) : /^modes?$/.test(words[i + 1] ?? '') ? countOf(w) : undefined
+      return c ? [c] : []
+    }))
+    return s.size === 1 ? [...s][0] : null
+  })
+  const counts = new Map<string, number>()
+  versions.forEach(v => v && counts.set(v, (counts.get(v) ?? 0) + 1))
+  if (counts.size < 2) return matches
+  const named = versions.filter(Boolean).length
+  const keep = [...counts].find(([, n]) => n * 2 > named)?.[0]
+  return keep ? matches.filter((_, i) => versions[i] === keep || versions[i] === null) : []
+}
+
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''
 
 /** Listings that are surely the searched product. Empty when unsure: no match is better than a wrong "cheapest". */
@@ -117,7 +145,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   const brandWords = new Set([...brands].flatMap(b => b.split(' ')))
   if (!hasBrand || !words.some((w, i) => (/\d/.test(w) && !SPEC.test(w)) || isLetterModel(query, i, brandWords, listings))) return []
   const codes = modelCodes(words)
-  const matches = splitConnectivity(listings.filter(l => {
+  const matches = splitVersionCount(splitConnectivity(listings.filter(l => {
     const ordered = wordsOf(fullTitle(l))
     const title = new Set(ordered)
     // "power bank" is in a title that writes "Powerbank": two adjacent searched words joined equal one title word.
@@ -126,7 +154,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
     const has = (w: string, i: number) => title.has(w) || joined(w, words[i + 1]) || joined(words[i - 1], w)
     return words.every(has) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
       && !namesSubModel(ordered, words, codes)
-  }))
+  })))
   return new Set(matches.map(capacity)).size > 1 ? [] : matches
 }
 
