@@ -28,7 +28,8 @@ export interface ProductCluster {
   listings: Listing[]
 }
 
-/** `failed` lists the stores that could not be checked, `blocked` the ones that showed a CAPTCHA. */
+/** `failed` lists the stores that could not be checked, `blocked` the ones that showed a CAPTCHA, `localOnly` the ones only the local server can read. */
+type Missing = { failed?: StoreId[]; blocked?: StoreId[]; localOnly?: StoreId[] }
 export type SearchResult =
-  | { mode: 'matched'; query: string; cluster: ProductCluster; failed?: StoreId[]; blocked?: StoreId[] }
-  | { mode: 'mixed'; query: string; listings: Listing[]; failed?: StoreId[]; blocked?: StoreId[] }
+  | ({ mode: 'matched'; query: string; cluster: ProductCluster } & Missing)
+  | ({ mode: 'mixed'; query: string; listings: Listing[] } & Missing)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, mock, test } from 'node:test'
 import { createSearchAll } from './connectors/index.ts'
-import { BlockedError, parseLazada, parseSold } from './connectors/lazada.ts'
+import { BlockedError, lazadaConnector, LocalOnlyError, parseLazada, parseSold } from './connectors/lazada.ts'
 import { lowestVariant, parseSuggest, shopifyConnector } from './connectors/shopify.ts'
 import type { Connector, Listing as StoreListing } from './connectors/types.ts'
 import { rankListings } from './rank.ts'
@@ -152,6 +152,37 @@ test('a Shopify price range is a "from" price', () => {
   assert.deepEqual([ranged.listing.priceFrom, single.listing.priceFrom], [true, undefined])
   const r = toResult('logitech', { listings: [ranged.listing], errors: [] })
   assert.equal(r.mode === 'mixed' && r.listings[0].priceFrom, true)
+})
+
+test('CHEAPR_SIMULATE_BLOCK=1 returns blocked without opening Lazada, and production ignores it', async () => {
+  const lazadaState = () => (globalThis as { __cheaprLazada?: { browser?: unknown; blocked?: string } }).__cheaprLazada
+  mock.method(console, 'log', () => {})
+  process.env.CHEAPR_SIMULATE_BLOCK = '1'
+  try {
+    const searchAll = createSearchAll([lazadaConnector])
+    const result = await searchAll('rice cooker')
+    assert.deepEqual(result.errors, [{ storeId: 'lazada', reason: 'Lazada blocked this search: simulated block (CHEAPR_SIMULATE_BLOCK=1)', blocked: true }])
+    assert.equal(lazadaState()?.browser, undefined, 'no browser was started, so nothing reached Lazada')
+    assert.equal(lazadaState()?.blocked, undefined, 'turning the switch off works without a restart')
+    assert.deepEqual(toResult('rice cooker', result).blocked, ['lazada'])
+  } finally {
+    delete process.env.CHEAPR_SIMULATE_BLOCK
+  }
+  const source = (await import('node:fs')).readFileSync(new URL('./connectors/lazada.ts', import.meta.url), 'utf8')
+  assert.match(source, /CHEAPR_SIMULATE_BLOCK === '1' && process\.env\.NODE_ENV !== 'production'/)
+})
+
+test('on Vercel Lazada is local-only, a separate state from blocked and failed', async () => {
+  process.env.VERCEL = '1'
+  try {
+    const result = await createSearchAll([lazadaConnector])('rice cooker')
+    assert.deepEqual(result.errors, [{ storeId: 'lazada', reason: 'Lazada needs the local server', localOnly: true }])
+    const r = toResult('rice cooker', result)
+    assert.deepEqual([r.failed, r.blocked, r.localOnly], [[], [], ['lazada']])
+  } finally {
+    delete process.env.VERCEL
+  }
+  assert.equal(new LocalOnlyError('x').name, 'LocalOnlyError')
 })
 
 test('sold counts are read, not guessed', () => {

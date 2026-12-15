@@ -119,6 +119,11 @@ async function searchOnce(query: string): Promise<ConnectorResult> {
  * after one, every search returns blocked without opening Lazada until the server restarts.
  */
 export function searchLazada(query: string, signal?: AbortSignal): Promise<ConnectorResult> {
+  // Dev-only switch to see the blocked message without a real block. Production builds ignore it.
+  if (process.env.CHEAPR_SIMULATE_BLOCK === '1' && process.env.NODE_ENV !== 'production') {
+    console.log(`[lazada] q=${JSON.stringify(query)} status=blocked (simulated, CHEAPR_SIMULATE_BLOCK=1) rows=0 0ms`)
+    return Promise.resolve({ status: 'blocked', reason: 'simulated block (CHEAPR_SIMULATE_BLOCK=1)' })
+  }
   const run = state.queue.then(async (): Promise<ConnectorResult> => {
     let started = Date.now()
     const log = (status: string, rows = 0) =>
@@ -151,6 +156,11 @@ export class BlockedError extends Error {
   name = 'BlockedError'
 }
 
+/** Lazada needs a browser on the PC running the server. Hosted servers such as Vercel have none. */
+export class LocalOnlyError extends Error {
+  name = 'LocalOnlyError'
+}
+
 /** Adapter for searchAll: a block becomes a BlockedError so the page can say so. */
 export const lazadaConnector: Connector = {
   storeId: 'lazada',
@@ -158,6 +168,7 @@ export const lazadaConnector: Connector = {
   timeoutMs: 60_000,
   cacheTtlMs: 10 * 60 * 1000,
   async search(query, signal) {
+    if (process.env.VERCEL) throw new LocalOnlyError('Lazada needs the local server')
     const result = await searchLazada(query, signal)
     if (result.status === 'blocked') throw new BlockedError(`Lazada blocked this search: ${result.reason}`)
     return result.rows

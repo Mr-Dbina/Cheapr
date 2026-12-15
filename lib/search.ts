@@ -76,8 +76,9 @@ function toListing(l: StoreListing): Listing {
 }
 
 export function toResult(query: string, { listings, errors }: SearchAllResult): SearchResult {
-  const failed = errors.filter(e => !e.blocked).map(e => e.storeId)
+  const failed = errors.filter(e => !e.blocked && !e.localOnly).map(e => e.storeId)
   const blocked = errors.filter(e => e.blocked).map(e => e.storeId)
+  const localOnly = errors.filter(e => e.localOnly).map(e => e.storeId)
   const byPrice = (a: StoreListing, b: StoreListing) => Number(b.inStock) - Number(a.inStock) || a.price - b.price
 
   const matches = sameProduct(query, listings).sort(byPrice)
@@ -90,6 +91,7 @@ export function toResult(query: string, { listings, errors }: SearchAllResult): 
       query,
       failed,
       blocked,
+      localOnly,
       cluster: { brand: best[0].brand ?? '', name: toListing(best[0]).title, listings: best.map(toListing) },
     }
   }
@@ -97,7 +99,7 @@ export function toResult(query: string, { listings, errors }: SearchAllResult): 
   // Stores pad short results with unrelated products, so every searched word must be there.
   const words = wordsOf(query).map(squash)
   const relevant = listings.filter(l => words.every(w => squash(fullTitle(l)).includes(w)))
-  return { mode: 'mixed', query, failed, blocked, listings: relevant.map(toListing) }
+  return { mode: 'mixed', query, failed, blocked, localOnly, listings: relevant.map(toListing) }
 }
 
 /** Real prices from Lazada and the Shopify stores. */

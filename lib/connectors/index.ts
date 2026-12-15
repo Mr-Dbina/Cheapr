@@ -41,7 +41,8 @@ export function createSearchAll(connectors: Connector[], timeoutMs = STORE_TIMEO
       const e: unknown = r.reason
       const reason = e instanceof Error ? (e.name === 'TimeoutError' ? 'timeout' : e.message) : String(e)
       console.warn(`[${connectors[i].storeId}] search failed: ${reason}`)
-      errors.push({ storeId: connectors[i].storeId, reason, ...(e instanceof Error && e.name === 'BlockedError' && { blocked: true as const }) })
+      errors.push({ storeId: connectors[i].storeId, reason, ...(e instanceof Error && e.name === 'BlockedError' && { blocked: true as const }),
+        ...(e instanceof Error && e.name === 'LocalOnlyError' && { localOnly: true as const }) })
     })
     return { listings, errors }
   }

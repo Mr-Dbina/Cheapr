@@ -37,6 +37,8 @@ export interface StoreError {
   reason: string
   /** The store showed a CAPTCHA or block page. */
   blocked?: true
+  /** The store can only be read from the local server, and this is not it. */
+  localOnly?: true
 }
 
 export interface SearchAllResult {

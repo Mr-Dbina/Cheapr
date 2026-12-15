@@ -15,6 +15,7 @@ export function SearchResults({ result }: { result: SearchResult }) {
   const listings = rankListings(all, officialOnly)
   const missing = (
     <>
+      {result.localOnly?.map(id => <p key={id} className="mt-1 text-sm text-warn">{STORES[id].name} prices are only available when the local server is running.</p>)}
       {result.blocked?.map(id => <p key={id} className="mt-1 text-sm text-warn">{STORES[id].name} blocked this search. Other stores are shown.</p>)}
       {!!result.failed?.length && <p className="mt-1 text-sm text-warn">Could not check {result.failed.map(id => STORES[id].name).join(', ')}. Try again later.</p>}
     </>
