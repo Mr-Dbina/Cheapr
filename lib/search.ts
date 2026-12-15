@@ -46,6 +46,9 @@ function isLetterModel(query: string, i: number, brandWords: Set<string>, listin
   return inCapitals >= 2 && inCapitals * 2 > naming
 }
 
+// A code with internal hyphens is one token: "wh-ch520" compares as "whch520", family "whch".
+const joinHyphens = (w: string) => w.replace(/-/g, '')
+
 /**
  * The model codes a search names, as family and number: "rk61" is family "rk", number "61". A code of digits only takes the
  * word before it as its family, so "go 4" is family "go", number "4".
@@ -53,16 +56,16 @@ function isLetterModel(query: string, i: number, brandWords: Set<string>, listin
 function modelCodes(words: string[]): { family: string; num: string }[] {
   return words.flatMap((w, i) => {
     if (!/\d/.test(w) || SPEC.test(w)) return []
-    const m = w.match(/^([a-z]+)-?(\d[a-z0-9.]*)$/)
+    const m = joinHyphens(w).match(/^([a-z]+)(\d[a-z0-9.]*)$/)
     if (m) return [{ family: m[1], num: m[2] }]
     return /^\d/.test(w) && /^[a-z]+$/.test(words[i - 1] ?? '') ? [{ family: words[i - 1], num: w }] : []
   })
 }
 
-/** A title naming a second model of the same family ("RK61 RK71", "Go 4 / Go 5") may be priced for either one. */
+/** A title naming a second model of the same family ("RK61 RK71", "Go 4 / Go 5", "WH-CH520 / WH-CH530") may be priced for either one. */
 function namesOtherModel(title: string[], codes: { family: string; num: string }[]): boolean {
   return codes.some(({ family, num }) => title.some((w, j) => {
-    const other = w.match(new RegExp(`^${family}-?(\\d[a-z0-9.]*)$`))?.[1] ?? (w === family && /^\d/.test(title[j + 1] ?? '') ? title[j + 1] : null)
+    const other = joinHyphens(w).match(new RegExp(`^${family}(\\d[a-z0-9.]*)$`))?.[1] ?? (w === family && /^\d/.test(title[j + 1] ?? '') ? title[j + 1] : null)
     return other !== null && other !== num
   }))
 }
@@ -73,7 +76,7 @@ const SUB_MODEL = new Set(['play', 'active'])
 /** "Buds 6 Play" and "Buds 6 Active" are other products than the Buds 6. */
 function namesSubModel(title: string[], words: string[], codes: { family: string; num: string }[]): boolean {
   return codes.some(({ family, num }) => title.some((w, j) => {
-    const after = w.replace('-', '') === family + num ? j + 1 : w === family && title[j + 1] === num ? j + 2 : -1
+    const after = joinHyphens(w) === family + num ? j + 1 : w === family && title[j + 1] === num ? j + 2 : -1
     return after > 0 && SUB_MODEL.has(title[after] ?? '') && !words.includes(title[after])
   }))
 }

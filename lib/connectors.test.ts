@@ -365,6 +365,21 @@ test('A8: size variants of one model still group', () => {
     .map(l => l.price), [100, 101, 102])
 })
 
+test('A8b (h01): a hyphenated code is one token; a title naming a second model of its family is not grouped', () => {
+  const titles = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+  assert.deepEqual(titles('acme xq-zb520 headphones',
+    'Acme XQ-ZB520 Wireless Headphones', 'Acme XQ-ZB520 / XQ-ZB530 Headphones', 'Acme XQ-ZB510/XQ-ZB520 Headphones', 'Acme Xq-Zb520 Headphones Black',
+    'Acme XQ-ZB520 / XQ ZB520 Headphones',
+  ), ['Acme XQ-ZB520 Wireless Headphones', 'Acme Xq-Zb520 Headphones Black', 'Acme XQ-ZB520 / XQ ZB520 Headphones'])
+})
+
+test('A8b (h01): a hyphenated code with one model in every title still groups', () => {
+  assert.deepEqual(sameProduct('acme xq-zb520 headphones', acme('Acme XQ-ZB520 Headphones Black', 'Acme XQ-ZB520 Wireless Headphones', 'Acme Xq-Zb520 Headphones'))
+    .map(l => l.price), [100, 101, 102])
+  // A code of another family in the same title does not split it.
+  assert.equal(sameProduct('acme xq-zb520 headphones', acme('Acme XQ-ZB520 Headphones, like the XR-100', 'Acme XQ-ZB520 Headphones')).length, 2)
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
