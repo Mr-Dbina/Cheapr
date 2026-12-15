@@ -2,14 +2,26 @@
   "_rule": "A9 cross-store check (docs/PLAN.md A9). Graded by reading the titles of each cross-store grouped card from the fresh live runs (spike/match-fixtures/a9/). Correct = every title is the same brand and model and the card mixes no product versions. Colours and switch colours of one model are treated as variants of one product, as in the A7 grades. Different versions of a model (connection modes, editions) in one card count as variant mixing. Grades written 2026-12-15 before the result was scored; the user may overrule a grade.",
   "q01": {
     "correct": true,
-    "reason": "All 16 titles are the Logitech G304 (Lightspeed wireless). Datablitz lists Black and White as two listings at the same price and PCWorx lists Black: colours of one model. Very low or very high unofficial Lazada prices are for the too-low flag (FR-11), not grouping."
+    "reason": "All 16 titles are the Logitech G304 (Lightspeed wireless). Datablitz lists Black and White as two listings at the same price and PCWorx lists Black: colours of one model. Very low or very high unofficial Lazada prices are for the too-low flag (FR-11), not grouping.",
+    "reJudged": "2026-12-15 after A8d, offline from the same A9 rows: group unchanged (q01 16 listings, q03 6), still correct under the strict rule."
   },
   "q03": {
     "correct": true,
-    "reason": "All 6 titles are the JBL Go 4 (Lazada 4, Datablitz 1 with its colour list, PCWorx \"JBL Harman GO 4 Portable Speaker\"). No Go 3 or Go 5 title in the card."
+    "reason": "All 6 titles are the JBL Go 4 (Lazada 4, Datablitz 1 with its colour list, PCWorx \"JBL Harman GO 4 Portable Speaker\"). No Go 3 or Go 5 title in the card.",
+    "reJudged": "2026-12-15 after A8d, offline from the same A9 rows: group unchanged (6 listings), still correct under the strict rule."
   },
   "q04": {
-    "correct": false,
-    "reason": "Variant mixing: the card holds the RK61 tri-mode version (Bluetooth, 2.4G and wired: Datablitz 6 titles \"RK61 Tri-Mode\" at 2,595, Lazada \"Tri-Mode\" 1,699 and \"2.4G Wireless Wired ... with Bluetooth\" 1,664) together with the RK61 dual-mode version (Bluetooth and wired, no 2.4G: Lazada \"DUAL RK61 ... Dual Mode Bluetooth 5.2 and Wired\" 1,709 and \"RK61 Dual Mode Non-Hotswap\" 1,500). These are two versions sold at different prices. Note: the A7 grade of q04 accepted wired, dual-mode and tri-mode RK61 titles as one keyboard; this A9 grade applies the stricter \"no variant mixing\" rule the user set for A9, so the two grades differ. Not fixed in A9 (matching code is out of scope)."
+    "correct": true,
+    "reason": "Re-judged offline 2026-12-15 after A8d, from the same saved A9 live rows (spike/match-fixtures/a9/q04.json), strict rule (one product version per group). The group is now 8 listings, all the RK61 tri-mode version: Datablitz 6 \"RK61 Tri-Mode\" at 2,595, Lazada \"Tri-Mode / Three Modes\" 1,699 and Lazada \"2.4G Wireless Wired ... with Bluetooth 5.0\" 1,664 (names all three modes, no version-count word). The two dual-mode titles left: Lazada \"DUAL RK61 ... Dual Mode Bluetooth 5.2 and Wired\" 1,709 and \"RK61 Dual Mode Non-Hotswap\" 1,500. Still cross-store (Lazada, Datablitz). A8d was tuned on q04 after its result was seen, so this grade is not independent evidence.",
+    "old": {
+      "correct": false,
+      "reason": "Variant mixing: the card holds the RK61 tri-mode version (Bluetooth, 2.4G and wired: Datablitz 6 titles \"RK61 Tri-Mode\" at 2,595, Lazada \"Tri-Mode\" 1,699 and \"2.4G Wireless Wired ... with Bluetooth\" 1,664) together with the RK61 dual-mode version (Bluetooth and wired, no 2.4G: Lazada \"DUAL RK61 ... Dual Mode Bluetooth 5.2 and Wired\" 1,709 and \"RK61 Dual Mode Non-Hotswap\" 1,500). These are two versions sold at different prices. Note: the A7 grade of q04 accepted wired, dual-mode and tri-mode RK61 titles as one keyboard; this A9 grade applies the stricter \"no variant mixing\" rule the user set for A9, so the two grades differ. Not fixed in A9 (matching code is out of scope).",
+      "when": "A9 live grade 2026-12-15, before A8d"
+    }
+  },
+  "_result": {
+    "beforeA8d": "not met: live 3 queries with a cross-store group (q01 correct, q03 correct, q04 wrong).",
+    "afterA8d": "met after a fix tuned on q04: 3 queries with a cross-store group from the A9 live rows (q01 Lazada/Datablitz/PCWorx, q03 Lazada/Datablitz/PCWorx, q04 Lazada/Datablitz), all 3 correct. The count of 2 or more holds without q04 (q01, q03); the condition that every cross-store group is correct holds only because A8d, tuned on q04 after seeing its result, changed the q04 group. Not independent evidence; a fresh query is proposed for A11.",
+    "offlineSaved": "Saved A7 and regression fixtures, after A8d: q01, q03, q04 (A7, tuned on) and h01 (regression, includes a Beyond the Box row, which the live gate now hides). None from a hold-out."
   }
 }
