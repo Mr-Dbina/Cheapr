@@ -7,5 +7,6 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
 - [ ] **Lazada price check: 8 of 10 match, pass mark is 9.** Run 2026-12-15 with `node spike/price-check.ts`, links open the priced size (`-s<skuId>`).
   - Frying pan: search and the page's own data say ₱625, the page then applies a live promotion and shows ₱550. Cheapr shows the higher price.
   - Lip tint: a LazSelects item. Lazada opens it only in its mobile app, the website shows "switch to the app" with no price. The plain link does the same.
+- **Known limit: Lazada promotions applied after the page loads.** Some product pages lower the price once a live promotion loads (frying pan: search ₱625, page ₱550 in LazFlash). The search data carries no flash-sale, voucher or promotion price for these rows (checked 2026-12-15: `promotionId` empty, `priceCompare.displayPrice` equals `price`, no 550 anywhere in the response), so Cheapr keeps the search price and can show more than the page. No price is invented.
 - [ ] **Shopify price check.** Compare 10 Shopify prices with the live product pages.
 - [ ] **Requests from Vercel.** Check that the Shopify stores accept requests from Vercel's servers. Lazada cannot run there: it shows "Lazada prices are only available when the local server is running" until the Supabase worker exists.
