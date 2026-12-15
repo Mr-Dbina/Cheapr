@@ -1,0 +1,118 @@
+{
+  "q01": {
+    "notTheProduct": [],
+    "note": "All 17 grouped titles are the Logitech G304. Colours (black, white) are variants. Very low unofficial prices are for the too-low flag (FR-11), not grouping."
+  },
+  "q02": {
+    "notTheProduct": [
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i15695363885-s133921571014.html",
+        "title": "Xiaomi | New Xiaomi Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
+        "reason": "Vitality Edition is the China name of the Buds 6 Active, another product (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i15521104408-s133251668778.html",
+        "title": "Xiaomi | New Xiaomi Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
+        "reason": "Vitality Edition is the China name of the Buds 6 Active, another product (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i15712642423-s133979007369.html",
+        "title": "Xiaomi | New Xiaomi Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
+        "reason": "Vitality Edition is the China name of the Buds 6 Active, another product (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i15624068829-s133641776194.html",
+        "title": "Xiaomi | Self-Developed Algorithm Redmi Buds 6 Youth Edition Bluetooth Earphones",
+        "reason": "Youth Edition is a China edition of another Buds 6 model, not the Buds 6 (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i15711723691-s133994724316.html",
+        "title": "MiJia | New Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
+        "reason": "Vitality Edition is the China name of the Buds 6 Active, another product (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i15637979540-s133701468009.html",
+        "title": "Xiaomi | Redmi Buds 6 Youth Edition Wireless Earbuds with Mic Bluetooth 5 3 Noise Cancelling Earbuds for Android iPhone Gaming Comfort Fit",
+        "reason": "Youth Edition is a China edition of another Buds 6 model, not the Buds 6 (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i5110281110-s30120625194.html",
+        "title": "Redmi Buds6 Youth Edition Single Ear Original Battery Charging Case Bluetooth Wireless Earphones Half In-Ear Style True Wireless",
+        "reason": "Youth Edition is a China edition of another Buds 6 model, not the Buds 6 (grader reading, likely)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4117018568-s133689210136.html",
+        "title": "Xiaomi Redmi Buds 6 Play Bluetooth 5.4 AI Noise Reduction Wireless Earphone 10mm Dynamic Driver Smart Watch",
+        "reason": "Redmi Buds 6 Play, another product"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4610673021-s133687192490.html",
+        "title": "【New Exclusive】Xiaomi Redmi Buds 6 Play Bluetooth 5.4 Wireless Earphone AI Noise Reduction Smart Watch",
+        "reason": "Redmi Buds 6 Play, another product"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4552590266-s26116981786.html",
+        "title": "Xiaomi Redmi Buds 6 Active Wireless Earbuds Bluetooth 5.4 ENC Clear Calls 30H Battery IPX4 Waterproof Lightweight Deep Bass Semi In Ear TWS Earbuds",
+        "reason": "Redmi Buds 6 Active, another product"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4604179004-s26443142163.html",
+        "title": "【Cost-Effectiveness】Xiaomi Redmi Buds 6 Play AI Noise Reduction Up To 36 Hours Of All-day Play IPX4 Water Resistance Smart Watch",
+        "reason": "Redmi Buds 6 Play, another product"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4299260258-s24123963750.html",
+        "title": "Redmi Buds 6 Play Up To 36 Hours Of Battery Life AI Noise Reduction IPX4 Water Resistance 10mm Dynamic Driver For Powerful Sound",
+        "reason": "Redmi Buds 6 Play, another product"
+      }
+    ],
+    "note": "The other grouped titles are the Redmi Buds 6."
+  },
+  "q03": {
+    "notTheProduct": [
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4454450626-s25283630568.html",
+        "title": "JBL GO 4 / GO 5 Portable Bluetooth Speaker - JBL Pro Sound, Deep Bass and Playtime Boost Function, Waterproof and Dustproof, 7 Hours Runtime",
+        "reason": "one listing sells the Go 4 and the Go 5; the price may be for the Go 5"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4451392178-s132980632157.html",
+        "title": "JBL Go 4 / Go 5 - Wireless Bluetooth Speaker",
+        "reason": "one listing sells the Go 4 and the Go 5; the price may be for the Go 5"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i1415406016-s25706439041.html",
+        "title": "JBL GO 3 / GO 4 Portable Waterproof Wireless Bluetooth Speaker",
+        "reason": "one listing sells the Go 3 and the Go 4; the price may be for the Go 3"
+      }
+    ],
+    "note": "The other grouped titles are the JBL Go 4."
+  },
+  "q04": {
+    "notTheProduct": [
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i3283402700-s16593182908.html",
+        "title": "✨IntroPH STOCK from Royal Kludge RK61 RK71 Wireless Bluetooth 3.0 USB RGB Backlit Mechanical Game Keyboard is loading",
+        "reason": "one listing sells the RK61 and the RK71; the price may be for the RK71"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i3745230592-s19779238514.html",
+        "title": "RK Royal Kludge RK61 RKG68 RK71 RK84 RK87 RK100 RK98 RK96 RK92 RGB Hot Swappable Wired Bluetooth 2.4G Wireless Mechanical Gaming Keyboard",
+        "reason": "one listing sells 10 keyboard models; the price may be for another model"
+      }
+    ],
+    "note": "The other grouped titles are the RK61 (wired, dual-mode and tri-mode versions of the same keyboard)."
+  },
+  "q05": {
+    "notTheProduct": [],
+    "note": "One grouped listing, the Archer C6. The Archer C64 rows from Datablitz, PCWorx and DynaQuest were correctly left out."
+  },
+  "q06": {
+    "notTheProduct": [],
+    "note": "Both grouped listings are the Hanabishi HHRCFS. Sizes differ (one listing offers 7 sizes and links the 1.4L; the other is the 10L), treated as variants of one model, like colours. User to confirm."
+  },
+  "q08": {
+    "notTheProduct": [],
+    "note": "Grouped 29 different Sunsilk shampoos; expect is mixed-grid, so this is a miss whatever the titles."
+  }
+}
