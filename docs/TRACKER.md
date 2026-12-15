@@ -9,19 +9,19 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
   - Frying pan: ₱625 vs ₱550, the after-load promotion in the known limit below.
   - Molten basketball (matched on the first run): ₱243.04 vs ₱238.04 on the page. Search data has no 238.04 (`priceCompare.displayPrice` 24304), same after-load promotion limit.
 - **Known limit: Lazada promotions applied after the page loads.** Some product pages lower the price once a live promotion loads (frying pan: search ₱625, page ₱550 in LazFlash). The search data carries no flash-sale, voucher or promotion price for these rows (checked 2026-12-15: `promotionId` empty, `priceCompare.displayPrice` equals `price`, no 550 anywhere in the response), so Cheapr keeps the search price and can show more than the page. No price is invented. Product pages are not loaded during searches. The results page says so once under Lazada results.
-- [ ] **Shopify price check.** Compare 10 Shopify prices with the live product pages.
-- [ ] **Requests from Vercel.** Check that the Shopify stores accept requests from Vercel's servers. Lazada cannot run there: it shows "Lazada prices are only available when the local server is running" until the Supabase worker exists.
+- [ ] **Shopify price check.** Compare 10 prices per store with the live product pages; a store passes at 9 of 10 (plan step A9, P-9). A store that fails is "not shipped" and does not delay Release A. The phase tracker's "One Shopify scraper for the 5 stores" box (C-8) is ticked when A9 is done, and depends on nothing else.
+- **Requests from Vercel: dropped 2026-12-15 (plan P-11, step B12 removed).** The deployed site never scrapes; the worker on the PC does, so a check from Vercel's servers has no purpose. Lazada still cannot run on Vercel: it shows "Lazada prices are only available when the local server is running" until the Supabase worker exists.
 
 ## Phase 2: plan
 
 - [x] **Write the PRD.** `docs/PRD.md`, 2026-12-15.
 - [x] **User approves the PRD** and answers its 5 blocking questions. Approved 2026-12-15; answers applied in `docs/PRD.md` section 12.
-- [ ] **Fill in tech, screens, database, build steps.** Written 2026-12-15 in `docs/PLAN.md`. Waiting for the user's review; no app code until then.
+- [x] **Fill in tech, screens, database, build steps.** Written 2026-12-15 in `docs/PLAN.md`. Approved by the user on 2026-12-15 with changes: P-9 (10 prices per store, pass at 9 of 10), P-11 (B12 dropped), P-12 (open until B1, a risk), NFR-7 adopted, B15 added. Decisions in `docs/PLAN.md` section 5.
 
 ## v1 releases
 
-- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Not started.
-- **Release B, public link (FR-18 to FR-23):** steps B1 to B14 in `docs/PLAN.md`. Starts after Release A. Not started.
+- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: A1.
+- **Release B, public link (FR-18 to FR-23):** steps B1 to B11 and B13 to B15 in `docs/PLAN.md` (B12 dropped; B15 is the README and screenshots, for the portfolio). Starts after Release A. Not started.
 - Shopify stores count as shipped only after their 10-price check (step A9). A store that fails is marked "not shipped" here and does not delay Release A.
 
 ## Later

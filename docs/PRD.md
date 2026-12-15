@@ -131,7 +131,7 @@ Not in v1. The full "Later" list is in section 12.3.
 
 ### Legal and terms-of-service risk
 - **NFR-6.** No paid scraper, no CAPTCHA bypass, no store login, no personal store account. [Decision] [Spec]
-- **NFR-7.** No store page disallowed by that store's robots.txt is requested. **Proposed** as a standing rule; the site test followed it. [Spec]
+- **NFR-7.** No store page disallowed by that store's robots.txt is requested. Adopted as a standing rule on 2026-12-15 (`docs/PLAN.md` section 5); the site test followed it. [Spec] [Decision]
 - **NFR-8.** No affiliate links, so Cheapr earns nothing from the stores. [Spec]
 - **NFR-9.** Scraping is a terms-of-service gray area and can stop at any time. FR-14 is the response: stop and say so. [Spec]
 
@@ -182,10 +182,10 @@ Not in v1. The full "Later" list is in section 12.3.
 - FR-11: "suspiciously low" means under 50% of the group's median.
 - NFR-1 and NFR-2: 2 seconds for a saved result, 30 seconds for a new search.
 - C-7: Phases 3 and 6 were started early. Kept as is.
-- C-8: the Shopify scraper stays unticked until its 10-price check and its check from Vercel's servers are done.
+- C-8: the Shopify scraper stays unticked until its 10-price check and its check from Vercel's servers are done. Changed 2026-12-15 with the plan's approval (P-11): the Vercel check is dropped, so the tick depends on the 10-price check (plan step A9) only.
 - Live Lazada page price for one product: Later (default, unchanged).
 
-No open questions remain. NFR-7 is still **Proposed**.
+No open questions remain. NFR-7 was adopted on 2026-12-15.
 
 ### 12.3 Later (not in v1)
 
@@ -207,7 +207,7 @@ No open questions remain. NFR-7 is still **Proposed**.
 | C-5 | Spec success / failure lines | "Demo is blank when the PC is off" is failure | Release B (FR-19, FR-23) shows saved results when the PC is off. Until Release B ships, the failure case is true. |
 | C-6 | Phase tracker Phase 1 | Price check box ticked while the text says "NOT a pass" | Fixed: closed, pass mark waived. |
 | C-7 | Phase tracker | Phase 3 and 6 marked "doing now" while Phase 2 is "you are here" | Both were started early; kept as is (decided 2026-12-15). |
-| C-8 | Phase tracker Phase 3 | "One Shopify scraper for the 5 stores" unticked, but it exists in `lib/connectors/shopify.ts` and runs | Left unticked until its 10-price check and its check from Vercel's servers are done (decided 2026-12-15). |
+| C-8 | Phase tracker Phase 3 | "One Shopify scraper for the 5 stores" unticked, but it exists in `lib/connectors/shopify.ts` and runs | Left unticked until its 10-price check is done (plan step A9). The check from Vercel's servers was dropped on 2026-12-15 (plan P-11). |
 | C-9 | Spec rules vs code | Spec: "official only if the platform marks it". Code: Shopify listings are all marked official | Decided 2026-12-15: for Shopify stores, official means the store's own website (FR-10). The spec's wording is kept for marketplaces (Lazada: LazMall). |
 | C-10 | Spec "Not in v1" vs your list | Spec chose "live search with saved results"; your list names "saved searches" as later | Decided 2026-12-15: the 6-hour result cache is v1 (FR-18); a personal saved-search list is Later. |
 | C-11 | Tracker Phase 6 vs decision | "Check on Shopee" link while Shopee is out of v1 | Decided 2026-12-15: not in v1, moved to Later. |

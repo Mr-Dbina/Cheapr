@@ -1,9 +1,9 @@
 # Cheapr v1 plan (Phase 2, step 3)
 
-Status: **draft, waiting for the user's review.** Written 2026-12-15 from the approved `docs/PRD.md`. No app code is written until this is approved.
+Status: **Approved** by the user on 2026-12-15, with the changes in section 5. Written 2026-12-15 from the approved `docs/PRD.md`.
 
 How to read this:
-- Sections 1 to 4 follow the PRD. Anything the PRD, the spec or the user's answers do not decide is tagged **(P-n)** and listed in section 5, **Proposed**. Approve or reject those; none blocks Release A.
+- Sections 1 to 4 follow the PRD. Anything the PRD, the spec or the user's answers did not decide is tagged **(P-n)** and listed in section 5 with the user's decision of 2026-12-15. New open points found during the build are added under **Proposed** at the end of section 5.
 - Release A (local, FR-1 to FR-17) is finished first. Release B (public link, FR-18 to FR-23) starts after it.
 - Build steps are numbered A1… and B1…. Each one fits one sitting and ends with a "Done when" check. **(YOU)** marks a step that needs the user.
 
@@ -169,7 +169,7 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 - **A6. (YOU) The 20-query match list (SM-1, FR-7, FR-9).** Write `spike/match-queries.json`: 20 real queries, at least 12 with a brand and model, a mix of gadgets and other items. Done when the user has reviewed and approved the list.
 - **A7. Run the match check and save the listings (SM-1, FR-7, FR-9).** `spike/match-check.ts` runs the 20 queries through `searchAll` once, spaced out, and saves raw listings to `spike/match-fixtures/` so later checks need no store requests. It prints each grouped card for grading. Done when the fixtures exist and the user has graded each query right or wrong, giving a score.
 - **A8. Fix grouping misses (FR-7, FR-9).** For each wrong group from A7, add a test from the saved fixture, then fix `sameProduct` in `lib/search.ts`. One sitting fixes one batch of misses; repeat the step if more are left. Done when SM-1 reaches 90% or more on the fixtures and `npm test` passes.
-- **A9. Shopify 10-price check (FR-6, SM-3).** `spike/shopify-price-check.ts` compares Cheapr's price for 10 listings per store with the live product page (P-9). Record the result per store in `docs/TRACKER.md`. A store that fails is marked "not shipped" there and does not block Release A. Done when all 5 stores have a recorded pass or fail.
+- **A9. Shopify 10-price check (FR-6, SM-3).** `spike/shopify-price-check.ts` compares Cheapr's price for 10 listings per store with the live product page (P-9). A store passes at 9 of 10. Record the result per store in `docs/TRACKER.md`. A store that fails is marked "not shipped" there and does not block Release A. Done when all 5 stores have a recorded pass or fail. The tracker's "One Shopify scraper for the 5 stores" box (C-8) depends on this step only (P-11).
 - **A10. Only if A8 ends under 90%: Groq checks unclear pairs (FR-13).** Planned in detail only if needed (P-13). Done when SM-1 reaches 90%, or skipped with the reason written in the tracker.
 - **A11. Release A walkthrough (FR-1 to FR-5, FR-7, FR-8, FR-10, FR-14 to FR-17, NFR-3, NFR-11).** Playwright at 390 px and 1440 px: a branded search, a broad search, a non-gadget search, the official toggle, Lazada blocked (`CHEAPR_SIMULATE_BLOCK=1`), one Shopify store failing, an 81-character query, the rice cooker variant link, "HHRCFS". Done when every item works and screenshots are saved to `spike/screenshots/release-a/`. **Release A is done.**
 
@@ -186,9 +186,10 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 - **B9. Waiting and finished states (FR-22, FR-14, FR-15, NFR-2).** The page checks the job every 2 seconds and shows the new result when it is done; blocked and failed stores show the existing messages; after 30 seconds it shows "taking too long" and keeps the saved result. Done when a new search with the worker on shows Lazada prices on the page.
 - **B10. Worker-off, signed-out and not-invited states (FR-19, FR-21, FR-23).** With the worker off: saved result with its age and "new prices need the worker", or "no saved result yet". Signed out: "Sign in to get new prices". Not invited: "Your account is not on the invite list". Done when each state shows on the local site.
 - **B11. (YOU) Vercel deploy (FR-20, NFR-10).** Create the Vercel account and project, set the Supabase URL and anon key only. Done when the site loads on its Vercel link and a search of the built JavaScript finds no service key.
-- **B12. Shopify check from Vercel's servers (tracker C-8).** One request per Shopify store from a Vercel function, then remove it. Under this plan the site never scrapes, so the result only settles C-8 (P-11). Done when the result per store is recorded in `docs/TRACKER.md`.
+- **B12. Dropped 2026-12-15 (P-11).** The site never scrapes, so a check of the Shopify scraper from Vercel's servers has no purpose. The number is not reused.
 - **B13. Deployed checks (FR-18 to FR-23, NFR-1, NFR-2, NFR-11).** On the Vercel link: B8's 401 and 403 checks; an anon-key insert straight to Supabase refused; PC off, a saved result loads and says the worker is off; PC on, a new invited search gets Lazada prices within 30 seconds; 390 px and 1440 px screenshots. Done when all pass. **Release B is done.**
 - **B14. (YOU) Fill the invite list (FR-20).** Add each friend's email to `invites` in the Supabase dashboard. Done when one invited friend starts a search from the link (SM-5).
+- **B15. README and screenshots (portfolio goal, tracker Phase 8).** A `README.md` that says what Cheapr does, its known limits, how to run it and the worker, and screenshots of the deployed site at 390 px and 1440 px. Serves the portfolio goal; no FR. Done when the README is on `main` with its screenshots.
 
 ### Coverage check
 
@@ -207,31 +208,43 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 | FR-11 | A4 | | FR-23 | B7, B10, B13 |
 | FR-12 | A5 | | | |
 
-Every FR has at least one step. Every step names at least one FR, except B12, which serves tracker item C-8 and FR-6's Vercel limit (R-5). FR-1 to FR-5, FR-8 and FR-10 are built; their only step is the A11 check. NFR coverage: NFR-1 B7, NFR-2 B4 and B9, NFR-3 A11, NFR-4 B4, NFR-5 B4, NFR-10 B11, NFR-11 A11 and B13. NFR-6, NFR-8 and NFR-9 are rules every step follows. NFR-7 is still Proposed in the PRD.
+Every FR has at least one step. Every step names at least one FR, except B15, which serves the portfolio goal. B12 was dropped (P-11). FR-1 to FR-5, FR-8 and FR-10 are built; their only step is the A11 check. NFR coverage: NFR-1 B7, NFR-2 B4 and B9, NFR-3 A11, NFR-4 B4, NFR-5 B4, NFR-10 B11, NFR-11 A11 and B13. NFR-6, NFR-7, NFR-8 and NFR-9 are rules every step follows. NFR-7 was adopted as written on 2026-12-15; checked the same day: Lazada's `/catalog/` and the Shopify stores' `/search/suggest.json` and `/products/*.js` are not disallowed by their robots.txt.
 
 ---
 
-## 5. Proposed (not decided)
+## 5. Decisions (2026-12-15)
 
-- **P-1. Libraries.** `@supabase/supabase-js` in the worker and the site, `@supabase/ssr` for the sign-in cookie in Next.js. Both are Supabase's own packages; no other new dependency.
-- **P-2. Listings as one jsonb column** in `search_results`, not a separate listings table. A result is always read whole for one query, and v1 has no cross-search queries (price history is Later).
-- **P-3. `query_key`** = the query trimmed, inner spaces collapsed, lower case. The same rule the in-memory cache in `lib/connectors/index.ts` uses today.
-- **P-4. Job statuses `failed` and `expired`** in addition to `queued`, `running`, `done`, `blocked`.
-- **P-5. Worker on/off.** Heartbeat every 15 seconds; off when the last one is older than 60 seconds. The site creates no job while the worker is off.
-- **P-6. Timings.** Worker checks for jobs every 2 seconds; the page checks a job every 2 seconds and gives up after 30 seconds (NFR-2).
-- **P-7. Stale jobs.** On start, the worker expires queued jobs older than 5 minutes and fails running jobs older than 2 minutes (a crash mid-search).
-- **P-8. One worker process only.** That makes its in-memory rate limit the shared one (NFR-4). Running two workers is out of scope.
-- **P-9. Shopify price check size.** 10 listings per store, pass at 9 of 10 per store, so each store ships or not on its own. (The PRD says "10-price check" without saying per store or in total.)
-- **P-10. FR-11 only in the grouped card.** The mixed grid holds different products, so a median there means nothing and nothing in it is called "Cheapest" today.
-- **P-11. Keep B12 or drop it.** With the worker doing all scraping, the Vercel check gates no FR. It is kept only because the user tied the C-8 tick to it. Drop it if the user unties them.
-- **P-12. Supabase free plan.** Not checked against current limits. Free projects may be paused after a period without activity, which would stop saved results loading (FR-23). Check the current rule during B1; if it applies, decide then (for example, open the site once a week, or a paid plan).
-- **P-13. Groq, if FR-13 is needed.** Runs on the server only (NFR-10), only for pairs the rules mark unclear, with the answer stored with the result. Details planned in A10.
-- **P-14. Invite list managed in the Supabase dashboard** (table editor or SQL). No invite screen.
-- **P-15. Sign-in link placement.** A text link in the existing header; no other layout change.
-- **P-16. Old results are kept.** No clean-up job in v1; the newest row per `query_key` is the one shown.
+The user's decisions on P-1 to P-16. "Accepted as proposed" means the text below it stands as written.
+
+
+- **P-1. Libraries.** `@supabase/supabase-js` in the worker and the site, `@supabase/ssr` for the sign-in cookie in Next.js. Both are Supabase's own packages; no other new dependency. **Decided: accepted as proposed.**
+- **P-2. Listings as one jsonb column** in `search_results`, not a separate listings table. A result is always read whole for one query, and v1 has no cross-search queries (price history is Later). **Decided: accepted as proposed.**
+- **P-3. `query_key`** = the query trimmed, inner spaces collapsed, lower case. The same rule the in-memory cache in `lib/connectors/index.ts` uses today. **Decided: accepted as proposed.**
+- **P-4. Job statuses `failed` and `expired`** in addition to `queued`, `running`, `done`, `blocked`. **Decided: accepted as proposed.**
+- **P-5. Worker on/off.** Heartbeat every 15 seconds; off when the last one is older than 60 seconds. The site creates no job while the worker is off. **Decided: accepted as proposed.**
+- **P-6. Timings.** Worker checks for jobs every 2 seconds; the page checks a job every 2 seconds and gives up after 30 seconds (NFR-2). **Decided: accepted as proposed.**
+- **P-7. Stale jobs.** On start, the worker expires queued jobs older than 5 minutes and fails running jobs older than 2 minutes (a crash mid-search). **Decided: accepted as proposed.**
+- **P-8. One worker process only.** That makes its in-memory rate limit the shared one (NFR-4). Running two workers is out of scope. **Decided: accepted as proposed.**
+- **P-9. Shopify price check size.** 10 listings per store, pass at 9 of 10 per store, so each store ships or not on its own. (The PRD says "10-price check" without saying per store or in total.) **Decided: 10 prices per store, a store passes at 9 of 10. A store that fails is "not shipped" and does not delay Release A.**
+- **P-10. FR-11 only in the grouped card.** The mixed grid holds different products, so a median there means nothing and nothing in it is called "Cheapest" today. **Decided: accepted as proposed.**
+- **P-11. Keep B12 or drop it.** With the worker doing all scraping, the Vercel check gates no FR. It is kept only because the user tied the C-8 tick to it. Drop it if the user unties them. **Decided: B12 is dropped. The site never scrapes, so a Vercel check of the Shopify scraper has no purpose. The C-8 tick for the Shopify scraper depends on step A9 only.**
+- **P-12. Supabase free plan.** Not checked against current limits. Free projects may be paused after a period without activity, which would stop saved results loading (FR-23). Check the current rule during B1; if it applies, decide then (for example, open the site once a week, or a paid plan). **Decided: stays open until B1. Not blocking Release A. Kept as a risk.**
+- **P-13. Groq, if FR-13 is needed.** Runs on the server only (NFR-10), only for pairs the rules mark unclear, with the answer stored with the result. Details planned in A10. **Decided: accepted as proposed.**
+- **P-14. Invite list managed in the Supabase dashboard** (table editor or SQL). No invite screen. **Decided: accepted as proposed.**
+- **P-15. Sign-in link placement.** A text link in the existing header; no other layout change. **Decided: accepted as proposed.**
+- **P-16. Old results are kept.** No clean-up job in v1; the newest row per `query_key` is the one shown. **Decided: accepted as proposed.**
 
 ## 6. Phase mapping
 
 The 8-phase tracker stays. The releases cut across it:
 - **Release A:** Phase 3 (scrapers, finish), Phase 4 (match and rank), Phase 6 (website, finish), Phase 7 first item (full test at phone and desktop sizes).
-- **Release B:** Phase 5 (database, login and worker), Phase 7 security check and the people on the invite list trying it, Phase 8 (put it online).
+- **Release B:** Phase 5 (database, login and worker), Phase 7 security check and the people on the invite list trying it, Phase 8 (put it online; README and screenshots are step B15).
+
+### Other decisions (2026-12-15)
+
+- **NFR-7 (robots.txt): adopted as written in the PRD.** A connector that conflicts with it is reported, not changed.
+- **Phase 7 wording:** "you and people on the invite list" try it.
+
+## Proposed (found during the build, not decided)
+
+None yet.
