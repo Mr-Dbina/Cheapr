@@ -1,0 +1,20 @@
+<!-- Hand-written stand-in for the page a Shopify store serves instead of JSON when it challenges a bot.
+     Shape follows Shopify's /challenge page (hCaptcha form, HTML 200). Not captured from a live store. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Challenge</title>
+  <script src="https://hcaptcha.com/1/api.js" async defer></script>
+</head>
+<body>
+  <main>
+    <h1>Before you continue to the store</h1>
+    <p>Confirm you are not a robot.</p>
+    <form action="/challenge" method="post">
+      <div class="h-captcha" data-sitekey="00000000-0000-0000-0000-000000000000"></div>
+      <button type="submit">Submit</button>
+    </form>
+  </main>
+</body>
+</html>

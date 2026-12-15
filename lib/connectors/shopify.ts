@@ -7,6 +7,13 @@ const REQUEST_GAP_MS = 1000
 // Each lookup costs a second, and the whole store has five.
 const MAX_VARIANT_LOOKUPS = 2
 const VARIANT_BUDGET_MS = 3500
+// Where a store sends a visitor it refuses: its login page, its password page, or Shopify's bot challenge.
+const BLOCK_PATH = /^\/(account\/login|password|challenge)(\/|$)/
+
+/** searchAll reports an error with this name as blocked (FR-14). */
+class BlockedError extends Error {
+  name = 'BlockedError'
+}
 
 type Json = Record<string, unknown>
 const isObject = (v: unknown): v is Json => typeof v === 'object' && v !== null && !Array.isArray(v)
@@ -89,6 +96,12 @@ export function shopifyConnector(store: ShopifyStore, gapMs = REQUEST_GAP_MS): C
       cache: 'no-store',
       headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
     })
+    // A refusal stops this store's search at once: no retry, no workaround (FR-14).
+    const finalPath = res.url ? new URL(res.url).pathname : ''
+    if (res.status === 403 || res.headers.get('cf-mitigated') === 'challenge' || BLOCK_PATH.test(finalPath)
+      || (res.ok && /html/i.test(res.headers.get('content-type') ?? ''))) {
+      throw new BlockedError(`${store.storeId} blocked this search: ${res.status === 403 ? 'http 403' : `a page instead of JSON (${finalPath || 'html'})`}`)
+    }
     if (!res.ok) throw new Error(`http ${res.status}`)
     // The body has no currency. Prices are only known to be PHP on the Philippine storefront.
     const locale = res.headers.get('content-language')
@@ -99,7 +112,8 @@ export function shopifyConnector(store: ShopifyStore, gapMs = REQUEST_GAP_MS): C
   return {
     storeId: store.storeId,
     async search(query, signal) {
-      const variantSignal = AbortSignal.any([signal, AbortSignal.timeout(VARIANT_BUDGET_MS)])
+      const stop = new AbortController()
+      const variantSignal = AbortSignal.any([signal, AbortSignal.timeout(VARIANT_BUDGET_MS), stop.signal])
       const params = new URLSearchParams({ q: query, 'resources[type]': 'product', 'resources[limit]': '10' })
       const body = await getJson(`/search/suggest.json?${params}`, signal)
       const parsed = parseSuggest(body, store, new Date().toISOString())
@@ -109,6 +123,8 @@ export function shopifyConnector(store: ShopifyStore, gapMs = REQUEST_GAP_MS): C
         try {
           Object.assign(listing, lowestVariant(await getJson(new URL(listing.url).pathname + '.js', variantSignal)))
         } catch (e) {
+          // A block stops the whole store, including lookups still waiting for their turn.
+          if (e instanceof BlockedError) { stop.abort(e); throw e }
           // The listing still has its lowest price; only the variant name is missing.
           console.warn(`[${store.storeId}] no variant details for ${listing.url}: ${e instanceof Error ? e.message : e}`)
         }

@@ -73,6 +73,49 @@ test('http errors and a non-PH storefront fail the store', async () => {
   await assert.rejects(shopifyConnector(store, 0).search('g304', AbortSignal.timeout(1000)), /PH storefront/)
 })
 
+const challengePage = (await import('node:fs')).readFileSync(new URL('./fixtures/shopify-challenge.html', import.meta.url), 'utf8')
+const html = (body: string, url: string, status = 200) => {
+  const res = new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8' } })
+  Object.defineProperty(res, 'url', { value: url })
+  return res
+}
+
+test('A1 (FR-14): a Shopify challenge page, login redirect or 403 is blocked after one request, no retry', async () => {
+  for (const answer of [
+    () => html(challengePage, 'https://pcworx.ph/challenge'),
+    () => html('<html>Log in</html>', 'https://pcworx.ph/account/login?checkout_url=%2Fsearch'),
+    () => html('<html>Forbidden</html>', 'https://pcworx.ph/search/suggest.json', 403),
+  ]) {
+    const calls = mock.method(globalThis, 'fetch', async () => answer())
+    await assert.rejects(shopifyConnector(store, 0).search('g304', AbortSignal.timeout(1000)), (e: Error) => e.name === 'BlockedError')
+    assert.equal(calls.mock.callCount(), 1)
+    mock.restoreAll()
+  }
+})
+
+test('A1 (FR-14): a blocked Shopify store is named as blocked and the other stores still show', async () => {
+  mock.method(globalThis, 'fetch', async () => html(challengePage, 'https://pcworx.ph/challenge'))
+  const searchAll = createSearchAll([shopifyConnector(store, 0), fake('datablitz', async () => [item({ storeId: 'datablitz', brand: 'Logitech' })])])
+  const result = await searchAll('logitech g304')
+  assert.deepEqual(result.errors.map(e => [e.storeId, e.blocked]), [['pcworx', true]])
+  const r = toResult('logitech g304', result)
+  assert.deepEqual([r.blocked, r.failed], [['pcworx'], []])
+  assert.deepEqual(r.mode === 'matched' && r.cluster.listings.map(l => l.store), ['datablitz'])
+})
+
+test('A1 (FR-14): a block on a variant lookup blocks the store and stops its other lookups', async () => {
+  const ranged = suggest(product({ price_max: '2000.00' }), product({ url: '/products/g305', price_max: '2000.00' }))
+  const answers = [reply(ranged), html(challengePage, 'https://pcworx.ph/challenge'), reply({ variants: [] })]
+  const calls = mock.method(globalThis, 'fetch', async () => answers.shift()!)
+  await assert.rejects(shopifyConnector(store, 50).search('g304', AbortSignal.timeout(1000)), (e: Error) => e.name === 'BlockedError')
+  assert.equal(calls.mock.callCount(), 2)
+})
+
+test('A1 (FR-14): a valid empty Shopify answer is no results, not blocked', async () => {
+  mock.method(globalThis, 'fetch', async () => reply(suggest(), { headers: { 'content-language': 'en-PH', 'content-type': 'application/json' } }))
+  assert.deepEqual(await shopifyConnector(store, 0).search('nothing', AbortSignal.timeout(1000)), [])
+})
+
 test('requests to one store are spaced out', async () => {
   const times: number[] = []
   mock.method(globalThis, 'fetch', async () => { times.push(performance.now()); return reply(suggest()) })
