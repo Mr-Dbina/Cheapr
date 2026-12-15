@@ -1,0 +1,162 @@
+[
+  {
+    "id": "q01",
+    "query": "logitech g304 mouse",
+    "kind": "gadget-model",
+    "why": "G304 X, G304 Lightspeed bundles and skates must not join the G304 group; titles without the word 'mouse' drop out",
+    "expect": "grouped-one-product",
+    "notes": "From spike/queries.json. Shopify target for A9: Datablitz, PCWorx, DynaQuest."
+  },
+  {
+    "id": "q02",
+    "query": "xiaomi redmi buds 6",
+    "kind": "gadget-model",
+    "why": "Buds 6 Active and Buds 6 Play are other products, but 'active' and 'play' are not in the other-product word list",
+    "expect": "grouped-one-product",
+    "notes": "Earlier list had 'redmi buds 6'; 'xiaomi' added so the brand is named. Mostly Lazada."
+  },
+  {
+    "id": "q03",
+    "query": "jbl go 4 speaker",
+    "kind": "gadget-model",
+    "why": "the model code is the single digit '4'; Go 3, Go Essential and Go 4 cases must stay out",
+    "expect": "grouped-one-product",
+    "notes": "From spike/queries.json. Shopify target for A9: Digital Walker, Beyond the Box."
+  },
+  {
+    "id": "q04",
+    "query": "royal kludge rk61 keyboard",
+    "kind": "gadget-model",
+    "why": "two-word brand; RK61 Plus and RK61 keycap sets must not join the group",
+    "expect": "grouped-one-product",
+    "notes": "From spike/queries.json. Shopify target for A9: PCWorx."
+  },
+  {
+    "id": "q05",
+    "query": "tp-link archer c6 router",
+    "kind": "gadget-model",
+    "why": "hyphenated brand; C6 must not match C64 or C6U, and hardware versions (v3, v4) must not split or wrongly join",
+    "expect": "grouped-one-product",
+    "notes": "From spike/queries.json. Shopify target for A9: PCWorx, DynaQuest."
+  },
+  {
+    "id": "q06",
+    "query": "hanabishi HHRCFS",
+    "kind": "digitless-model",
+    "why": "model code has no digit, must still group one product",
+    "expect": "grouped-one-product",
+    "notes": "The known case from Phase 1. Lazada only."
+  },
+  {
+    "id": "q07",
+    "query": "tp-link deco",
+    "kind": "digitless-model",
+    "why": "'Deco' is a product line, not one model (Deco X20, M4, X50): a digit-less word next to the brand must not group different models",
+    "expect": "mixed-grid",
+    "notes": "Negative digit-less case. Swap for a second real digit-less code if you know one. Shopify: PCWorx, DynaQuest."
+  },
+  {
+    "id": "q08",
+    "query": "sunsilk shampoo",
+    "kind": "branded-general",
+    "why": "brand with no model: sizes and scents are different products, so nothing may be grouped",
+    "expect": "mixed-grid",
+    "notes": "From spike/queries-general.json. Lazada only."
+  },
+  {
+    "id": "q09",
+    "query": "nescafe 3 in 1 coffee",
+    "kind": "branded-general",
+    "why": "'3' and '1' contain digits and can be read as a model code, grouping different pack sizes as one product",
+    "expect": "mixed-grid",
+    "notes": "From spike/queries-general.json. Lazada only."
+  },
+  {
+    "id": "q10",
+    "query": "molten basketball",
+    "kind": "branded-general",
+    "why": "brand with no model: ball sizes and models (BG3800, BG4500) must not group",
+    "expect": "mixed-grid",
+    "notes": "From spike/queries-general.json; also in the Lazada price check. Lazada only."
+  },
+  {
+    "id": "q11",
+    "query": "bear brand powdered milk",
+    "kind": "branded-general",
+    "why": "the word 'brand' is part of the brand name; pack sizes must not group",
+    "expect": "mixed-grid",
+    "notes": "From spike/queries-general.json. Lazada only."
+  },
+  {
+    "id": "q12",
+    "query": "oversized shirt",
+    "kind": "no-brand",
+    "why": "no brand: must be a mixed grid, never a grouped card",
+    "expect": "no-brand-grid",
+    "notes": "From spike/queries.json. Lazada only."
+  },
+  {
+    "id": "q13",
+    "query": "yoga mat",
+    "kind": "no-brand",
+    "why": "no brand; a seller brand in a title must not turn the query into a branded one",
+    "expect": "no-brand-grid",
+    "notes": "From spike/queries-general.json. Lazada only."
+  },
+  {
+    "id": "q14",
+    "query": "bed sheet queen size",
+    "kind": "no-brand",
+    "why": "'queen' is a size, not a brand or model",
+    "expect": "no-brand-grid",
+    "notes": "From spike/queries-general.json. Lazada only."
+  },
+  {
+    "id": "q15",
+    "query": "lip tint",
+    "kind": "no-brand",
+    "why": "no brand; app-only LazSelects rows must stay hidden",
+    "expect": "no-brand-grid",
+    "notes": "From spike/queries-general.json; also in the Lazada price check. Lazada only."
+  },
+  {
+    "id": "q16",
+    "query": "rice cooker",
+    "kind": "no-brand",
+    "why": "no brand; the link must open the size the price is for",
+    "expect": "no-brand-grid",
+    "notes": "The rice cooker variant-link case from Phase 1. Lazada only."
+  },
+  {
+    "id": "q17",
+    "query": "crocs classic clog",
+    "kind": "ordinary-word-trap",
+    "why": "'classic' sits next to the brand and must not become a digit-less model code",
+    "expect": "mixed-grid",
+    "notes": "From spike/queries.json. Lazada only."
+  },
+  {
+    "id": "q18",
+    "query": "penshoppe oversized shirt",
+    "kind": "ordinary-word-trap",
+    "why": "'oversized' sits next to the brand and titles often write OVERSIZED in capitals, which can make it a model code",
+    "expect": "mixed-grid",
+    "notes": "From spike/queries.json. Lazada only."
+  },
+  {
+    "id": "q19",
+    "query": "jbl filp 6",
+    "kind": "typo",
+    "why": "'filp' is in no title: must not crash or group a wrong product; a grid is the safe result",
+    "expect": "mixed-grid",
+    "notes": "Typo of 'jbl flip 6'. No typo correction in v1, so grouping is not expected. Shopify: Digital Walker, Beyond the Box."
+  },
+  {
+    "id": "q20",
+    "query": "electric fan na 16 inch",
+    "kind": "taglish",
+    "why": "the Filipino word 'na' and the size '16' must not become a brand or model",
+    "expect": "no-brand-grid",
+    "notes": "Taglish form of 'electric fan 16 inch' from spike/queries-general.json. Lazada only."
+  }
+]
