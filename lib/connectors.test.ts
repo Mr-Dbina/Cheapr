@@ -141,6 +141,16 @@ test('Lazada: no LazMall mark is unverified, "No Brand" is no brand, bad prices 
   for (const body of [null, {}, 'x', ['x']]) assert.throws(() => parseLazada(body, CHECKED), /unexpected response/)
 })
 
+test('Lazada: LazSelects items are dropped, the website cannot show their price', () => {
+  // Marks trimmed from a real search, spike/out/lazada/raw-lip-tint.json and stainless-steel-tumbler.json.
+  const rows = parseLazada([
+    lazadaItem({ itemUrl: '//www.lazada.com.ph/products/a.html', pClusterType: 'spu', icons: [{ type: 'text', text: 'Selected by Lazada', bizType: 'SPU' }, { type: 'img', bizType: 'lazMall' }] }),
+    lazadaItem({ itemUrl: '//www.lazada.com.ph/products/b.html', pClusterType: 'spu', icons: [{ type: 'img', bizType: 'lazMall' }] }),
+    lazadaItem({ itemUrl: '//www.lazada.com.ph/products/c.html' }),
+  ], CHECKED)
+  assert.deepEqual(rows.map(r => r.url), ['https://www.lazada.com.ph/products/c.html'])
+})
+
 test('Lazada links open the size the search price is for, and fall back to the plain link', () => {
   const url = (over: Record<string, unknown>) => parseLazada([lazadaItem(over)], CHECKED)[0].url
   assert.equal(url({ skuId: undefined }), 'https://www.lazada.com.ph/products/pdp-i1310856161.html')

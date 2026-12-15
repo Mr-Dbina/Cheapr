@@ -13,6 +13,10 @@ const BLOCK_URL = '_____tmd_____/punish'
 const BLOCK_JSON = /"action"\s*:\s*"captcha"/
 const BLOCK_TEXT = /captcha|slide to verify/i
 const OFFICIAL_BADGE = 'lazMall'
+// LazSelects items open only in Lazada's app: the website shows "switch to the app" and no price.
+// Search marks them with the "Selected by Lazada" badge, or only with pClusterType "spu" (both seen app-only on 2026-12-15).
+const APP_ONLY_BADGE = 'SPU'
+const APP_ONLY_CLUSTER = 'spu'
 // "pdp-i123.html" opens the store's default size; "pdp-i123-s456.html" opens size 456, the one the search price is for.
 const skuUrl = (pathname: string, skuId: string | null) => (skuId && /-i\d+\.html$/.test(pathname) ? pathname.replace(/\.html$/, `-s${skuId}.html`) : pathname)
 const NO_BRAND = 'no brand'
@@ -44,6 +48,10 @@ export function parseLazada(items: unknown, lastChecked: string): Listing[] {
     const path = text(i.itemUrl)
     if (!title || !path || !(price > 0)) {
       console.warn(`[lazada] dropped, no usable title, price or link: ${title ?? JSON.stringify(i.name)}`)
+      continue
+    }
+    if (i.pClusterType === APP_ONLY_CLUSTER || (Array.isArray(i.icons) && i.icons.some(b => isObject(b) && b.bizType === APP_ONLY_BADGE))) {
+      console.warn(`[lazada] dropped, app only (LazSelects): ${title}`)
       continue
     }
     const { hostname, pathname } = new URL(path, ORIGIN)
