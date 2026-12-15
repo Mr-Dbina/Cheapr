@@ -1,10 +1,10 @@
 import Link from 'next/link'
 
 const EXAMPLES = [
+  { query: 'rice cooker Hanabishi' },
   { query: 'Logitech G304' },
-  { query: 'Keychron K2' },
-  { query: 'RTX 4060' },
-  { query: 'mechanical keyboard', note: '(broad)' },
+  { query: 'oversized shirt', note: '(broad)' },
+  { query: 'sunscreen', note: '(broad)' },
 ]
 
 export function ExampleChips() {

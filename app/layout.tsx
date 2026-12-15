@@ -4,8 +4,8 @@ import { Logo } from '@/components/Logo'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: { default: 'Cheapr: compare gadget prices in the Philippines', template: '%s | Cheapr' },
-  description: 'Compare gadget prices across Lazada and Philippine gadget stores.',
+  title: { default: 'Cheapr: compare prices in the Philippines', template: '%s | Cheapr' },
+  description: 'Compare prices for any item across Lazada and Philippine online stores.',
 }
 
 export const viewport: Viewport = { viewportFit: 'cover' }
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           </header>
           <main className="flex-1">{children}</main>
           <footer className="border-t border-line py-6 text-center text-sm text-muted">
-            Cheapr preview. Lazada prices are sample data, not real offers.
+            Cheapr preview. Item prices from the stores, shipping not included.
           </footer>
         </div>
       </body>
