@@ -434,6 +434,41 @@ test('A8c: a title naming both sides (tri-mode) has no side, and a connection wo
     ['Acme X5 Wired Controller', 'Acme X5 Wired Controller USB Bluetooth'])
 })
 
+test('A8d (q04): titles with different version-count words are split by majority; titles with none stay', () => {
+  assert.deepEqual(pad('acme k61 keyboard',
+    'Acme K61 Tri-Mode Keyboard', 'Acme K61 Keyboard Three Modes Hotswap', 'Acme K61 3-Mode Keyboard Black', 'Acme K61 Dual Mode Keyboard',
+    'Acme K61 Keyboard 2.4G Wired Bluetooth',
+  ), ['Acme K61 Tri-Mode Keyboard', 'Acme K61 Keyboard Three Modes Hotswap', 'Acme K61 3-Mode Keyboard Black', 'Acme K61 Keyboard 2.4G Wired Bluetooth'])
+})
+
+test('A8d: one tri-mode and one dual-mode title, no majority, are not grouped (a safe grid)', () => {
+  const listings = acme('Acme K61 Tri-Mode Keyboard', 'Acme K61 2-Mode Keyboard', 'Acme K71 Keyboard')
+  assert.deepEqual(sameProduct('acme k61 keyboard', listings), [])
+  assert.equal(toResult('acme k61 keyboard', { listings, errors: [] }).mode, 'mixed')
+})
+
+test('A8d: a group where every title says "tri-mode", or every title says "dual mode", still groups', () => {
+  assert.deepEqual(pad('acme k61 keyboard', 'Acme K61 Tri-Mode Keyboard', 'Acme K61 Trimode Keyboard Red', 'Acme K61 Triple Mode Keyboard', 'Acme K61 Keyboard'),
+    ['Acme K61 Tri-Mode Keyboard', 'Acme K61 Trimode Keyboard Red', 'Acme K61 Triple Mode Keyboard', 'Acme K61 Keyboard'])
+  assert.deepEqual(pad('acme k61 keyboard', 'Acme K61 Dual Mode Keyboard', 'Acme K61 Dual-Mode Keyboard', 'Acme K61 Two Modes Keyboard'),
+    ['Acme K61 Dual Mode Keyboard', 'Acme K61 Dual-Mode Keyboard', 'Acme K61 Two Modes Keyboard'])
+})
+
+test('A8d: a count word counts only next to "mode", so "Dual Microphones" or "3 Colors" is no version', () => {
+  assert.deepEqual(pad('acme pods 6', 'Acme Pods 6 Dual Microphones', 'Acme Pods 6 Tri-Mode Earbuds', 'Acme Pods 6 Earbuds 3 Colors'),
+    ['Acme Pods 6 Dual Microphones', 'Acme Pods 6 Tri-Mode Earbuds', 'Acme Pods 6 Earbuds 3 Colors'])
+  // A title naming two counts ("Dual Mode / Tri-Mode") has no version and stays, like a tri-mode title in A8c.
+  assert.deepEqual(pad('acme k61 keyboard', 'Acme K61 Dual Mode / Tri-Mode Keyboard', 'Acme K61 Tri-Mode Keyboard'),
+    ['Acme K61 Dual Mode / Tri-Mode Keyboard', 'Acme K61 Tri-Mode Keyboard'])
+})
+
+test('A8d: a version-count word named in the search is respected', () => {
+  assert.deepEqual(pad('acme k61 dual mode keyboard', 'Acme K61 Dual Mode Keyboard', 'Acme K61 Dual Mode Keyboard Black', 'Acme K61 Tri-Mode Keyboard'),
+    ['Acme K61 Dual Mode Keyboard', 'Acme K61 Dual Mode Keyboard Black'])
+  assert.deepEqual(pad('acme k61 tri-mode keyboard', 'Acme K61 Tri-Mode Keyboard', 'Acme K61 Tri-Mode Dual Mode Keyboard', 'Acme K61 Dual Mode Keyboard'),
+    ['Acme K61 Tri-Mode Keyboard', 'Acme K61 Tri-Mode Dual Mode Keyboard'])
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
