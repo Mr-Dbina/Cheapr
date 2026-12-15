@@ -7,5 +7,29 @@
     "expect": "grouped-one-product",
     "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1.",
     "invalid": "invalid hold-out: no store listed the product"
+  },
+  {
+    "id": "h04",
+    "query": "samsung ep-ta800 charger",
+    "kind": "hold-out",
+    "why": "A8b fresh hold-out, phone accessory: model code with letters on both sides of a hyphen; never used while tuning",
+    "expect": "grouped-one-product",
+    "notes": "Chosen in A8b before any run, after the A8b fixes; run live once. Not part of SM-1. Never tuned on."
+  },
+  {
+    "id": "h05",
+    "query": "8bitdo ultimate 2c controller",
+    "kind": "hold-out",
+    "why": "A8b fresh hold-out, gaming: digit-letter model code after a family word; never used while tuning",
+    "expect": "grouped-one-product",
+    "notes": "Chosen in A8b before any run, after the A8b fixes; run live once. Not part of SM-1. Never tuned on."
+  },
+  {
+    "id": "h06",
+    "query": "huawei band 9",
+    "kind": "hold-out",
+    "why": "A8b fresh hold-out, wearable: digits-only model code after a family word; never used while tuning",
+    "expect": "grouped-one-product",
+    "notes": "Chosen in A8b before any run, after the A8b fixes; run live once. Not part of SM-1. Never tuned on."
   }
 ]
