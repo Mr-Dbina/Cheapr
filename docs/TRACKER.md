@@ -20,14 +20,15 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
 
 ## v1 releases
 
-- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: (YOU) Step A6: review and edit the drafted 20-query match list, spike/match-queries.json (about 10 minutes). Stopped here: A6 needs you.
+- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: Step A8, fix the 4 grouping misses from A7 (about half a day). Stopped here before A8: (YOU) check the A7 grades first.
   - [x] A1, 2026-12-15: a Shopify login, password or challenge page, or HTTP 403, counts as "blocked" after one request, no retry; the page names the store and still shows the others (FR-14). Commit 0ac0806.
   - [x] A2, 2026-12-15: when every store failed or was blocked, the page says "Could not check any store" and lists each store with its cause, not "No products found" (FR-15, FR-17). Checked live with Lazada simulated-blocked and the 5 Shopify stores unreachable. Commit 9632875.
   - [x] A3, 2026-12-15: app/search/loading.tsx shows "Checking stores…"; app/search/error.tsx shows a message and a "Try again" button (Next.js 16 retry()), so no blank page (FR-17). Checked live with a slowed search and a thrown error in a scratch copy. Commit 7a9b51b.
   - [x] A4, 2026-12-15: "too low" is now an unofficial price under 50% of the median of the other listings in its group (was 60% of the median official price); flagged, last, never "Cheapest"; grouped card only (FR-11, P-10). Wording conflict logged as P-17 in docs/PLAN.md. Commit 3e4987f.
   - [x] A5, 2026-12-15: every price view says "shipping not included": results header (grouped card and mixed grid), footer on every page, home page. No fix needed; a guard test added (FR-12). Checked live at 390 px. tsc, 40 of 40 tests and next build pass. Commit f416633.
   - 2026-12-15, A1 to A5 report decisions: P-17 accepted as built (a no-official-listing test added, passes, no rule change; commit 2c4b90d); the four PRD line changes approved; source-reading checks for A2 and A3 accepted, render-level tests moved to Later in docs/PLAN.md.
-  - [ ] A6: draft ready, waiting for the user's edit. 20 queries in spike/match-queries.json (commit 1f4b0d4); 6 aim at the Shopify stores for A9. Not approved yet.
+  - [x] A6, 2026-12-15: list approved as on disk (commit 1f4b0d4). Option (a): 7 brand-and-model queries, not 12 (the 12 came from the gadget-only plan). SM-1 is measured over q01 to q06 and q19, a smaller sample than planned. q07 stays a mixed-grid trap; brand-only queries expect a mixed grid (FR-9). Commit 47c8696.
+  - [x] A7, 2026-12-15: 20 queries run live one at a time, no blocks, fixtures in spike/match-fixtures/ (q01, q03, q04, q05, q07, q19 reusable for A9). SM-1 = 4 / 7 = 57.1%, under the 90% target; all 20: 16 / 20. Misses: q02, q03, q04 (other models in the group), q08 (brand-only search grouped). q19 ran without Lazada (local Chrome error, not a block). Offline check lib/match.test.ts, misses as TODO tests. Commits 6cc9c09, 5f097a3, ce029d9.
 - **Release B, public link (FR-18 to FR-23):** steps B1 to B11 and B13 to B15 in `docs/PLAN.md` (B12 dropped; B15 is the README and screenshots, for the portfolio). Starts after Release A. Not started.
 - Shopify stores count as shipped only after their 10-price check (step A9). A store that fails is marked "not shipped" here and does not delay Release A.
 
