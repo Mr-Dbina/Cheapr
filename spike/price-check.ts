@@ -1,9 +1,9 @@
 // THROWAWAY price spot check for Lazada PH. Usage: node spike/price-check.ts
-// For each query: parse the search the way the connector does, open the top row's link, and compare the price the page shows.
+// For each query: search through the app's Lazada connector (searchLazada), open the top row's link, and compare the price the page shows.
 // Stops at the first block, never works around it.
 import { setTimeout as sleep } from 'node:timers/promises'
 import { chromium } from 'playwright'
-import { parseLazada } from '../lib/connectors/lazada.ts'
+import { searchLazada } from '../lib/connectors/lazada.ts'
 
 const QUERIES: [string, string][] = [
   ['clothing', 'oversized shirt'],
@@ -25,11 +25,9 @@ const page = await browser.newPage()
 const rows: string[] = []
 try {
   for (const [kind, q] of QUERIES) {
-    const list = page.waitForResponse(r => r.url().includes('ajax=true') && r.url().includes('q='), { timeout: 30_000 })
-    await page.goto(`https://www.lazada.com.ph/catalog/?q=${encodeURIComponent(q)}`, { waitUntil: 'domcontentloaded' })
-    const body = await (await list).json().catch(() => null)
-    if (BLOCKED.test(page.url()) || !body?.mods?.listItems) { console.log(`STOP  blocked or no list on "${q}": ${page.url()}`); break }
-    const [top] = parseLazada(body.mods.listItems, new Date().toISOString())
+    const result = await searchLazada(q)
+    if (result.status === 'blocked') { console.log(`STOP  blocked on "${q}": ${result.reason}`); break }
+    const [top] = result.rows
     await sleep(GAP_MS)
 
     await page.goto(top.url, { waitUntil: 'domcontentloaded' })
@@ -47,4 +45,6 @@ try {
 } finally {
   await browser.close()
 }
+// searchLazada's own browser keeps the process alive.
+setImmediate(() => process.exit())
 console.log(`\n${rows.filter(r => r.includes('| yes |')).length} of ${rows.length} match`)
