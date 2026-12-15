@@ -45,3 +45,30 @@ test('a price far below the official ones is flagged, last, and never cheapest',
 test('no listings gives no rows', () => {
   assert.deepEqual(rankListings([], false), [])
 })
+
+test('A2 (FR-15, FR-17): every store failing is one message with each store and its cause', async () => {
+  const { everyStoreFailed, storeProblems } = await import('./failures.ts')
+  const errors = [
+    { storeId: 'lazada' as const, reason: 'Lazada blocked this search: simulated block', blocked: true as const },
+    ...(['datablitz', 'pcworx', 'dynaquest', 'digitalwalker', 'beyondthebox'] as const).map(storeId => ({ storeId, reason: 'fetch failed' })),
+  ]
+  const r = toResult('logitech g304', { listings: [], errors })
+  assert.equal(everyStoreFailed(r), true)
+  assert.deepEqual(storeProblems(r), [
+    'Lazada blocked this search.',
+    'Datablitz could not be checked: fetch failed.',
+    'PCWorx could not be checked: fetch failed.',
+    'DynaQuest could not be checked: fetch failed.',
+    'Digital Walker could not be checked: fetch failed.',
+    'Beyond the Box could not be checked: fetch failed.',
+  ])
+})
+
+test('A2 (FR-15): some stores failing, or a valid empty answer, is not "every store failed"', async () => {
+  const { everyStoreFailed } = await import('./failures.ts')
+  const some = toResult('logitech g304', { listings: [item({ price: 1695 })], errors: [{ storeId: 'pcworx', reason: 'timeout' }] })
+  assert.equal(everyStoreFailed(some), false)
+  assert.equal(everyStoreFailed(toResult('nothing here', { listings: [], errors: [] })), false)
+  const fiveOfSix = toResult('x', { listings: [], errors: (['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker'] as const).map(storeId => ({ storeId, reason: 'timeout' })) })
+  assert.equal(everyStoreFailed(fiveOfSix), false)
+})

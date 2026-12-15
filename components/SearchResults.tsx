@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { everyStoreFailed, storeProblems } from '@/lib/failures'
 import { rankListings } from '@/lib/rank'
 import { STORES } from '@/lib/stores'
 import type { SearchResult } from '@/lib/types'
@@ -20,6 +21,19 @@ export function SearchResults({ result }: { result: SearchResult }) {
       {!!result.failed?.length && <p className="mt-1 text-sm text-warn">Could not check {result.failed.map(id => STORES[id].name).join(', ')}. Try again later.</p>}
     </>
   )
+
+  // Every store failed: say so and why, instead of "no products found" (FR-15, FR-17).
+  if (everyStoreFailed(result)) {
+    return (
+      <div className="py-14 text-center">
+        <h1 className="text-xl font-semibold break-words">Could not check any store for “{result.query}”</h1>
+        <p className="mt-1 text-muted">Every store failed for this search. Try again later.</p>
+        <ul className="mt-3">
+          {storeProblems(result).map(line => <li key={line} className="mt-1 text-sm text-warn">{line}</li>)}
+        </ul>
+      </div>
+    )
+  }
 
   if (!all.length) {
     return (
