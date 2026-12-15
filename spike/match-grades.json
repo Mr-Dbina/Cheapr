@@ -1,7 +1,8 @@
 {
   "q01": {
     "notTheProduct": [],
-    "note": "All 17 grouped titles are the Logitech G304. Colours (black, white) are variants. Very low unofficial prices are for the too-low flag (FR-11), not grouping."
+    "note": "All 17 grouped titles are the Logitech G304. Colours (black, white) are variants. Very low unofficial prices are for the too-low flag (FR-11), not grouping.",
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: no change. All 17 titles are the G304 Lightspeed; Black and White are colours."
   },
   "q02": {
     "notTheProduct": [
@@ -66,7 +67,8 @@
         "reason": "Redmi Buds 6 Play, another product"
       }
     ],
-    "note": "The other grouped titles are the Redmi Buds 6."
+    "note": "The other grouped titles are the Redmi Buds 6.",
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: no change. All 9 titles are the Redmi Buds 6; one title says \"Global Version\" and no title names another version (a market label in one title is not two versions)."
   },
   "q03": {
     "notTheProduct": [
@@ -86,7 +88,8 @@
         "reason": "one listing sells the Go 3 and the Go 4; the price may be for the Go 3"
       }
     ],
-    "note": "The other grouped titles are the JBL Go 4."
+    "note": "The other grouped titles are the JBL Go 4.",
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: no change. All 6 titles are the JBL Go 4; the Datablitz colour list is colours."
   },
   "q04": {
     "notTheProduct": [
@@ -99,17 +102,62 @@
         "url": "https://www.lazada.com.ph/products/pdp-i3745230592-s19779238514.html",
         "title": "RK Royal Kludge RK61 RKG68 RK71 RK84 RK87 RK100 RK98 RK96 RK92 RGB Hot Swappable Wired Bluetooth 2.4G Wireless Mechanical Gaming Keyboard",
         "reason": "one listing sells 10 keyboard models; the price may be for another model"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i3442837827-s17663876883.html",
+        "title": "Royal Kludge DUAL RK61 RGB 61 Keys Dual Mode Bluetooth 5.2 and Wired Mechanical Gaming Keyboard with Hot Swappable Switches (Black, White) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
+        "reason": "dual-mode RK61 (Bluetooth and wired, no 2.4G) in a card of 8 tri-mode RK61 listings: two versions sold at different prices (strict rule, P-24)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i2536627791-s11727049809.html",
+        "title": "Royal Kludge RK61 Dual Mode Non-Hotswap RGB Mechanical Keyboard Bluetooth COD",
+        "reason": "dual-mode RK61 (Bluetooth and wired, no 2.4G) in a card of 8 tri-mode RK61 listings: two versions sold at different prices (strict rule, P-24)"
       }
     ],
-    "note": "The other grouped titles are the RK61 (wired, dual-mode and tri-mode versions of the same keyboard)."
+    "note": "Strict regrade 2026-12-15: the card holds 8 tri-mode RK61 listings (6 Datablitz \"Tri-Mode\" at 2,595, Lazada \"Tri-Mode\" 1,699, Lazada \"2.4G Wireless Wired ... with Bluetooth 5.0\" 1,664) and 2 dual-mode RK61 listings (Lazada \"DUAL RK61 ... Dual Mode Bluetooth 5.2 and Wired\" 1,709, \"RK61 Dual Mode Non-Hotswap\" 1,500). The tri-mode version is the majority, so the dual-mode listings are marked as not the product. The RK61 RK71 and 10-model listings stay marked as before.",
+    "old": {
+      "verdict": "pass",
+      "notTheProduct": [
+        {
+          "url": "https://www.lazada.com.ph/products/pdp-i3283402700-s16593182908.html",
+          "title": "✨IntroPH STOCK from Royal Kludge RK61 RK71 Wireless Bluetooth 3.0 USB RGB Backlit Mechanical Game Keyboard is loading",
+          "reason": "one listing sells the RK61 and the RK71; the price may be for the RK71"
+        },
+        {
+          "url": "https://www.lazada.com.ph/products/pdp-i3745230592-s19779238514.html",
+          "title": "RK Royal Kludge RK61 RKG68 RK71 RK84 RK87 RK100 RK98 RK96 RK92 RGB Hot Swappable Wired Bluetooth 2.4G Wireless Mechanical Gaming Keyboard",
+          "reason": "one listing sells 10 keyboard models; the price may be for another model"
+        }
+      ],
+      "note": "The other grouped titles are the RK61 (wired, dual-mode and tri-mode versions of the same keyboard)."
+    },
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: pass -> miss"
   },
   "q05": {
     "notTheProduct": [],
-    "note": "One grouped listing, the Archer C6. The Archer C64 rows from Datablitz, PCWorx and DynaQuest were correctly left out."
+    "note": "One grouped listing, the Archer C6. The Archer C64 rows from Datablitz, PCWorx and DynaQuest were correctly left out.",
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: no change. One listing, the Archer C6."
   },
   "q06": {
-    "notTheProduct": [],
-    "note": "Both grouped listings are the Hanabishi HHRCFS. Sizes differ (one listing offers 7 sizes and links the 1.4L; the other is the 10L), treated as variants of one model, like colours. User to confirm."
+    "notTheProduct": [
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i1310856161-s4779308694.html",
+        "title": "Hanabishi Rice Cooker HHRCFS Rice Cooker with Food Steamer in 7 Sizes",
+        "reason": "the card mixes two sizes of the HHRCFS at very different prices (the 7-size listing links the 1.4L at 975; this other listing is the 10L, model HHRC 100FS, at 6,098); one each, no majority, so neither is the one version (strict rule, P-24)"
+      },
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i1056216560-s26463226298.html",
+        "title": "Hanabishi Rice Cooker 10L 50 Cups w/ Food Steamer Flower Design HHRCFS Original w/ 1 Year Warranty HHRC 100FS",
+        "reason": "the card mixes two sizes of the HHRCFS at very different prices (the 7-size listing links the 1.4L at 975; this other listing is the 10L, model HHRC 100FS, at 6,098); one each, no majority, so neither is the one version (strict rule, P-24)"
+      }
+    ],
+    "note": "Strict regrade 2026-12-15: the A7 grade treated sizes like colours and asked the user to confirm. Under \"one product version\", a 1.4L and a 10L rice cooker sold at 975 and 6,098 are two versions with different prices, the same reasoning as P-24. One listing each, no majority, so both are marked. Grader reading of size = version; the user may overrule.",
+    "old": {
+      "verdict": "pass",
+      "notTheProduct": [],
+      "note": "Both grouped listings are the Hanabishi HHRCFS. Sizes differ (one listing offers 7 sizes and links the 1.4L; the other is the 10L), treated as variants of one model, like colours. User to confirm."
+    },
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: pass -> miss"
   },
   "q08": {
     "notTheProduct": [],

@@ -5,10 +5,12 @@
   },
   "h04": {
     "notTheProduct": [],
-    "note": "Graded by reading the title: the one grouped listing is a Samsung EP-TA800 25W charger (sold with a cable). A group of 1 listing: it passes the expect, but compares no stores."
+    "note": "Graded by reading the title: the one grouped listing is a Samsung EP-TA800 25W charger (sold with a cable). A group of 1 listing: it passes the expect, but compares no stores.",
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: no change. One listing, the EP-TA800."
   },
   "h06": {
     "notTheProduct": [],
-    "note": "Graded by reading the titles: both grouped listings are the HUAWEI Band 9. Both are Lazada rows; no Shopify store listed the Band 9."
+    "note": "Graded by reading the titles: both grouped listings are the HUAWEI Band 9. Both are Lazada rows; no Shopify store listed the Band 9.",
+    "regrade": "strict rule (2026-12-15, P-24): a group must contain one product version; colours stay variants: no change. Both titles are the HUAWEI Band 9."
   }
 }

@@ -31,17 +31,17 @@
   },
   "sm1": {
     "formula": "SM-1 = passes / judged, over q01-q06 and q19; too-few-rows and not-run queries are excluded",
-    "pass": 7,
+    "pass": 5,
     "judged": 7,
     "excluded": 0,
-    "percent": 100
+    "percent": 71.4
   },
   "all20": {
     "formula": "passes / judged, over all 20 queries (reported beside SM-1, not SM-1)",
-    "pass": 20,
+    "pass": 18,
     "judged": 20,
     "excluded": 0,
-    "percent": 100
+    "percent": 90
   },
   "verdicts": [
     {
@@ -285,7 +285,7 @@
       "tag": "A7",
       "sm1": true,
       "shopifyA9": true,
-      "status": "pass",
+      "status": "miss",
       "got": "grouped",
       "rows": 90,
       "grouped": [
@@ -350,7 +350,10 @@
           "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-blue-switch-1"
         }
       ],
-      "wrong": []
+      "wrong": [
+        "https://www.lazada.com.ph/products/pdp-i3442837827-s17663876883.html",
+        "https://www.lazada.com.ph/products/pdp-i2536627791-s11727049809.html"
+      ]
     },
     {
       "id": "q05",
@@ -379,7 +382,7 @@
       "tag": "A7",
       "sm1": true,
       "shopifyA9": false,
-      "status": "pass",
+      "status": "miss",
       "got": "grouped",
       "rows": 40,
       "grouped": [
@@ -396,7 +399,10 @@
           "url": "https://www.lazada.com.ph/products/pdp-i1056216560-s26463226298.html"
         }
       ],
-      "wrong": []
+      "wrong": [
+        "https://www.lazada.com.ph/products/pdp-i1310856161-s4779308694.html",
+        "https://www.lazada.com.ph/products/pdp-i1056216560-s26463226298.html"
+      ]
     },
     {
       "id": "q07",
