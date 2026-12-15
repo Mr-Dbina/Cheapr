@@ -10,8 +10,8 @@
   },
   "regression": {
     "formula": "regression = passes / judged, over h01 and h02 (tuned on in A8b); not SM-1, not hold-out",
-    "pass": 2,
-    "judged": 2,
+    "pass": 3,
+    "judged": 3,
     "excluded": 0,
     "percent": 100
   },
@@ -270,6 +270,19 @@
           "url": "https://www.lazada.com.ph/products/pdp-i5151314279-s30483213581.html"
         }
       ],
+      "wrong": []
+    },
+    {
+      "id": "h05",
+      "query": "8bitdo ultimate 2c controller",
+      "expect": "mixed-grid",
+      "tag": "regression",
+      "sm1": false,
+      "shopifyA9": false,
+      "status": "pass",
+      "got": "mixed-grid",
+      "rows": 68,
+      "grouped": [],
       "wrong": []
     }
   ]
