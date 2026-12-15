@@ -46,6 +46,27 @@ function isLetterModel(query: string, i: number, brandWords: Set<string>, listin
   return inCapitals >= 2 && inCapitals * 2 > naming
 }
 
+/**
+ * The model codes a search names, as family and number: "rk61" is family "rk", number "61". A code of digits only takes the
+ * word before it as its family, so "go 4" is family "go", number "4".
+ */
+function modelCodes(words: string[]): { family: string; num: string }[] {
+  return words.flatMap((w, i) => {
+    if (!/\d/.test(w) || SPEC.test(w)) return []
+    const m = w.match(/^([a-z]+)-?(\d[a-z0-9.]*)$/)
+    if (m) return [{ family: m[1], num: m[2] }]
+    return /^\d/.test(w) && /^[a-z]+$/.test(words[i - 1] ?? '') ? [{ family: words[i - 1], num: w }] : []
+  })
+}
+
+/** A title naming a second model of the same family ("RK61 RK71", "Go 4 / Go 5") may be priced for either one. */
+function namesOtherModel(title: string[], codes: { family: string; num: string }[]): boolean {
+  return codes.some(({ family, num }) => title.some((w, j) => {
+    const other = w.match(new RegExp(`^${family}-?(\\d[a-z0-9.]*)$`))?.[1] ?? (w === family && /^\d/.test(title[j + 1] ?? '') ? title[j + 1] : null)
+    return other !== null && other !== num
+  }))
+}
+
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''
 
 /** Listings that are surely the searched product. Empty when unsure: no match is better than a wrong "cheapest". */
@@ -56,9 +77,11 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   const hasBrand = [...brands].some(b => ` ${words.join(' ')} `.includes(` ${b} `))
   const brandWords = new Set([...brands].flatMap(b => b.split(' ')))
   if (!hasBrand || !words.some((w, i) => (/\d/.test(w) && !SPEC.test(w)) || isLetterModel(query, i, brandWords, listings))) return []
+  const codes = modelCodes(words)
   const matches = listings.filter(l => {
-    const title = new Set(wordsOf(fullTitle(l)))
-    return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w))
+    const ordered = wordsOf(fullTitle(l))
+    const title = new Set(ordered)
+    return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes)
   })
   return new Set(matches.map(capacity)).size > 1 ? [] : matches
 }

@@ -12,7 +12,7 @@ const grades = loadGrades()
 const live: { verdicts?: { id: string; status: string }[] } = existsSync(RESULTS_FILE) ? JSON.parse(readFileSync(RESULTS_FILE, 'utf8')) : {}
 const liveStatus = (id: string) => live.verdicts?.find(v => v.id === id)?.status
 // A7 misses whose A8 fix has not landed yet; empty once A8 is done.
-const PENDING = new Set(['q02', 'q03', 'q04'])
+const PENDING = new Set(['q02'])
 const pending = (id: string) => (PENDING.has(id) ? 'A8 fix pending' : undefined)
 
 for (const q of queries) {

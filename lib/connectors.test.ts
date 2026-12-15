@@ -328,6 +328,23 @@ test('A8 (q08): a letter code written in capitals by most titles that name it is
   assert.deepEqual(sameProduct('acme ZRCFS', [...listings, ...acme('Acme Zrcfs steamer')]), [])
 })
 
+test('A8 (q03, q04): a title naming a second model of the same family is not grouped', () => {
+  const titles = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+  // Code with letters: the family is its letters.
+  assert.deepEqual(titles('acme ak61 keyboard',
+    'Acme AK61 Keyboard Tri-Mode', 'Acme AK61 AK-71 Wireless Keyboard', 'Acme AK61 AK71 Keyboard', 'Acme AK61 / AK84 / AK100 Keyboard', 'Acme AK61 61 Keys 2.4G Keyboard',
+  ), ['Acme AK61 Keyboard Tri-Mode', 'Acme AK61 61 Keys 2.4G Keyboard'])
+  // Code of digits only: the family is the word before it, written apart or joined.
+  assert.deepEqual(titles('acme zoom 4 speaker',
+    'Acme Zoom 4 Speaker Blue', 'Acme ZOOM 4 / ZOOM 5 Speaker', 'Acme Zoom 3 / Zoom 4 Speaker', 'Acme Zoom 4 Speaker Zoom5', 'Acme Zoom 4 Speaker 5W 4 Colors',
+  ), ['Acme Zoom 4 Speaker Blue', 'Acme Zoom 4 Speaker 5W 4 Colors'])
+})
+
+test('A8: size variants of one model still group', () => {
+  assert.deepEqual(sameProduct('acme ac18 rice cooker', acme('Acme AC18 Rice Cooker 1.4L', 'Acme AC18 Rice Cooker 10L', 'Acme AC18 Rice Cooker 1.8 Liters'))
+    .map(l => l.price), [100, 101, 102])
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
