@@ -116,23 +116,55 @@ const countOf = (w: string) => VERSION_COUNT.get(w) ?? (/^[1-4]$/.test(w) ? w : 
  * counts, has none and stays. Tri-mode titles often name every connection mode too, so only these words are compared here.
  * The count with a strict majority stays; with no majority nothing is grouped (FR-9). A searched count is in every title.
  */
-function splitVersionCount(matches: StoreListing[]): StoreListing[] {
-  const versions = matches.map(l => {
-    const words = wordsOf(fullTitle(l))
-    const s = new Set(words.flatMap((w, i) => {
-      const joined = w.match(/^([a-z0-9]+?)-?modes?$/)?.[1]
-      const c = joined ? countOf(joined) : /^modes?$/.test(words[i + 1] ?? '') ? countOf(w) : undefined
-      return c ? [c] : []
-    }))
-    return s.size === 1 ? [...s][0] : null
-  })
+const splitVersionCount = (matches: StoreListing[]) => keepMajority(matches, matches.map(l => {
+  const words = wordsOf(fullTitle(l))
+  const s = new Set(words.flatMap((w, i) => {
+    const joined = w.match(/^([a-z0-9]+?)-?modes?$/)?.[1]
+    const c = joined ? countOf(joined) : /^modes?$/.test(words[i + 1] ?? '') ? countOf(w) : undefined
+    return c ? [c] : []
+  }))
+  return s.size === 1 ? [...s][0] : null
+}))
+
+/** Keeps the label with a strict majority of the labelled titles, plus the titles with no label; no majority groups nothing (FR-9). */
+function keepMajority(matches: StoreListing[], labels: (string | null)[]): StoreListing[] {
   const counts = new Map<string, number>()
-  versions.forEach(v => v && counts.set(v, (counts.get(v) ?? 0) + 1))
+  labels.forEach(v => v && counts.set(v, (counts.get(v) ?? 0) + 1))
   if (counts.size < 2) return matches
-  const named = versions.filter(Boolean).length
+  const named = labels.filter(Boolean).length
   const keep = [...counts].find(([, n]) => n * 2 > named)?.[0]
-  return keep ? matches.filter((_, i) => versions[i] === keep || versions[i] === null) : []
+  return keep ? matches.filter((_, i) => labels[i] === keep || labels[i] === null) : []
 }
+
+// Size units, one closed family (P-25): a 1.4L and a 10L cooker are two products. Add a unit only with a test. Not "g": "2.4G" is wireless.
+const SIZE_UNIT = new Map([['l', 'l'], ['ltr', 'l'], ['liter', 'l'], ['liters', 'l'], ['litre', 'l'], ['litres', 'l'], ['ml', 'ml'], ['kg', 'kg']])
+
+/**
+ * Titles naming different sizes are not grouped together. "1.8L" and "1.8 Liters" are one size. A title naming several sizes
+ * ("in 7 Sizes", "1.4L / 1.8L") is priced for one of them, so it is its own label. No size: no label, the title stays.
+ */
+const splitSize = (matches: StoreListing[]) => keepMajority(matches, matches.map(l => {
+  const words = wordsOf(fullTitle(l))
+  if (words.includes('sizes')) return 'several'
+  const s = new Set(words.flatMap((w, i) => {
+    const [, n, unit] = w.match(/^(\d+(?:\.\d+)?)([a-z]+)$/) ?? (/^\d+(\.\d+)?$/.test(w) ? [w, w, words[i + 1] ?? ''] : [])
+    return n && SIZE_UNIT.has(unit) ? [`${Number(n)}${SIZE_UNIT.get(unit)}`] : []
+  }))
+  return s.size > 1 ? 'several' : s.size ? [...s][0] : null
+}))
+
+/**
+ * Titles naming different part numbers ("A1614", "A1611H11": 1 or 2 letters, then 3+ digits) are different versions (P-26).
+ * Letters after the number are a SKU suffix, so "A1611H11" is "A1611". The searched code written another way ("CH520" for
+ * "WH-CH520") is not a part number: its digits are the searched number. A title naming two part numbers is its own label.
+ */
+const splitPartNumber = (matches: StoreListing[], codes: { num: string }[]) => keepMajority(matches, matches.map(l => {
+  const s = new Set(wordsOf(fullTitle(l)).flatMap(w => {
+    const part = joinHyphens(w).match(/^([a-z]{1,2})(\d{3,})[a-z0-9]*$/)
+    return part && !codes.some(c => c.num === part[2]) ? [part[1] + part[2]] : []
+  }))
+  return s.size > 1 ? 'several' : s.size ? [...s][0] : null
+}))
 
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''
 
@@ -145,7 +177,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   const brandWords = new Set([...brands].flatMap(b => b.split(' ')))
   if (!hasBrand || !words.some((w, i) => (/\d/.test(w) && !SPEC.test(w)) || isLetterModel(query, i, brandWords, listings))) return []
   const codes = modelCodes(words)
-  const matches = splitVersionCount(splitConnectivity(listings.filter(l => {
+  const matches = splitPartNumber(splitSize(splitVersionCount(splitConnectivity(listings.filter(l => {
     const ordered = wordsOf(fullTitle(l))
     const title = new Set(ordered)
     // "power bank" is in a title that writes "Powerbank": two adjacent searched words joined equal one title word.
@@ -154,7 +186,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
     const has = (w: string, i: number) => title.has(w) || joined(w, words[i + 1]) || joined(words[i - 1], w)
     return words.every(has) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
       && !namesSubModel(ordered, words, codes)
-  })))
+  })))), codes)
   return new Set(matches.map(capacity)).size > 1 ? [] : matches
 }
 

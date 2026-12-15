@@ -286,7 +286,8 @@ test('a model code without digits counts when titles write it in capitals', () =
     item({ storeId: 'lazada', title, brand: 'Hanabishi', price, official, url: `https://www.lazada.com.ph/products/${price}.html` })
   const listings = [
     lazada('Hanabishi Rice Cooker HHRCFS with Food Steamer in 7 Sizes', 975),
-    lazada('HANABISHI HHRCFS 1.8L Rice Cooker Original', 1050, false),
+    // A8e (P-25): no size here; a "1.8L" title beside the 7-size listing is now split as another size.
+    lazada('HANABISHI HHRCFS Rice Cooker Original', 1050, false),
     lazada('Hanabishi Classic Rice Cooker HRC-18', 996),
     lazada('Hanabishi Classic Jar Rice Cooker', 1290),
   ]
