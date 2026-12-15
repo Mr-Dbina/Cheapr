@@ -197,6 +197,43 @@ test('any item: a brand and model match, a broad search stays mixed', () => {
   assert.deepEqual(broad.mode === 'mixed' && broad.listings.map(l => l.price), [975, 996, 499])
 })
 
+test('a model code without digits counts when titles write it in capitals', () => {
+  const lazada = (title: string, price: number, official = true) =>
+    item({ storeId: 'lazada', title, brand: 'Hanabishi', price, official, url: `https://www.lazada.com.ph/products/${price}.html` })
+  const listings = [
+    lazada('Hanabishi Rice Cooker HHRCFS with Food Steamer in 7 Sizes', 975),
+    lazada('HANABISHI HHRCFS 1.8L Rice Cooker Original', 1050, false),
+    lazada('Hanabishi Classic Rice Cooker HRC-18', 996),
+    lazada('Hanabishi Classic Jar Rice Cooker', 1290),
+  ]
+  for (const q of ['hanabishi HHRCFS', 'Hanabishi hhrcfs', 'HHRCFS hanabishi']) {
+    const r = toResult(q, { listings, errors: [] })
+    assert.equal(r.mode, 'matched', q)
+    // Lazada keeps its cheapest official row and its cheapest unverified row.
+    assert.deepEqual(r.mode === 'matched' && r.cluster.listings.map(l => [l.price, l.official]), [[975, true], [1050, false]], q)
+  }
+  // One title in capitals is not enough: one seller's spelling is not a model.
+  assert.equal(toResult('hanabishi HHRCFS', { listings: listings.slice(0, 1), errors: [] }).mode, 'mixed')
+  // An ordinary word next to the brand and in 2+ titles is still not a model, even typed in capitals.
+  assert.equal(toResult('Hanabishi classic', { listings, errors: [] }).mode, 'mixed')
+  assert.equal(toResult('Hanabishi CLASSIC', { listings, errors: [] }).mode, 'mixed')
+  const shirts = ['Uniqlo Oversized Shirt Cotton', 'Uniqlo Oversized Shirt Linen', 'UNIQLO OVERSIZED SHIRT BLACK']
+    .map((title, n) => item({ storeId: 'lazada', title, brand: 'Uniqlo', price: 500 + n, url: `https://www.lazada.com.ph/products/s${n}.html` }))
+  assert.equal(toResult('oversized shirt', { listings: shirts, errors: [] }).mode, 'mixed')
+  assert.equal(toResult('Uniqlo shirt', { listings: shirts, errors: [] }).mode, 'mixed')
+})
+
+test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
+  const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
+    xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
+  const r = toResult('logitech g304', {
+    listings: rows(['lazada', 1490, false], ['lazada', 1390, false], ['lazada', 1590, true], ['lazada', 1650, true], ['datablitz', 1600, true], ['datablitz', 1700, true]),
+    errors: [],
+  })
+  assert.deepEqual(r.mode === 'matched' && r.cluster.listings.map(l => [l.store, l.price, l.official]),
+    [['lazada', 1390, false], ['lazada', 1590, true], ['datablitz', 1600, true]])
+})
+
 test('sold-out prices are shown but never the cheapest', () => {
   const r = toResult('logitech g304', {
     listings: [item({ price: 500, inStock: false, brand: 'Logitech' }), item({ storeId: 'datablitz', price: 1600 }), item({ storeId: 'datablitz', price: 1700 })],

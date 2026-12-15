@@ -24,6 +24,24 @@ const normalize = (s: string) => s.toLowerCase().replace(/[™®©]/g, ' ')
 const wordsOf = (s: string) => normalize(s).split(/[^a-z0-9.+-]+/).filter(Boolean)
 const squash = (s: string) => normalize(s).replace(/[^a-z0-9]+/g, '')
 const fullTitle = (l: StoreListing) => (l.brand ? `${l.brand} ${l.title}` : l.title)
+const rawWordsOf = (s: string) => s.replace(/[™®©]/g, ' ').split(/[^A-Za-z0-9.+-]+/).filter(Boolean)
+
+/**
+ * A code without digits ("HHRCFS") is a model when it has 4+ letters, is typed in capitals or next to the brand,
+ * and 2+ titles write it in capitals. Ordinary words ("Shirt", "Classic") are not written that way, so they never count.
+ */
+function isLetterModel(query: string, i: number, brandWords: Set<string>, listings: StoreListing[]): boolean {
+  const raw = rawWordsOf(query)
+  const w = raw[i]
+  if (!/^[A-Za-z]{4,}$/.test(w) || brandWords.has(w.toLowerCase())) return false
+  const nextToBrand = [raw[i - 1], raw[i + 1]].some(n => n && brandWords.has(n.toLowerCase()))
+  if (w !== w.toUpperCase() && !nextToBrand) return false
+  const code = w.toUpperCase()
+  // A title in all capitals writes every word that way, so it says nothing.
+  const inCapitals = listings.filter(l => /[a-z]/.test(l.title) && rawWordsOf(fullTitle(l)).includes(code))
+  return inCapitals.length >= 2
+}
+
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''
 
 /** Listings that are surely the searched product. Empty when unsure: no match is better than a wrong "cheapest". */
@@ -32,7 +50,8 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   // Any item: the brand list is the brands the stores returned, so "Hanabishi" counts once a store names it.
   const brands = new Set(listings.flatMap(l => (l.brand ? [wordsOf(l.brand).join(' ')] : [])))
   const hasBrand = [...brands].some(b => ` ${words.join(' ')} `.includes(` ${b} `))
-  if (!hasBrand || !words.some(w => /\d/.test(w) && !SPEC.test(w))) return []
+  const brandWords = new Set([...brands].flatMap(b => b.split(' ')))
+  if (!hasBrand || !words.some((w, i) => (/\d/.test(w) && !SPEC.test(w)) || isLetterModel(query, i, brandWords, listings))) return []
   const matches = listings.filter(l => {
     const title = new Set(wordsOf(fullTitle(l)))
     return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w))
