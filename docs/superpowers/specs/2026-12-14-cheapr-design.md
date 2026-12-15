@@ -5,7 +5,7 @@
 > **v1 scope (user decision):** gadgets only, from Lazada, Datablitz, PCWorx, DynaQuest, Digital Walker and Beyond the Box. This note overrides any Shopee or Apify text below, including the Shopee pass marks.
 >
 > **Lazada coverage result:** 25 of 30 searches had 10+ relevant listings (pass mark 24), 0 blocks, LazMall mark present.
-> Price spot check still to do. Groq graded relevance and accepted some likely fakes, so 25 is probably generous.
+> Price spot check, 2026-12-15: 8 of 10 Lazada prices match the live page (pass mark 9). One page applies a live promotion, one is an app-only LazSelects item; see `docs/TRACKER.md`. Groq graded relevance and accepted some likely fakes, so 25 is probably generous.
 > **Site test, 2026-12-14** (one search each, robots.txt obeyed, no login or CAPTCHA bypass; scripts in `spike/sites*.ts`):
 > - Works: Lazada, AliExpress, Carousell, Nike, Wilcon, and 15 Shopify stores: Datablitz, PC Express, PCWorx, DynaQuest, Octagon,
 >   Power Mac Center, Beyond the Box, Digital Walker, Kimstore, Robinsons Appliances, Toby's, Titan 22, Rustan's, Penshoppe, Bench.
@@ -20,6 +20,8 @@
 > 1. Search is not invite-only yet. There is no login, so anyone could trigger store requests.
 > 2. The rate limit and the cache are per serverless instance, not shared.
 > 3. Not checked yet: 10 prices against the live product pages, and whether the stores accept requests from Vercel's servers.
+>
+> **2026-12-15 (user decision):** the branch was fast-forwarded into `main` locally with items 1 and 2 still open. They must be closed before deploying.
 
 ## Context
 Cheapr compares prices for an item plus brand in the Philippines. Today there is a logo, a hero page mock with fake data, a handoff document and an empty project folder. The tech, AI and data source were undecided.

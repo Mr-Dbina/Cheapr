@@ -1,8 +1,11 @@
 # Tracker
 
-Open items that must be closed before `feat/shopify-connector` is merged to `main`.
+Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was fast-forwarded into `main` on 2026-12-15 (user decision, local only, not pushed) with the first two still open: close them before the site is deployed.
 
 - [ ] **Invite-only search.** There is no login yet, so anyone who can open the site can trigger requests to the stores.
-- [ ] **Shared rate limit and cache.** Both live in memory (`lib/connectors/index.ts`, `lib/connectors/shopify.ts`), so each serverless instance has its own.
-- [ ] **Price check.** Compare 10 prices with the live product pages.
-- [ ] **Requests from Vercel.** Check that the stores accept requests from Vercel's servers.
+- [ ] **Shared rate limit and cache.** Both live in memory (`lib/connectors/index.ts`, `lib/connectors/shopify.ts`, `lib/connectors/lazada.ts`), so each server process has its own.
+- [ ] **Lazada price check: 8 of 10 match, pass mark is 9.** Run 2026-12-15 with `node spike/price-check.ts`, links open the priced size (`-s<skuId>`).
+  - Frying pan: search and the page's own data say ₱625, the page then applies a live promotion and shows ₱550. Cheapr shows the higher price.
+  - Lip tint: a LazSelects item. Lazada opens it only in its mobile app, the website shows "switch to the app" with no price. The plain link does the same.
+- [ ] **Shopify price check.** Compare 10 Shopify prices with the live product pages.
+- [ ] **Requests from Vercel.** Check that the Shopify stores accept requests from Vercel's servers. Lazada cannot run there: it shows "Lazada prices are only available when the local server is running" until the Supabase worker exists.
