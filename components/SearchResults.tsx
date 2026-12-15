@@ -44,6 +44,9 @@ export function SearchResults({ result }: { result: SearchResult }) {
               : `${listings.length} ${listings.length === 1 ? 'product' : 'products'}, shipping not included. Add a brand and model to compare one product.`}
           </p>
           {missing}
+          {listings.some(l => l.store === 'lazada') && (
+            <p className="mt-1 text-sm text-muted">Lazada prices are from search time. Lazada promos may lower them at checkout.</p>
+          )}
         </div>
         <OfficialOnlyToggle checked={officialOnly} onChange={setOfficialOnly} />
       </div>
