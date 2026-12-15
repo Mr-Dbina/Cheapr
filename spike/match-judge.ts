@@ -22,7 +22,7 @@ export interface Fixture {
 }
 
 /** The grader's reading of grouped cards: listings the rule grouped that are not the searched product. */
-export type Grades = Record<string, { notTheProduct: { url: string; title: string; reason: string }[] }>
+export type Grades = Record<string, { notTheProduct: { url: string; title: string; reason: string }[]; note?: string }>
 
 export type Verdict =
   | { status: 'pass' | 'miss'; got: 'grouped' | 'mixed-grid'; grouped: { store: StoreId; title: string; price: number; url: string }[]; wrong: string[] }
