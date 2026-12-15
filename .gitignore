@@ -10,3 +10,7 @@ next-env.d.ts
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# Neon: project link and connection strings (never commit)
+.neon
+.env.neon
