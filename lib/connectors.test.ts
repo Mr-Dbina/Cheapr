@@ -349,6 +349,17 @@ test('A8 (q02): a title naming an edition the search does not name is not groupe
   assert.deepEqual(titles('acme pods 6 youth edition', 'Acme Pods 6 Youth Edition Earbuds', 'Acme Pods 6 Earbuds'), ['Acme Pods 6 Youth Edition Earbuds'])
 })
 
+test('A8 (q02): "play" or "active" right after the model code names a sub-model; elsewhere it is a feature', () => {
+  const titles = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+  assert.deepEqual(titles('acme pods 6',
+    'Acme Pods 6 Earbuds', 'Acme Pods 6 Play Earbuds', 'Acme Pods 6 Active Earbuds', 'Acme Pods 6 Earbuds Active Noise Cancellation',
+    'Acme Pods 6 Earbuds 36H All-day Play',
+  ), ['Acme Pods 6 Earbuds', 'Acme Pods 6 Earbuds Active Noise Cancellation', 'Acme Pods 6 Earbuds 36H All-day Play'])
+  // A code with letters, and a search that names the sub-model.
+  assert.deepEqual(titles('acme w5 watch', 'Acme W5 Watch', 'Acme W5 Active Watch', 'Acme W-5 Play Watch'), ['Acme W5 Watch'])
+  assert.deepEqual(titles('acme pods 6 play', 'Acme Pods 6 Play Earbuds', 'Acme Pods 6 Earbuds'), ['Acme Pods 6 Play Earbuds'])
+})
+
 test('A8: size variants of one model still group', () => {
   assert.deepEqual(sameProduct('acme ac18 rice cooker', acme('Acme AC18 Rice Cooker 1.4L', 'Acme AC18 Rice Cooker 10L', 'Acme AC18 Rice Cooker 1.8 Liters'))
     .map(l => l.price), [100, 101, 102])

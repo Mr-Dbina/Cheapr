@@ -67,6 +67,17 @@ function namesOtherModel(title: string[], codes: { family: string; num: string }
   }))
 }
 
+// Sub-model names that are also plain features ("Active Noise Cancellation", "All-day Play"), so they count only right after the code.
+const SUB_MODEL = new Set(['play', 'active'])
+
+/** "Buds 6 Play" and "Buds 6 Active" are other products than the Buds 6. */
+function namesSubModel(title: string[], words: string[], codes: { family: string; num: string }[]): boolean {
+  return codes.some(({ family, num }) => title.some((w, j) => {
+    const after = w.replace('-', '') === family + num ? j + 1 : w === family && title[j + 1] === num ? j + 2 : -1
+    return after > 0 && SUB_MODEL.has(title[after] ?? '') && !words.includes(title[after])
+  }))
+}
+
 /** "Vitality Edition" or "Youth Edition" names an edition the search did not ask for: another product, or unsure (FR-9). */
 const namesOtherEdition = (title: string[], words: string[]) => title.some((w, j) => w === 'edition' && j > 0 && !words.includes(title[j - 1]))
 
@@ -85,6 +96,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
     const ordered = wordsOf(fullTitle(l))
     const title = new Set(ordered)
     return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
+      && !namesSubModel(ordered, words, codes)
   })
   return new Set(matches.map(capacity)).size > 1 ? [] : matches
 }

@@ -11,9 +11,6 @@ const queries = loadQueries()
 const grades = loadGrades()
 const live: { verdicts?: { id: string; status: string }[] } = existsSync(RESULTS_FILE) ? JSON.parse(readFileSync(RESULTS_FILE, 'utf8')) : {}
 const liveStatus = (id: string) => live.verdicts?.find(v => v.id === id)?.status
-// A7 misses whose A8 fix has not landed yet; empty once A8 is done.
-const PENDING = new Set(['q02'])
-const pending = (id: string) => (PENDING.has(id) ? 'A8 fix pending' : undefined)
 
 for (const q of queries) {
   const f = loadFixture(q.id)
@@ -23,7 +20,7 @@ for (const q of queries) {
     continue
   }
   const name = `match ${q.id} "${q.query}" expects ${q.expect}`
-  test(name, { todo: pending(q.id), skip: recorded === 'too few rows to judge' && 'too few rows to judge' }, () => {
+  test(name, { skip: recorded === 'too few rows to judge' && 'too few rows to judge' }, () => {
     const v = judge(q, f, grades)
     assert.equal(v.status, 'pass', JSON.stringify(v))
   })
@@ -35,11 +32,11 @@ const groupOf = (id: string) => {
   return sameProduct(q.query, loadFixture(id)!.listings).map(l => l.url)
 }
 for (const [id, kept, rule] of [
-  ['q02', 8, 'a title naming another edition or a sub-model right after the code'],
+  ['q02', 9, 'a title naming another edition or a sub-model right after the code'],
   ['q03', 6, 'a title naming two models of the family ("Go 4 / Go 5")'],
   ['q04', 10, 'a title naming two models of the family ("RK61 RK71")'],
 ] as const) {
-  test(`A8 ${id}: the group keeps ${kept} listings and drops ${rule}`, { todo: pending(id) }, () => {
+  test(`A8 ${id}: the group keeps ${kept} listings and drops ${rule}`, () => {
     const group = groupOf(id)
     const wrong = new Set(grades[id]!.notTheProduct.map(n => n.url))
     assert.deepEqual(group.filter(u => wrong.has(u)), [], 'no graded wrong listing is grouped')
