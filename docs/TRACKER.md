@@ -20,11 +20,12 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
 
 ## v1 releases
 
-- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: Step A5: check "shipping not included" on every price view (about 20 minutes).
+- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: (YOU) Step A6: write the 20-query match list, spike/match-queries.json (about 20 minutes). Stopped here: A6 needs you.
   - [x] A1, 2026-12-15: a Shopify login, password or challenge page, or HTTP 403, counts as "blocked" after one request, no retry; the page names the store and still shows the others (FR-14). Commit 0ac0806.
   - [x] A2, 2026-12-15: when every store failed or was blocked, the page says "Could not check any store" and lists each store with its cause, not "No products found" (FR-15, FR-17). Checked live with Lazada simulated-blocked and the 5 Shopify stores unreachable. Commit 9632875.
   - [x] A3, 2026-12-15: app/search/loading.tsx shows "Checking stores…"; app/search/error.tsx shows a message and a "Try again" button (Next.js 16 retry()), so no blank page (FR-17). Checked live with a slowed search and a thrown error in a scratch copy. Commit 7a9b51b.
   - [x] A4, 2026-12-15: "too low" is now an unofficial price under 50% of the median of the other listings in its group (was 60% of the median official price); flagged, last, never "Cheapest"; grouped card only (FR-11, P-10). Wording conflict logged as P-17 in docs/PLAN.md. Commit 3e4987f.
+  - [x] A5, 2026-12-15: every price view says "shipping not included": results header (grouped card and mixed grid), footer on every page, home page. No fix needed; a guard test added (FR-12). Checked live at 390 px. tsc, 40 of 40 tests and next build pass. Commit f416633.
 - **Release B, public link (FR-18 to FR-23):** steps B1 to B11 and B13 to B15 in `docs/PLAN.md` (B12 dropped; B15 is the README and screenshots, for the portfolio). Starts after Release A. Not started.
 - Shopify stores count as shipped only after their 10-price check (step A9). A store that fails is marked "not shipped" here and does not delay Release A.
 
