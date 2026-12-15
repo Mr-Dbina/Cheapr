@@ -1,0 +1,25 @@
+{
+  "h01": {
+    "notTheProduct": [
+      {
+        "url": "https://www.lazada.com.ph/products/pdp-i4429083000-s29332662202.html",
+        "title": "Sony WH-CH520 / WH-CH530 Wireless On-Ear Headphones with Microphone",
+        "reason": "one listing sells the WH-CH520 and the WH-CH530; the price may be for the WH-CH530"
+      },
+      {
+        "url": "https://ecommerce.datablitz.com.ph/products/sony-wh-ch530-wireless-headphones-black-cobalt-coral-pink-mint-pink-white",
+        "title": "Sony WH-CH530 Wireless Headphones (Black, Cobalt, Coral Pink, Mint, Pink, White)",
+        "reason": "one listing sells the WH-CH520 and the WH-CH530; the price may be for the WH-CH530"
+      }
+    ],
+    "note": "The other grouped titles are the WH-CH520. The 669.50 and 670.05 \"TWS ... Earphones\" rows are far below the official price: a matter for the too-low flag (FR-11), not grouping, as in A7 q01."
+  },
+  "h02": {
+    "notTheProduct": [],
+    "note": "Nothing grouped: every Anker 622 title writes Powerbank as one word, so no title has the searched words power and bank."
+  },
+  "h03": {
+    "notTheProduct": [],
+    "note": "Nothing grouped: no store returned a listing naming HD9252. The mixed grid is the safe page, but the query expected a grouped card."
+  }
+}
