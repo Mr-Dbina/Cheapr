@@ -98,7 +98,11 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   const matches = listings.filter(l => {
     const ordered = wordsOf(fullTitle(l))
     const title = new Set(ordered)
-    return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
+    // "power bank" is in a title that writes "Powerbank": two adjacent searched words joined equal one title word.
+    // Words only, not codes: "Go 4" written "GO4" is a code spelling question, outside this rule.
+    const joined = (a?: string, b?: string) => !!a && !!b && /^[a-z]+$/.test(a + b) && title.has(a + b)
+    const has = (w: string, i: number) => title.has(w) || joined(w, words[i + 1]) || joined(words[i - 1], w)
+    return words.every(has) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
       && !namesSubModel(ordered, words, codes)
   })
   return new Set(matches.map(capacity)).size > 1 ? [] : matches

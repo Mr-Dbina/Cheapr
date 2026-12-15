@@ -380,6 +380,25 @@ test('A8b (h01): a hyphenated code with one model in every title still groups', 
   assert.equal(sameProduct('acme xq-zb520 headphones', acme('Acme XQ-ZB520 Headphones, like the XR-100', 'Acme XQ-ZB520 Headphones')).length, 2)
 })
 
+test('A8b (h02): two adjacent searched words written as one word in a title count as both', () => {
+  const titles = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+  assert.deepEqual(titles('acme 733 sun hat',
+    'Acme 733 Sunhat Wide Brim', 'Acme 733 SunHat Beige', 'Acme 733 Sun Hat Black',
+  ), ['Acme 733 Sunhat Wide Brim', 'Acme 733 SunHat Beige', 'Acme 733 Sun Hat Black'])
+})
+
+test('A8b (h02): a joined word must equal the searched pair, so other products stay out', () => {
+  const titles = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+  assert.deepEqual(titles('acme 733 power bank',
+    'Acme 733 Powerbank 5000mAh', 'Acme 733 Powerstrip Bank Holder', 'Acme 733 PowerCore Charger', 'Acme 733 Power Adapter', 'Acme 733 Powerbanks Case',
+    'Acme 733 Bankpower',
+  ), ['Acme 733 Powerbank 5000mAh'])
+  // Only adjacent searched words join: "power" and "bank" apart in the search are not "Powerbank".
+  assert.deepEqual(titles('acme power 733 bank', 'Acme 733 Powerbank'), [])
+  // Words only: a code written joined ("ZOOM4" for "zoom 4") is not covered by this rule.
+  assert.deepEqual(titles('acme zoom 4 speaker', 'Acme ZOOM4 Speaker', 'Acme Zoom 4 Speaker'), ['Acme Zoom 4 Speaker'])
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
