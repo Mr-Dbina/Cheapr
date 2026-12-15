@@ -1,6 +1,5 @@
 import { searchAll } from './connectors/index.ts'
 import type { Listing as StoreListing, SearchAllResult } from './connectors/types'
-import { BRANDS, searchMock } from './mock-data.ts'
 import { STORES } from './stores.ts'
 import type { Listing, ProductKind, SearchResult } from './types'
 
@@ -30,7 +29,9 @@ const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?
 /** Listings that are surely the searched product. Empty when unsure: no match is better than a wrong "cheapest". */
 export function sameProduct(query: string, listings: StoreListing[]): StoreListing[] {
   const words = wordsOf(query)
-  const hasBrand = BRANDS.some(b => ` ${words.join(' ')} `.includes(` ${b.toLowerCase()} `))
+  // Any item: the brand list is the brands the stores returned, so "Hanabishi" counts once a store names it.
+  const brands = new Set(listings.flatMap(l => (l.brand ? [wordsOf(l.brand).join(' ')] : [])))
+  const hasBrand = [...brands].some(b => ` ${words.join(' ')} `.includes(` ${b} `))
   if (!hasBrand || !words.some(w => /\d/.test(w) && !SPEC.test(w))) return []
   const matches = listings.filter(l => {
     const title = new Set(wordsOf(fullTitle(l)))
@@ -53,32 +54,32 @@ function toListing(l: StoreListing): Listing {
   }
 }
 
-export function toResult(query: string, { listings, errors }: SearchAllResult, lazadaSample: Listing[]): SearchResult {
-  const failed = errors.map(e => e.storeId)
-  const sample = lazadaSample.map(l => ({ ...l, sample: true }))
+export function toResult(query: string, { listings, errors }: SearchAllResult): SearchResult {
+  const failed = errors.filter(e => !e.blocked).map(e => e.storeId)
+  const blocked = errors.filter(e => e.blocked).map(e => e.storeId)
   const byPrice = (a: StoreListing, b: StoreListing) => Number(b.inStock) - Number(a.inStock) || a.price - b.price
 
   const matches = sameProduct(query, listings).sort(byPrice)
   if (matches.length) {
-    // One row per store: the same product in two colors is not two offers.
-    const best = matches.filter((l, i) => matches.findIndex(m => m.storeId === l.storeId) === i)
+    // One row per store, the same product in two colors is not two offers. Lazada keeps an official and an unverified row,
+    // so a cheap unverified seller never hides the LazMall price.
+    const best = matches.filter((l, i) => matches.findIndex(m => m.storeId === l.storeId && m.official === l.official) === i)
     return {
       mode: 'matched',
       query,
       failed,
-      cluster: { brand: best[0].brand ?? '', name: toListing(best[0]).title, listings: [...best.map(toListing), ...sample] },
+      blocked,
+      cluster: { brand: best[0].brand ?? '', name: toListing(best[0]).title, listings: best.map(toListing) },
     }
   }
 
   // Stores pad short results with unrelated products, so every searched word must be there.
   const words = wordsOf(query).map(squash)
   const relevant = listings.filter(l => words.every(w => squash(fullTitle(l)).includes(w)))
-  return { mode: 'mixed', query, failed, listings: relevant.length ? [...relevant.map(toListing), ...sample] : [] }
+  return { mode: 'mixed', query, failed, blocked, listings: relevant.map(toListing) }
 }
 
-/** Real prices from the gadget stores. Lazada has no connector yet, so its rows are sample data and marked so. */
+/** Real prices from Lazada and the Shopify stores. */
 export async function search(q: string): Promise<SearchResult> {
-  const [stores, mock] = await Promise.all([searchAll(q), searchMock(q)])
-  const rows = mock.mode === 'matched' ? mock.cluster.listings : mock.listings
-  return toResult(mock.query, stores, rows.filter(l => l.store === 'lazada'))
+  return toResult(q.trim().replace(/\s+/g, ' '), await searchAll(q))
 }

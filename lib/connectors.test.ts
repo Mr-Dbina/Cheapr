@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict'
 import { afterEach, mock, test } from 'node:test'
 import { createSearchAll } from './connectors/index.ts'
-import { parseLazada, parseSold } from './connectors/lazada.ts'
+import { BlockedError, parseLazada, parseSold } from './connectors/lazada.ts'
 import { lowestVariant, parseSuggest, shopifyConnector } from './connectors/shopify.ts'
 import type { Connector, Listing as StoreListing } from './connectors/types.ts'
 import { rankListings } from './rank.ts'
 import { sameProduct, toResult } from './search.ts'
-import type { Listing } from './types.ts'
 
 const STORE = { storeId: 'pcworx', origin: 'https://pcworx.ph', notBrands: ['My Store'] } as const
 const CHECKED = '2026-12-14T00:00:00.000Z'
@@ -146,8 +145,16 @@ test('sold counts are read, not guessed', () => {
   assert.deepEqual(['10.0K sold', '1.2M sold', '523 sold', '1,234 sold', 'sold', undefined].map(parseSold), [10000, 1200000, 523, 1234, undefined, undefined])
 })
 
+test('a blocked store is reported as blocked, not as failed', async () => {
+  const searchAll = createSearchAll([fake('lazada', async () => { throw new BlockedError('Lazada blocked this search: CAPTCHA requested') })])
+  const result = await searchAll('rice cooker')
+  assert.deepEqual(result.errors, [{ storeId: 'lazada', reason: 'Lazada blocked this search: CAPTCHA requested', blocked: true }])
+  const r = toResult('rice cooker', result)
+  assert.deepEqual([r.failed, r.blocked], [[], ['lazada']])
+})
+
 test('only the searched product is matched', () => {
-  const names = (q: string, ...titles: string[]) => sameProduct(q, titles.map(title => item({ title }))).map(l => l.title)
+  const names = (q: string, ...titles: string[]) => sameProduct(q, titles.map(title => item({ title, brand: title.split(' ')[0] }))).map(l => l.title)
   assert.deepEqual(names('logitech g304',
     'Logitech G304 Lightspeed Wireless Mouse', 'Logitech G304 X Lightspeed', 'PULSAR Glass Skates For Logitech G304 / G305', 'Logitech G335 Headset',
   ), ['Logitech G304 Lightspeed Wireless Mouse'])
@@ -156,23 +163,41 @@ test('only the searched product is matched', () => {
   assert.deepEqual(names('Samsung 990 Pro', 'Samsung 990 Pro 1TB', 'Samsung 990 Pro 2TB'), [], 'sizes are different products')
   assert.deepEqual(names('Anker 20000mAh', 'Anker Zolo 20000mAh'), [], 'a size is not a model')
   assert.deepEqual(names('RTX 4060', 'MSI RTX 4060 Ventus'), [], 'no brand')
+  assert.deepEqual(names('logitech g304', 'Logitech G304 Lightspeed'), ['Logitech G304 Lightspeed'], 'brand comes from the listings')
+  assert.deepEqual(sameProduct('logitech g304', [item({ title: 'Logitech G304 Lightspeed' })]), [], 'no store named a brand')
 })
 
-test('sold-out and sample prices are shown but never the cheapest', () => {
-  const lazada: Listing = { id: 'l', store: 'lazada', title: 'G304', seller: 'x', price: 100, official: true, url: 'x', kind: 'mouse' }
+test('any item: a brand and model match, a broad search stays mixed', () => {
+  const lazada = (title: string, brand: string | null, price: number) =>
+    item({ storeId: 'lazada', title, brand, price, url: `https://www.lazada.com.ph/products/${price}.html` })
+  const listings = [
+    lazada('Hanabishi Rice Cooker HRC-18 with Food Steamer', 'Hanabishi', 975),
+    lazada('Hanabishi Pearl White Rice Cooker', 'Hanabishi', 996),
+    lazada('Rice Cooker 1.8L Non-stick', null, 499),
+  ]
+  const matched = toResult('Hanabishi HRC-18', { listings, errors: [] })
+  assert.deepEqual(matched.mode === 'matched' && matched.cluster.listings.map(l => l.price), [975])
+  // A model code without a digit is not trusted as one: it stays a list, still filtered to the searched words.
+  const noDigit = toResult('Hanabishi HRC', { listings, errors: [] })
+  assert.deepEqual(noDigit.mode === 'mixed' && noDigit.listings.map(l => l.price), [975])
+  const broad = toResult('rice cooker', { listings, errors: [] })
+  assert.deepEqual(broad.mode === 'mixed' && broad.listings.map(l => l.price), [975, 996, 499])
+})
+
+test('sold-out prices are shown but never the cheapest', () => {
   const r = toResult('logitech g304', {
-    listings: [item({ price: 500, inStock: false }), item({ storeId: 'datablitz', price: 1600 }), item({ storeId: 'datablitz', price: 1700 })],
+    listings: [item({ price: 500, inStock: false, brand: 'Logitech' }), item({ storeId: 'datablitz', price: 1600 }), item({ storeId: 'datablitz', price: 1700 })],
     errors: [{ storeId: 'dynaquest', reason: 'timeout' }],
-  }, [lazada])
+  })
   assert.equal(r.mode, 'matched')
   if (r.mode !== 'matched') return
   assert.deepEqual(r.failed, ['dynaquest'])
   const rows = rankListings(r.cluster.listings, true)
-  assert.deepEqual(rows.map(l => [l.store, l.cheapest]), [['datablitz', true], ['pcworx', false], ['lazada', false]])
+  assert.deepEqual(rows.map(l => [l.store, l.cheapest]), [['datablitz', true], ['pcworx', false]])
   assert.ok(rankListings(r.cluster.listings.slice(1), true).every(l => !l.cheapest))
 })
 
 test('unrelated products that stores add are removed', () => {
-  const r = toResult('wireless mouse', { listings: [item({ title: 'Aula Wireless Mouse' }), item({ title: 'Logitech Headset' })], errors: [] }, [])
+  const r = toResult('wireless mouse', { listings: [item({ title: 'Aula Wireless Mouse' }), item({ title: 'Logitech Headset' })], errors: [] })
   assert.deepEqual(r.mode === 'mixed' && r.listings.map(l => l.title), ['Aula Wireless Mouse'])
 })

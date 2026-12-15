@@ -8,7 +8,7 @@ import { StoreBadge } from './StoreBadge'
 /** `listings` comes from rankListings and is not empty. The first one is the cheapest, unless nothing can be bought now. */
 export function PriceComparisonCard({ name, listings }: { name: string; listings: RankedListing[] }) {
   const [best, ...others] = listings
-  // Fake-looking, sold-out and sample prices must not affect the savings shown.
+  // Fake-looking and sold-out prices must not affect the savings shown.
   const saving = Math.max(best.price, ...listings.filter(l => l.comparable).map(l => l.price)) - best.price
 
   return (

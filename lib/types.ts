@@ -13,8 +13,6 @@ export interface Listing {
   official: boolean
   /** Missing means not known to be sold out. */
   inStock?: boolean
-  /** Made-up price, not a real offer. */
-  sample?: boolean
   url: string
   /** Picks the placeholder icon until listings have real images. */
   kind: ProductKind
@@ -26,7 +24,7 @@ export interface ProductCluster {
   listings: Listing[]
 }
 
-/** `failed` lists the stores that could not be checked. */
+/** `failed` lists the stores that could not be checked, `blocked` the ones that showed a CAPTCHA. */
 export type SearchResult =
-  | { mode: 'matched'; query: string; cluster: ProductCluster; failed?: StoreId[] }
-  | { mode: 'mixed'; query: string; listings: Listing[]; failed?: StoreId[] }
+  | { mode: 'matched'; query: string; cluster: ProductCluster; failed?: StoreId[]; blocked?: StoreId[] }
+  | { mode: 'mixed'; query: string; listings: Listing[]; failed?: StoreId[]; blocked?: StoreId[] }
