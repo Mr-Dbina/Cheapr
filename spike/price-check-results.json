@@ -1,0 +1,4970 @@
+{
+  "robots": {
+    "checkedAt": "2026-12-15T14:58:17.098Z",
+    "userAgentGroup": "cheaprbot, else *",
+    "stores": {
+      "datablitz": {
+        "status": 200,
+        "group": "*",
+        "checks": {
+          "/products/example-handle": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle?variant=123": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/search/suggest.json?q=x": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle.js": {
+            "allowed": true,
+            "rule": "Allow: /"
+          }
+        }
+      },
+      "pcworx": {
+        "status": 200,
+        "group": "*",
+        "checks": {
+          "/products/example-handle": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle?variant=123": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/search/suggest.json?q=x": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle.js": {
+            "allowed": true,
+            "rule": "Allow: /"
+          }
+        }
+      },
+      "dynaquest": {
+        "status": 200,
+        "group": "*",
+        "checks": {
+          "/products/example-handle": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle?variant=123": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/search/suggest.json?q=x": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle.js": {
+            "allowed": true,
+            "rule": "Allow: /"
+          }
+        }
+      },
+      "digitalwalker": {
+        "status": 200,
+        "group": "*",
+        "checks": {
+          "/products/example-handle": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle?variant=123": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/search/suggest.json?q=x": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle.js": {
+            "allowed": true,
+            "rule": "Allow: /"
+          }
+        }
+      },
+      "beyondthebox": {
+        "status": 200,
+        "group": "*",
+        "checks": {
+          "/products/example-handle": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle?variant=123": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/search/suggest.json?q=x": {
+            "allowed": true,
+            "rule": "Allow: /"
+          },
+          "/products/example-handle.js": {
+            "allowed": true,
+            "rule": "Allow: /"
+          }
+        }
+      }
+    }
+  },
+  "crossStoreOffline": {
+    "formula": "queries whose grouped card holds listings from 2 or more stores, over all saved fixtures (A7 20, regression 3, hold-out 3)",
+    "count": 4,
+    "ids": [
+      "q01",
+      "q03",
+      "q04",
+      "h01"
+    ],
+    "rows": [
+      {
+        "set": "A7",
+        "id": "q01",
+        "query": "logitech g304 mouse",
+        "mode": "matched",
+        "groupSize": 17,
+        "stores": [
+          "lazada",
+          "datablitz",
+          "pcworx"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1200,
+            "title": "Logitech Gaming Mouse G304 LIGHTSPEED Wireless 12,000 DPI Hero Sensor Lightweight",
+            "url": "https://www.lazada.com.ph/products/pdp-i4886266217-s28425639276.html"
+          },
+          {
+            "store": "lazada",
+            "price": 630,
+            "title": "Logitech G304 Wireless Gaming Mouse E-sports Mouse One-year warranty",
+            "url": "https://www.lazada.com.ph/products/pdp-i4581390432-s26367219203.html"
+          },
+          {
+            "store": "lazada",
+            "price": 679.5,
+            "title": "Logitech Mouse G304 Lightspeed Wireless Gaming Mouse (1-year product warranty)",
+            "url": "https://www.lazada.com.ph/products/pdp-i4678346205-s26978740092.html"
+          },
+          {
+            "store": "lazada",
+            "price": 388,
+            "title": "Logitech G304 LIGHTSPEED Wireless Gaming Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i4967059001-s28986491790.html"
+          },
+          {
+            "store": "lazada",
+            "price": 465,
+            "title": "Original Logitech G304 Lightspeed Wireless Gaming Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i4967114948-s28987463345.html"
+          },
+          {
+            "store": "lazada",
+            "price": 728.57,
+            "title": "Logitech Wireless Mouse G304 Gaming Esports Peripheral Programmable Office Desktop Laptop Mouse LOL Compter  Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i4629450527-s26564212065.html"
+          },
+          {
+            "store": "lazada",
+            "price": 756.48,
+            "title": "Original Logitech G304 Ligthspeed Wireless Gaming Mouse Hero 12K Sensor 12000DPI Compatible PC MacOS",
+            "url": "https://www.lazada.com.ph/products/pdp-i4575054355-s26316289637.html"
+          },
+          {
+            "store": "lazada",
+            "price": 2302.43,
+            "title": "【1-Year Warranty】 Logitech Wireless G304 Lightspeed Gaming Mouse USB12000 DPI PC / Mac /Laptop Laptop Accessories Mouse.",
+            "url": "https://www.lazada.com.ph/products/pdp-i15731670544-s134037261634.html"
+          },
+          {
+            "store": "lazada",
+            "price": 665.1,
+            "title": "Logitech mouse logitech g304 gaming mouse wireless mouse same day delivery",
+            "url": "https://www.lazada.com.ph/products/pdp-i4846400626-s28104869903.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1279,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse Hero Sensor 6  Buttons -Fast delivery",
+            "url": "https://www.lazada.com.ph/products/pdp-i15717401787-s134015050520.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1729,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i267938476-s24590758832.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1611.9,
+            "title": "Logitech | Logitech G304 Wireless Gaming Mouse HERO Optical Sensor 6 Macro Buttons 1000Hz Polling Rate High Precision Desktop Gaming Mice",
+            "url": "https://www.lazada.com.ph/products/pdp-i15668529205-s133807763284.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1339.85,
+            "title": "Logitech | Logitech G304 Wireless Gaming Mouse High‑Speed LIGHTSPEED Connection Adjustable 12000 DPI Gaming Mice",
+            "url": "https://www.lazada.com.ph/products/pdp-i15600575362-s133547879620.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1885,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (White)",
+            "url": "https://www.lazada.com.ph/products/pdp-i1172650039-s4106716954.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 1599,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black-1"
+          },
+          {
+            "store": "datablitz",
+            "price": 1599,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-white"
+          },
+          {
+            "store": "pcworx",
+            "price": 1838,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse Black",
+            "url": "https://pcworx.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black"
+          }
+        ]
+      },
+      {
+        "set": "A7",
+        "id": "q02",
+        "query": "xiaomi redmi buds 6",
+        "mode": "matched",
+        "groupSize": 9,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q03",
+        "query": "jbl go 4 speaker",
+        "mode": "matched",
+        "groupSize": 6,
+        "stores": [
+          "lazada",
+          "datablitz",
+          "pcworx"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1736.03,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+            "url": "https://www.lazada.com.ph/products/pdp-i15586245504-s133503864991.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1599,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+            "url": "https://www.lazada.com.ph/products/pdp-i15502293710-s133179829666.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1319,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+            "url": "https://www.lazada.com.ph/products/pdp-i15755274227-s134126935079.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3196.37,
+            "title": "JBL | JBL Go 4 Portable Bluetooth Speaker, Punchy Bass Output, Palm Sized Compact Body, Stable Wireless Connection Outdoor Audio",
+            "url": "https://www.lazada.com.ph/products/pdp-i15739408584-s134086198809.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 1695,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker (Black, Black Orange, Blue, Pink, Purple, Red, Sand, White, Squad)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-go-4-ultra-portable-bluetooth-speaker"
+          },
+          {
+            "store": "pcworx",
+            "price": 2599,
+            "title": "JBL Harman GO 4 Portable Speaker",
+            "url": "https://pcworx.ph/products/jbl-harman-go-4-portable-speaker"
+          }
+        ]
+      },
+      {
+        "set": "A7",
+        "id": "q04",
+        "query": "royal kludge rk61 keyboard",
+        "mode": "matched",
+        "groupSize": 10,
+        "stores": [
+          "lazada",
+          "datablitz"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1664,
+            "title": "Royal Kludge RK RK61 RGB 61 Keys Mechanical Gaming Keyboard 2.4G Wireless Wired Hot Swappable with Bluetooth 5.0 (White, Black) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
+            "url": "https://www.lazada.com.ph/products/pdp-i4490444334-s25643462276.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1709,
+            "title": "Royal Kludge DUAL RK61 RGB 61 Keys Dual Mode Bluetooth 5.2 and Wired Mechanical Gaming Keyboard with Hot Swappable Switches (Black, White) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
+            "url": "https://www.lazada.com.ph/products/pdp-i3442837827-s17663876883.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1500,
+            "title": "Royal Kludge RK61 Dual Mode Non-Hotswap RGB Mechanical Keyboard Bluetooth COD",
+            "url": "https://www.lazada.com.ph/products/pdp-i2536627791-s11727049809.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1699,
+            "title": "Royal Kludge RK61 60% Keys Tri-Mode / Three Modes Hotswap Wireless Gaming Mechanical Keyboard with FREEBIES",
+            "url": "https://www.lazada.com.ph/products/pdp-i3776563423-s20709574965.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-blue-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Red Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-red-switch-1"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-brown-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-brown-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Red Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-red-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-blue-switch-1"
+          }
+        ]
+      },
+      {
+        "set": "A7",
+        "id": "q05",
+        "query": "tp-link archer c6 router",
+        "mode": "matched",
+        "groupSize": 1,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q06",
+        "query": "hanabishi HHRCFS",
+        "mode": "matched",
+        "groupSize": 2,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q07",
+        "query": "tp-link deco",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q08",
+        "query": "sunsilk shampoo",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q09",
+        "query": "nescafe 3 in 1 coffee",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q10",
+        "query": "molten basketball",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q11",
+        "query": "bear brand powdered milk",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q12",
+        "query": "oversized shirt",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q13",
+        "query": "yoga mat",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q14",
+        "query": "bed sheet queen size",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q15",
+        "query": "lip tint",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q16",
+        "query": "rice cooker",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q17",
+        "query": "crocs classic clog",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q18",
+        "query": "penshoppe oversized shirt",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q19",
+        "query": "jbl filp 6",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "A7",
+        "id": "q20",
+        "query": "electric fan na 16 inch",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "regression",
+        "id": "h01",
+        "query": "sony wh-ch520 headphones",
+        "mode": "matched",
+        "groupSize": 36,
+        "stores": [
+          "lazada",
+          "datablitz",
+          "digitalwalker",
+          "beyondthebox"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1899,
+            "title": "Sony WH-CH520 Wireless Bluetooth On-Ear Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i3596592460-s18634432573.html"
+          },
+          {
+            "store": "lazada",
+            "price": 669.5,
+            "title": "Original Sony WH-CH520 TWS Wireless Bluetooth Headphones - Over-Ear Music Headset with Mic, Premium Sound, and Comfortable Fit",
+            "url": "https://www.lazada.com.ph/products/pdp-i15610860401-s133591984274.html"
+          },
+          {
+            "store": "lazada",
+            "price": 670.05,
+            "title": "Sony WH-CH520 TWS Wireless Bluetooth Headphones Bluetooth Earphones Music Headset On-Ear Headset with Mic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15614887794-s133599779400.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3299,
+            "title": "SONY WH-CH520 Wireless Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i15597957447-s133550858087.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1999,
+            "title": "Sony WH-CH520 Wireless Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i3855662003-s23586189744.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1999,
+            "title": "Sony WH-CH520 Wireless Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i3621793832-s18843073881.html"
+          },
+          {
+            "store": "lazada",
+            "price": 2620.42,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15668172357-s133802589616.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3206.02,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15692345805-s133910529530.html"
+          },
+          {
+            "store": "lazada",
+            "price": 2777.6,
+            "title": "Sony WH-CH520 pact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15663682392-s133803160212.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4212.67,
+            "title": "Sony | Sony Wireless Headphones Wh-Ch520 On-Ear Passive Noise Cancelling (Pnc) Black Official Domestic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15705930337-s133953275387.html"
+          },
+          {
+            "store": "lazada",
+            "price": 2599,
+            "title": "Sony WH-CH520 Wireless Bluetooth Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i4123197325-s22873807749.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3596,
+            "title": "Sony WH-CH520 Wireless Headphones Bluetooth On-Ear Headset with Microphone",
+            "url": "https://www.lazada.com.ph/products/pdp-i3663536879-s19178466974.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3188,
+            "title": "Sony WH-CH520 / WH CH520 Wireless Bluetooth Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i15668705151-s133808357430.html"
+          },
+          {
+            "store": "lazada",
+            "price": 5575,
+            "title": "Sony | Wireless Bluetooth Headphones WH-CH520",
+            "url": "https://www.lazada.com.ph/products/pdp-i15445470345-s133422575699.html"
+          },
+          {
+            "store": "lazada",
+            "price": 5568.86,
+            "title": "Sony | Wireless Bluetooth Headphones WH-CH520",
+            "url": "https://www.lazada.com.ph/products/pdp-i15392631032-s133422619534.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3478.26,
+            "title": "Sony WH-CH520 / WH CH520 Wireless Bluetooth Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i15508693939-s133209938399.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4561.47,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15731869779-s134058440383.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3825.6,
+            "title": "Sony WH-CH520 Over-Ear Headphones  100% Authentic Authorized Partner Trusted Seller  Warranty.",
+            "url": "https://www.lazada.com.ph/products/pdp-i15669598873-s133823920151.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4324.64,
+            "title": "Sony | Sony Wireless Headphones Wh-Ch520 On-Ear Passive Noise Cancelling (Pnc) Beige Official Domestic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15707320235-s133958391191.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4655.95,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15751463660-s134118175943.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3125.6,
+            "title": "Sony WH-CH520 pact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15665192966-s133808248851.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3299,
+            "title": "Altitude | Sony WH-CH520 Wireless Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i15708565307-s133966859694.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4602.55,
+            "title": "Sony | Sony Wireless Headphones Wh-Ch520 On-Ear Passive Noise Cancelling (Pnc) White Official Domestic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15705159109-s133953311701.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4577.39,
+            "title": "Sony | Sony Wireless Headphones Wh-Ch520 On-Ear Passive Noise Cancelling (Pnc) Black Official Domestic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15705179482-s133969262457.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4602.55,
+            "title": "Sony | Sony Wireless Headphones Wh-Ch520 On-Ear Passive Noise Cancelling (Pnc) White Official Domestic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15705930723-s133953645379.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3188,
+            "title": "Sony WH-CH520 / WH CH520 Wireless Bluetooth Headphones",
+            "url": "https://www.lazada.com.ph/products/pdp-i15698250391-s133930861247.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4999,
+            "title": "Sony WH-CH520 Wireless On-Ear Headphones with Microphone White",
+            "url": "https://www.lazada.com.ph/products/pdp-i15571069770-s133450496842.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4588.77,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15745963571-s134093219159.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4744.19,
+            "title": "Sony | Sony Wireless Headphones Wh-Ch520 On-Ear Passive Noise Cancelling (Pnc) Beige Official Domestic",
+            "url": "https://www.lazada.com.ph/products/pdp-i15706331921-s133958553906.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3825.6,
+            "title": "Sony WH-CH520 Over-Ear Headphones  100% Authentic Authorized Partner Trusted Seller  Warranty.",
+            "url": "https://www.lazada.com.ph/products/pdp-i15697834735-s133945642579.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4562.13,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15713983857-s133990779171.html"
+          },
+          {
+            "store": "lazada",
+            "price": 5639.22,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15713762282-s133984151176.html"
+          },
+          {
+            "store": "lazada",
+            "price": 4563.42,
+            "title": "Sony WH-CH520 Compact Easy Carrying Wireless On-Ear Headphones (Black)",
+            "url": "https://www.lazada.com.ph/products/pdp-i15727444025-s134041862202.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 1899,
+            "title": "Sony WH-CH520 Wireless Headphones (Blue, Beige, Black, Pink, Yellow)",
+            "url": "https://ecommerce.datablitz.com.ph/products/sony-wh-ch520-wireless-headphones-beige"
+          },
+          {
+            "store": "digitalwalker",
+            "price": 3299,
+            "title": "WH-CH520 Over-Ear Wireless Headphones",
+            "url": "https://digitalwalker.ph/products/wh-ch520-over-ear-wireless-headphones"
+          },
+          {
+            "store": "beyondthebox",
+            "price": 3299,
+            "title": "WH-CH520 Over-Ear Wireless Headphones",
+            "url": "https://beyondthebox.ph/products/wh-ch520-over-ear-wireless-headphones"
+          }
+        ]
+      },
+      {
+        "set": "regression",
+        "id": "h02",
+        "query": "anker 622 power bank",
+        "mode": "matched",
+        "groupSize": 2,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false
+      },
+      {
+        "set": "regression",
+        "id": "h05",
+        "query": "8bitdo ultimate 2c controller",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "hold-out",
+        "id": "h03",
+        "query": "philips hd9252 air fryer",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false
+      },
+      {
+        "set": "hold-out",
+        "id": "h04",
+        "query": "samsung ep-ta800 charger",
+        "mode": "matched",
+        "groupSize": 1,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false
+      },
+      {
+        "set": "hold-out",
+        "id": "h06",
+        "query": "huawei band 9",
+        "mode": "matched",
+        "groupSize": 2,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false
+      }
+    ]
+  },
+  "search": {
+    "ranAt": "2026-12-15T14:59:16.176Z",
+    "queries": [
+      {
+        "id": "q01",
+        "query": "logitech g304 mouse"
+      },
+      {
+        "id": "q03",
+        "query": "jbl go 4 speaker"
+      },
+      {
+        "id": "q04",
+        "query": "royal kludge rk61 keyboard"
+      },
+      {
+        "id": "q05",
+        "query": "tp-link archer c6 router"
+      },
+      {
+        "id": "q07",
+        "query": "tp-link deco"
+      },
+      {
+        "id": "q19",
+        "query": "jbl filp 6"
+      }
+    ],
+    "log": [
+      "q01 logitech g304 mouse | lazada ok 40 | datablitz ok 10 | pcworx ok 10 | dynaquest ok 10 | digitalwalker ok 10 | beyondthebox ok 10 | 8.6 s",
+      "q03 jbl go 4 speaker | lazada ok 40 | datablitz ok 10 | pcworx ok 10 | dynaquest ok 10 | digitalwalker ok 10 | beyondthebox ok 10 | 9.6 s",
+      "q04 royal kludge rk61 keyboard | lazada ok 40 | datablitz ok 10 | pcworx ok 10 | dynaquest ok 10 | digitalwalker ok 10 | beyondthebox ok 10 | 10.3 s",
+      "q05 tp-link archer c6 router | lazada ok 40 | datablitz ok 10 | pcworx ok 10 | dynaquest ok 10 | digitalwalker empty | beyondthebox empty | 7.3 s",
+      "q07 tp-link deco | lazada ok 40 | datablitz ok 10 | pcworx ok 10 | dynaquest ok 10 | digitalwalker empty | beyondthebox empty | 7.2 s",
+      "q19 jbl filp 6 | lazada ok 40 | datablitz ok 10 | pcworx ok 10 | dynaquest ok 1 | digitalwalker empty | beyondthebox empty | 9.1 s"
+    ],
+    "blocked": {}
+  },
+  "sample": {
+    "seed": 20261215,
+    "rule": "see the sampling rule at the top of spike/shopify-price-check.ts",
+    "queryIds": [
+      "q01",
+      "q03",
+      "q04",
+      "q05",
+      "q07",
+      "q19"
+    ],
+    "stores": {
+      "datablitz": {
+        "seed": 20261215,
+        "poolSize": 59,
+        "enough": true,
+        "sample": [
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Clip 4 Waterproof Bluetooth Wireless Speaker (Yellow)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-clip-4-waterproof-bluetooth-wireless-speaker-yellow",
+            "price": 2195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black-1",
+            "price": 1599,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX3000 Outdoor/Indoor Mesh WiFi (Deco X50-Outdoor) (1-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax3000-outdoor-indoor-mesh-wi-fi-deco-x50-outdoor-1-pack",
+            "price": 9990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Red Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-red-switch",
+            "price": 2595,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Tune 670NC Adaptive Noise Cancelling Wireless On-Ear Headphones (Blue)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-670nc-adaptive-noise-cancelling-wireless-on-ear-headphones-blue",
+            "price": 4295,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Tune 310C USB-C Wired Hi-Res In-Ear Headphones (Blue, Black, Red, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-310c-usb-c-wired-hi-res-in-ear-headphones",
+            "price": 950,
+            "priceFrom": true,
+            "variantTitle": "Black",
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AX5400 Dual-Band 6-Stream Gigabit Wi-Fi 6 Router (Archer AX72)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax5400-dual-band-6-stream-gigabit-wi-fi-6-router-archer-ax72",
+            "price": 7490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M196 Bluetooth Mouse (Graphite, Off-White, Rose)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+            "price": 518,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-brown-switch",
+            "price": 2595,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX7800 Tri-Band Mesh Wi-Fi 6 System (Deco X95) (2-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax7800-tri-band-mesh-wi-fi-6-system-deco-x95-2-pack",
+            "price": 27990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ],
+        "replacements": [
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Flip 7 Portable Waterproof & Drop-Proof Speaker (Black, Black Orange, Blue, Pink, Purple, Red, Sand, Squad, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-flip-7-portable-waterproof-drop-proof-speaker-black-black-orange-blue-pink-purple-red-sand-squad-white",
+            "price": 5350,
+            "priceFrom": true,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Partybox On-The-Go 2 Portable Speaker with 2 Wireless Microphone, Handle & a Shoulder Strap",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-partybox-on-the-go-2-portable-speaker-with-2-wireless-microphone-handle-a-shoulder-strap",
+            "price": 18895,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Pro Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Silver/White (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-pro-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-silver-white-brown-switch",
+            "price": 3450,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Go 4 DUO Ultra-Portable Bluetooth Speaker (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-go-4-duo-ultra-portable-bluetooth-speaker-black",
+            "price": 3695,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AX1500 Next-Gen WiFi 6 Router (Archer AX12)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax1500-next-gen-wifi-6-router-archer-ax12",
+            "price": 1990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G102 Lightsync Gaming Mouse (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g102-lightsync-gaming-mouse-black",
+            "price": 941,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Plus Tri-Mode RGB 61-Keys Hot Swappable Mechanical Keyboard Klein Blue (Sky Cyan Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-plus-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-klein-blue-sky-cyan-switch",
+            "price": 2795,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Wave Buds 2 True Wireless Noise Cancelling Earbuds (Pink, Black, White, Blue)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-wave-buds-2-true-wireless-noise-cancelling-earbuds-pink",
+            "price": 2050,
+            "priceFrom": true,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AC1200 Dual-Band Wi-Fi Router (Black) (Archer C64)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ac1200-dual-band-wi-fi-router-black-archer-c64",
+            "price": 1990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AX11000 Next-Gen Tri-Band Gaming Router (Archer AX11000)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax11000-next-gen-tri-band-gaming-router-archer-ax11000",
+            "price": 19000,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AX3000 Dual-Band Gigabit Wifi-6 Router (Archer AX55)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax3000-dual-band-gigabit-wifi-6-router-archer-ax55",
+            "price": 4990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Pulse 6 Portable Speaker with JBL Legendary Sound and a Customizable 360 Lightshow (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-pulse-6-portable-speaker-with-jbl-legendary-sound-360-lightshow",
+            "price": 19999,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Clip 5 Ultra-Portable Waterproof Bluetooth Wireless Speaker (Black Orange, Black, Blue, Pink, Purple, Red, Sand, Squad, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-clip-5-ultra-portable-waterproof-bluetooth-wireless-speaker",
+            "price": 2650,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M221 Silent Wireless Mouse Charcoal",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-m221-silent-wireless-mouse-charcoal",
+            "price": 615,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "PULSAR Superglide Glass Skates For Logitech G304 / G305 (White) (L34SGW)",
+            "url": "https://ecommerce.datablitz.com.ph/products/pulsar-superglide-glass-skates-for-logitech-g304-g305-white-l34sgw",
+            "price": 1190,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Flip 6 Portable Waterproof Speaker (Black, Blue, Green. Grey, Pink, Red, Teal, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-flip-6-portable-waterproof-speaker-teal",
+            "price": 5195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker (Black, Black Orange, Blue, Pink, Purple, Red, Sand, White, Squad)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-go-4-ultra-portable-bluetooth-speaker",
+            "price": 1695,
+            "priceFrom": true,
+            "variantTitle": "Blue",
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Charge 6 Portable Waterproof & Drop-Proof Bluetooth Speaker (Purple, Red, Sand, Squad, White, Black, Blue, Funky Black, Pink)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-charge-6-portable-waterproof-drop-proof-bluetooth-speaker-purple-red-sand-squad-white",
+            "price": 7450,
+            "priceFrom": true,
+            "variantTitle": "Red",
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Tune Buds 2 True Wireless Noise Cancelling (Black, White, Ghost Black, Ghost Mauve, Ghost White, Turquoise)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-buds-2-true-wireless-noise-cancelling-ghost-black-ghost-mauve-ghost-white",
+            "price": 4095,
+            "priceFrom": true,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61Plus Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Sky Cyan Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61plus-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-sky-cyan-switch",
+            "price": 2795,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G304 X Lightspeed Wireless Gaming Mouse (Black, White) (910-007867, 910-007868)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-x-lightspeed-wireless-gaming-mouse-black-white-910-007867-910-007868",
+            "price": 2995,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AC1200 Whole Home Mesh Wi-Fi System (Deco E4 3-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ac1200-whole-home-mesh-wi-fi-system-deco-e4-3-pack",
+            "price": 5990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX1800 Whole Home Mesh Wi-Fi 6 System (White) (Deco X20 (3-Pack))",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax1800-whole-home-mesh-wi-fi-6-system-white-deco-x20-3-pack",
+            "price": 11990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX1800 Whole Home Mesh Wi-Fi 6 System (White) (Deco X20 (2-Pack))",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax1800-whole-home-mesh-wi-fi-6-system-white-deco-x20-2-pack",
+            "price": 8290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer BE550 BE9300 Tri-Band Wi-Fi 7 Router",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-archer-be550-be9300-tri-band-wi-fi-7-router",
+            "price": 14990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AX1800 Dual-Band Wifi-6 Router (Archer AX23)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax1800-dual-band-wifi-6-router-archer-ax23",
+            "price": 3590,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G304 X Superlight Lightspeed Wireless Gaming Mouse (Black, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-x-superlight-lightspeed-wireless-gaming-mouse-black-white",
+            "price": 4495,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Clip 4 Waterproof Bluetooth Wireless Speaker (Blue)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-clip-4-waterproof-bluetooth-wireless-speaker-blue",
+            "price": 2195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link BE3600 Dual-Band Wi-Fi 7 Router (Archer BE220)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-be3600-dual-band-wi-fi-7-router-archer-be220",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco BE25 BE5000 Whole Home Mesh WiFi 7 System (1-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-deco-be25-be5000-whole-home-mesh-wifi-7-system-1-pack",
+            "price": 7290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Go 5 Ultra-Portable Bluetooth Speaker (Orange, Black, Blue, Pink, Purple, Red, Yellow, Squad, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-go-5-ultra-portable-bluetooth-speaker-orange-black-blue-pink-purple-red-yellow-squad-white",
+            "price": 2250,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61Plus Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61plus-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-blue-switch",
+            "price": 2795,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Clip 4 Waterproof Bluetooth Wireless Speaker (Blue/Pink)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-clip-4-waterproof-bluetooth-wireless-speaker-blue-pink",
+            "price": 2195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-brown-switch",
+            "price": 2595,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-white",
+            "price": 1599,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Tune 110 In-Ear Headphones (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-110-in-ear-headphones-black",
+            "price": 450,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-blue-switch",
+            "price": 2595,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX1500 Whole Home Mesh WIFI-6 Sytem (Deco X10 1-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax1500-whole-home-mesh-wifi-6-sytem-deco-x10-1-pack",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX1500 Whole Home Mesh WiFi-6 System (Deco X10 3-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax1500-whole-home-mesh-wifi-6-system-deco-x10-3-pack",
+            "price": 9890,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Tune 500 Wired On-Ear Headphone (White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-500-wired-on-ear-headphone-white",
+            "price": 1395,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link BE3600 Dual-Band Wi-Fi 7 Router (Archer BE230)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-be3600-dual-band-wi-fi-7-router-archer-be230",
+            "price": 5290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-blue-switch-1",
+            "price": 2595,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Red Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-red-switch-1",
+            "price": 2595,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link AX5400 Whole Home Mesh Wi-Fi 6 System (Deco X60) (1-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax5400-whole-home-mesh-wi-fi-6-system-deco-x60-1-pack",
+            "price": 7490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link AX3000 Dual-Band Gigabit WiFi-6 Router (Archer AX53)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax3000-dual-band-gigabit-wifi-6-router-archer-ax53",
+            "price": 3890,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M331 Silent Plus Wireless Mouse Black",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-m331-silent-plus-wireless-mouse-black",
+            "price": 896,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G309 Lightspeed Wireless Mechanical Mouse (Black, White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g309-lightspeed-wireless-mechanical-mouse",
+            "price": 3895,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco BE85 BE22000 Tri-Band Whole Home Mesh WiFi 7 System (1-Pack, 2-Pack, 3-Pack)",
+            "url": "https://ecommerce.datablitz.com.ph/products/tp-link-deco-be85-be22000-tri-band-whole-home-mesh-wifi-7-system-3-pack",
+            "price": 29990,
+            "priceFrom": true,
+            "variantTitle": "1-Pack",
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Clip 4 Waterproof Bluetooth Wireless Speaker (Orange)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-clip-4-waterproof-bluetooth-wireless-speaker-orange",
+            "price": 2150,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ]
+      },
+      "pcworx": {
+        "seed": 20261216,
+        "poolSize": 58,
+        "enough": true,
+        "sample": [
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-LINK Deco X50 (3-Pack) AX3000 Whole Home Mesh Wi-Fi 6 System",
+            "url": "https://pcworx.ph/products/tp-link-deco-x50-3-pack-ax3000-whole-home-mesh-wi-fi-6-system",
+            "price": 14780,
+            "priceFrom": true,
+            "variantTitle": "3 Pack / TP-Link",
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Aula F2183 3 in 1 Hot-Swappable RGB Gaming Keyboard",
+            "url": "https://pcworx.ph/products/aula-f2183-3-in-1-hot-swappable-rgb-gaming-keyboard",
+            "price": 2955.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "A4Tech FStyler Fb10c Rechargeable Bluetooth Mouse",
+            "url": "https://pcworx.ph/products/a4tech-fstyler-fb10c-rechargeable-bluetooth-mouse",
+            "price": 701,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "A4Tech Fks-11 F-Styler A-Shape Mini Keyboard",
+            "url": "https://pcworx.ph/products/a4tech-fks-11-f-styler-a-shape-mini-keyboard",
+            "price": 468.75,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Vortex DX-555 USB Speaker (Black)",
+            "url": "https://pcworx.ph/products/vortex-dx-555-usb-speaker-black",
+            "price": 160,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M196 Bluetooth Mouse Graphite/Off-white/Rose",
+            "url": "https://pcworx.ph/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+            "price": 582,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "A4Tech KRS-83 Comfortable A Shape Spill Resistant USB Keyboard",
+            "url": "https://pcworx.ph/products/a4tech-krs-83-comfortable-a-shape-spill-resistant-usb-keyboard",
+            "price": 412.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Spinner BT Bluetooth Turntable Black",
+            "url": "https://pcworx.ph/products/jbl-harman-spinner-bt-bluetooth-turntable-black",
+            "price": 15499,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Asus ROG M605 Falchion Ace (PBT)(HFX)(HFX)(MAGNETIC) Wired Keyboard (PRE-ORDER)",
+            "url": "https://pcworx.ph/products/asus-rog-m605-falchion-ace-pbthfxhfxmagnetic-wired-keyboard-pre-order",
+            "price": 9625,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer C54 AC1200 Dual-Band Wi-Fi Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-c54-ac1200-dual-band-wi-fi-router",
+            "price": 1310,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ],
+        "replacements": [
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Harman Partybox Encore 2 Portable Speaker w/ Microphone Black",
+            "url": "https://pcworx.ph/products/jbl-harman-partybox-encore-2-portable-speaker-w-microphone-black",
+            "price": 21300,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL PartyBox 330 Portable Bluetooth Speaker",
+            "url": "https://pcworx.ph/products/jbl-partybox-330-portable-bluetooth-speaker",
+            "price": 30598.75,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Redragon K683-WB RGB FIDD 8K Wired Rapid Trigger Magnet Switch Gaming Keyboard",
+            "url": "https://pcworx.ph/products/redragon-k683-wb-rgb-fidd-8k-wired-rapid-trigger-magnet-switch-gaming-keyboard",
+            "price": 3277.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech B100 Optical USB Mouse",
+            "url": "https://pcworx.ph/products/logitech-b100-optical-usb-mouse",
+            "price": 220,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-LINK TL-MR100 300Mbps Wireless N 4G LTE Router",
+            "url": "https://pcworx.ph/products/tp-link-tl-mr100-300mbps-wireless-n-4g-lte-router",
+            "price": 2650,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Harman GO 4 Portable Speaker",
+            "url": "https://pcworx.ph/products/jbl-harman-go-4-portable-speaker",
+            "price": 2599,
+            "priceFrom": true,
+            "variantTitle": "White / JBL",
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Authentic 500 Portable Smart Home Speaker Black",
+            "url": "https://pcworx.ph/products/jbl-harman-authentics-500-portable-smart-home-speaker-black",
+            "price": 19999,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Redragon BK-7113 Scissor Mechanism Slim Wired Full-Size Keyboard – White/Grey",
+            "url": "https://pcworx.ph/products/redragon-bk-7113-scissor-mechanism-slim-wired-full-size-keyboard-white-grey",
+            "price": 700,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Redragon K631 Castor/ PRO / PRO SE 65% 3-Mode Wireless RGB Gaming Keyboard",
+            "url": "https://pcworx.ph/products/redragon-k631-castor-pro-pro-se-65-3-mode-wireless-rgb-gaming-keyboard",
+            "price": 2587.5,
+            "priceFrom": true,
+            "variantTitle": "K631 Castor PRO / Green-White / Gaming",
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-LINK  Archer AX72 AX5400 Dual-Band Gigabit Wi-Fi 6 Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-ax72-ax5400-dual-band-gigabit-wi-fi-6-router",
+            "price": 7150,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-LINK Archer AX55 AX3000 Dual Band Gigabit Wifi 6 Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-ax55-ax3000-dual-band-gigabit-wifi-6-router",
+            "price": 4680,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer AX23 AX1800 Dual-Band Wi-Fi 6 Gigabit Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-ax23-ax1800-dual-band-wi-fi-6-router",
+            "price": 3790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link TL-SG1016D 16port 10/100/1000Mbps Switch",
+            "url": "https://pcworx.ph/products/tp-link-tl-sg1016d-16port-10-100-1000mbps-switch",
+            "price": 3615,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer AX12 AX1500 Dual-Band Wi-Fi 6 Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-ax12-ax1500-dual-band-wi-fi-6-router",
+            "price": 2090,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-LINK Archer C64 AC1200 Wireless MU-MIMO WiFi Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-c64-ac1200-wireless-mu-mimo-wifi-router",
+            "price": 1700,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Redragon Mitra K551-1 Single Black Mechanical Keyboard",
+            "url": "https://pcworx.ph/products/redragon-mitra-k551-1-single-black-mechanical-keyboard",
+            "price": 2400,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Wave Buds 2 Wireless Earbuds Pink",
+            "url": "https://pcworx.ph/products/jbl-harman-wave-buds-2-wireless-earbuds-pink",
+            "price": 2862,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Partybox Encore Essential Portable Speaker Black\\t",
+            "url": "https://pcworx.ph/products/jbl-harman-partybox-encore-essential-portable-speaker-black-t",
+            "price": 16999,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Redragon Gs550 Orpheus Speaker",
+            "url": "https://pcworx.ph/products/redragon-gs550-orpheus-speaker",
+            "price": 900,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-link Archer C80 AC1900 Dual-Band Wi-Fi Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-c80-ac1900-dual-band-wi-fi-router",
+            "price": 1950,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-LINK Archer C24 AC750 Dual Band Wi-Fi Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-c24-ac750-dual-band-wi-fi-router",
+            "price": 975,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M221 Silent Wireless Mouse Charcoal",
+            "url": "https://pcworx.ph/products/logitech-m221-silent-wireless-mouse-charcoal",
+            "price": 606,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-LINK Deco X20(3-pack) AX1800 Whole Home Mesh Wi-Fi 6 System",
+            "url": "https://pcworx.ph/products/tp-link-deco-x203-pack-ax1800-whole-home-mesh-wi-fi-6-system",
+            "price": 3510,
+            "priceFrom": true,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "Tp-Link WN725N Excellent N 150Mbps Wireless Adapter",
+            "url": "https://pcworx.ph/products/tp-link-tl-wn725n-excellent-n-150mbps-adaptor",
+            "price": 273,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Aula Wind N-69 Gaming Rgb 2.0 Desktop Speaker",
+            "url": "https://pcworx.ph/products/aula-wind-n-69-gaming-rgb-2-0-desktop-speaker",
+            "price": 330,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco E4 AC1200 Whole-Home Mesh Wi-Fi System",
+            "url": "https://pcworx.ph/products/tp-link-deco-e4-ac1200-whole-home-mesh-wi-fi-system",
+            "price": 4940,
+            "priceFrom": true,
+            "variantTitle": "3 Pack / TP-Link",
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link TL-WN823N 300Mbps Mini Wireless N USB Adapter",
+            "url": "https://pcworx.ph/products/tp-link-tl-wn823n-300mbps-mini-wireless-n-usb-adap",
+            "price": 481,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G102 LightSync RGB Gaming Mouse White Wired",
+            "url": "https://pcworx.ph/products/logitech-g102-lightsync-rgb-gaming-mouse-white",
+            "price": 942,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse Black",
+            "url": "https://pcworx.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black",
+            "price": 1838,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link LS1008 LiteWave 8-Port 10/100 Mbps Desktop Switch",
+            "url": "https://pcworx.ph/products/tp-link-ls1008-litewave-8-port-10-100-mbps-desktop-switch",
+            "price": 422.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer BE230 BE3600 Dual-Band Wi-Fi 7 Router 2.5G WAN, 1G LAN",
+            "url": "https://pcworx.ph/products/tp-link-archer-be230-be3600-dual-band-wi-fi-7-router-2-5g-wan-1g-lan",
+            "price": 4990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Flip 6 Black Portable Speaker\\t",
+            "url": "https://pcworx.ph/products/jbl-harman-flip-6-black-portable-speaker-t",
+            "price": 7499,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL EON One Pro PA System",
+            "url": "https://pcworx.ph/products/jbl-eon-one-pro-pa-system",
+            "price": 77050,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "A4tech G3-300N Wireless Mouse",
+            "url": "https://pcworx.ph/products/a4tech-g3-300n-wireless-mouse",
+            "price": 390,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M171 Wireless Mouse - Comfort and Mobility",
+            "url": "https://pcworx.ph/products/logitech-m170-m171-wireless-mouse-comfort-and-mobility",
+            "price": 510,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "JBL Partybox 320 Stage Portable Party Speaker with Wheels",
+            "url": "https://pcworx.ph/products/jbl-partybox-320-stage-portable-party-speaker-with-wheels",
+            "price": 34999,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "HyperX Alloy Origins 60/65 - Mechanical Gaming Keyboard - HX Red",
+            "url": "https://pcworx.ph/products/hyperx-alloy-origins-60-65-mechanical-gaming-keyboard-hx-red",
+            "price": 6267.6,
+            "priceFrom": true,
+            "variantTitle": "Black / Gaming / HyperX",
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Authentics 200 Portable Smart Home Speaker Black",
+            "url": "https://pcworx.ph/products/jbl-harman-authentics-200-portable-smart-home-speaker-black",
+            "price": 10499,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Redragon GS520 Anvil RGB 2.0 Speaker White",
+            "url": "https://pcworx.ph/products/redragon-gs520-anvil-rgb-2-0-speaker-white",
+            "price": 1313,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer AX53 AX3000 Dual-Band Wi-Fi 6 Router",
+            "url": "https://pcworx.ph/products/tp-link-archer-ax53-ax3000-dual-band-wi-fi-6-router",
+            "price": 4290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M185 Wireless Mouse Grey Black/ Red Black",
+            "url": "https://pcworx.ph/products/logitech-m185-wireless-grey-black-red-black",
+            "price": 570,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Partybox Ultimate",
+            "url": "https://pcworx.ph/products/jbl-harman-partybox-ultimate-d-day-3-3-price-valid-march-3-7-2025",
+            "price": 84999,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Redragon Lakshmi K606 Detachable Wire Mechanical Keyboard Red Switch",
+            "url": "https://pcworx.ph/products/redragon-k606-lakshmi-mechanical-keyboard",
+            "price": 1437.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Harman Partybox Encore Portable Speaker w/ Microphone",
+            "url": "https://pcworx.ph/products/jbl-partybox-encore-portable-party-speaker-included-digital-wireless-mics",
+            "price": 22999,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Redragon GS520 Anvil RGB 2.0 Speaker",
+            "url": "https://pcworx.ph/products/redragon-gs520-anvil-rgb-desktop-speakers-2-0-channel-pc-computer-stereo-speaker-with-6-colorful-led",
+            "price": 1350,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "A4Tech OP-330 Mouse USB Black",
+            "url": "https://pcworx.ph/products/a4tech-op-330-mouse-usb-black",
+            "price": 182,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco X10 (3-pack) AX1500 Whole Home Mesh Wi-Fi 6 System",
+            "url": "https://pcworx.ph/products/tp-link-deco-x10-3-pack-ax1500-whole-home-mesh-wi-fi-6-system",
+            "price": 9490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Redragon GS813 Mouthpiece Black 2.0 Bookshelf Speaker",
+            "url": "https://pcworx.ph/products/redragon-gs813-mouthpiece-black-2-0-bookshelf-speaker",
+            "price": 2472.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ]
+      },
+      "dynaquest": {
+        "seed": 20261217,
+        "poolSize": 51,
+        "enough": true,
+        "sample": [
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "MSI Forge GM300 RGB Black 7200DPI 5-mode Optical Gaming Mouse",
+            "url": "https://dynaquestpc.com/products/msi-forge-gm300-rgb-black-mouse-s12-0402300-hh9",
+            "price": 850,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Creative Muvo Flex Waterproof Bluetooth Speaker with Auracast Black MF8475",
+            "url": "https://dynaquestpc.com/products/creative-muvo-flex-waterproof-bluetooth-speaker-with-auracast-black-mf8475",
+            "price": 895,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Kingston HyperX Alloy Orig 60 TKL Red Linear Gaming Keyboard KHKBO1S-RB-US/G",
+            "url": "https://dynaquestpc.com/products/kingston-hyperx-alloy-orig-60-tkl-red-linear-khkbo1s-rb-us-g",
+            "price": 3450,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech B100 Optical USB Corded Mouse",
+            "url": "https://dynaquestpc.com/products/logitech-b100-optical-usb-corded-mouse",
+            "price": 220,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Corsair K65 RGB Mini 60% Mechanical Gaming Keyboard Cherry MX Speed - Black CH-9194014-NA",
+            "url": "https://dynaquestpc.com/products/corsair-k65-rgb-mini-60-mechanical-gaming-keyboard-cherry-mx-speed-ch-9194014-na",
+            "price": 4750,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer NX600 5G AX3600 Wireless Dual-Band 2.5 Gig Router",
+            "url": "https://dynaquestpc.com/products/tp-link-archer-nx600-5g-ax3600-wireless-dual-band-2-5-gig-router",
+            "price": 22990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Logitech S150 Crystal-clear Sound Slim Design USB Stereo Speaker 980-001368",
+            "url": "https://dynaquestpc.com/products/logitech-s150-crystal-clear-sound-slim-design-usb-stereo-speaker-980-001368",
+            "price": 710,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TPLink Archer GE800 BE19000 Tri-Band Wi-Fi 7 Gaming Router",
+            "url": "https://dynaquestpc.com/products/tplink-archer-ge800-be19000-tri-band-wi-fi-7-gaming-router",
+            "price": 28790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "NZXT Function TKL Gateron Red Hot-swappable BLACK KB-1TKUS-BR / WHITE KB-1TKUS-WR",
+            "url": "https://dynaquestpc.com/products/nzxt-function-tkl-gateron-red-hot-swappable-black-kb-1tkus-br-white-kb-1tkus-wr",
+            "price": 2995,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco X50-PoE AX3000 (2-Pack) Home Mesh WiFi 6 Dual Band System with PoE Router",
+            "url": "https://dynaquestpc.com/products/tp-link-deco-x50-poe-ax3000-2-pack-home-mesh-wifi-6-dual-band-system-with-poe-router",
+            "price": 12990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ],
+        "replacements": [
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M100R Optical USB Wired Full Size Mouse",
+            "url": "https://dynaquestpc.com/products/logitech-m100r-optical-usb-wired-mouse",
+            "price": 317,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer AX55 AX3000 Dual Band Gigabit Wi-Fi 6 Router - 2402 Mbps on 5 GHz and 574 Mbps on 2.4 GHz - Enhanced security HomeShield - Compatible with Alexa",
+            "url": "https://dynaquestpc.com/products/tplink-archer-ax55-ax3000-dual-band-gigabit-wi-fi-6-router",
+            "price": 4290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer AX23 (AX1800) Dual-Band Wi-Fi 6 Router, 1201 Mbps on 5 GHz, 574 Mbps on 2.4 GHz, Super-Fast 1.8 Gbps Wi-Fi",
+            "url": "https://dynaquestpc.com/products/tplink-archer-ax23-ax1800-dual-band-wi-fi-6-router",
+            "price": 3390,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TPLink Archer BE230 BE3600 3.6 Gbps Dual-Band WiFi 7 EasyMesh-Compatible Router | WiFi Router | Modem | WiFi 7 | EasyMesh",
+            "url": "https://dynaquestpc.com/products/tplink-archer-be3600-dual-band-gigabit-wifi-7-router",
+            "price": 6690,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M221 Silent Wireless Mouse - Charcoal | Blue | Red",
+            "url": "https://dynaquestpc.com/products/logitech-m221-silent-charcoal-blue-red",
+            "price": 630,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TP-Link Archer AX72 AX5400 Dual Band Gigabit Wi-Fi 6 Speed Router | WiFi 6 | Wireless Router | OneMesh | Gaming Router Wifi 6 | Compatible with Alexa",
+            "url": "https://dynaquestpc.com/products/tp-link-archer-ax72-ax5400-dual-band-gigabit-wi-fi-6-speed-router-wifi-6-wireless-router-onemesh-gaming-router-wifi-6-compatible-with-alexa",
+            "price": 6490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Edifier R1000T4 Active 2.0 Black Speakers",
+            "url": "https://dynaquestpc.com/products/edifier-r1000t4-active-2-0-black-speakers",
+            "price": 3085,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TPLink Deco BE25 BE5000 3-Pack Whole Home Mesh WiFi7 System",
+            "url": "https://dynaquestpc.com/products/tplink-deco-be25-be5000-3-pack-whole-home-mesh-wifi7-system",
+            "price": 17590,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "ASUS ROG Strix Flare II NX Red Switch Linear & Swift Mechanical Gaming Keyboard XA08 STRIX FLARE II/NXRD/US",
+            "url": "https://dynaquestpc.com/products/asus-rog-strix-flare-ii-nx-red-switch-linear-swift-mechanical-gaming-keyboard-xa08-strix-flare-ii-nxrd-us",
+            "price": 6500,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TPLink Deco X10 2-pack AX1500 Whole Home Mesh WiFi6 System",
+            "url": "https://dynaquestpc.com/products/tplink-deco-x10-2-pack-ax1500-whole-home-mesh-wifi6-system",
+            "price": 5990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Havit SK800BT Wireless Portable Speaker HVSPK-SK800BT Blue",
+            "url": "https://dynaquestpc.com/products/havit-sk800bt-wireless-portable-speaker-hvspk-sk800bt-blue",
+            "price": 650,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Glorious GMMK White ICE Compact 61 Key Pre-Built Brown Switch GLO-GMMK-COM-BRN-W",
+            "url": "https://dynaquestpc.com/products/glorious-gmmk-white-ice-compact-61-key-pre-built-brown-switch-glo-gmmk-com-brn-w",
+            "price": 2800,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TPLink Deco BE25 BE5000 1-Pack Whole Home Mesh WiFi 7 System",
+            "url": "https://dynaquestpc.com/products/tp-link-deco-be25-be5000-whole-home-mesh-wifi-7-system",
+            "price": 6970,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M196 Bluetooth Mouse (Graphite | Off-White | Rose)",
+            "url": "https://dynaquestpc.com/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+            "price": 518,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TPLink Archer BE805 BE19000 Tri-Band Wi-Fi 7 Router",
+            "url": "https://dynaquestpc.com/products/tplink-archer-be805-be19000-tri-band-wi-fi-7-router",
+            "price": 21990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G304 X Superlight Lightspeed Wireless Black Gaming Mouse",
+            "url": "https://dynaquestpc.com/products/logitech-g304-x-superlight-lightspeed-wireless-black-gaming-mouse",
+            "price": 4195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Royal Kludge G68 Tri-Mode RGB 68-Keys White [Switch: Red | Blue | Brown] Hot-Swappable Mechanical Keyboard",
+            "url": "https://dynaquestpc.com/products/rk-royal-kludge-g68-tri-mode-rgb-68-keys-white-switch-red-blue-brown-hot-swappable-mechanical-keyboard",
+            "price": 2150,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-LINK Deco X60 AX5400 (3-Pack) Whole Home Mesh Wi-Fi 6 System",
+            "url": "https://dynaquestpc.com/products/tp-link-deco-x60-ax5400-whole-home-mesh-wi-fi-6-system",
+            "price": 19290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco X20 (2-pack) AX1800 Whole Home Mesh Wi-Fi 6 System",
+            "url": "https://dynaquestpc.com/products/tp-link-deco-x20-2-pack-ax1800-whole-home-mesh-wi-fi-6-system",
+            "price": 6990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "Tp-Link Archer TX20UH AX1800 High Gain Wireless USB Adapter",
+            "url": "https://dynaquestpc.com/products/tp-link-archer-tx20uh-ax1800-high-gain-wireless-usb-adapter",
+            "price": 1890,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Aula WIN 60 HE MAX Edition Black Magnetic Switch",
+            "url": "https://dynaquestpc.com/products/aula-win-60-he-max-edition-black-magnetic-switch",
+            "price": 1220,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "LG Xboom AI GRAB Portable Bluetooth Speaker",
+            "url": "https://dynaquestpc.com/products/lg-xboom-grab-portbale-speaker",
+            "price": 6690,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G102 LightSync Gaming Mouse (Black | White)",
+            "url": "https://dynaquestpc.com/products/logitech-g102-lightsync-gaming-mouse-black-white",
+            "price": 940,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Asus ROG Falchion Ace HFX ZywOo Edition Gaming Keyboard M606",
+            "url": "https://dynaquestpc.com/products/asus-rog-falchion-ace-hfx-zywoo-edition-gaming-keyboard-m606",
+            "price": 10350,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TPLINK Archer C24 AC750 Dual-Band Wi-Fi Router with Smooth HD Streaming and IPv6 Supported",
+            "url": "https://dynaquestpc.com/products/tplink-archer-c24-ac750-dual-band-wifi-router",
+            "price": 1190,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Corsair K65 RGB MINI 60% Mechanical Gaming Keyboard  CHERRY MX SPEED - White CH-9194114-NA",
+            "url": "https://dynaquestpc.com/products/corsair-k65-rgb-mini-60-mechanical-gaming-keyboard-cherry-mx-speed-white-ch-9194114-na",
+            "price": 4750,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco X50 (3-Pack) AX3000 Whole Home Mesh WiFi 6 System",
+            "url": "https://dynaquestpc.com/products/tp-link-deco-x50-2-pack-ax3000-whole-home-mesh-wifi-6-system-1",
+            "price": 13490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco X50-POE AX3000 (3-Pack) Whole Home Mesh Wi-Fi 6 System With POE",
+            "url": "https://dynaquestpc.com/products/tp-link-deco-x50-poe-ax3000-3-pack-whole-home-mesh-wi-fi-6-system-with-poe",
+            "price": 15990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G840 XL Gaming Mouse Pad (League Of Legends Edition)",
+            "url": "https://dynaquestpc.com/products/logitech-g840-xl-gaming-mouse-pad-league-of-legends-edition",
+            "price": 1995,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Edifier QS20 black Portable Bluetooth Speaker",
+            "url": "https://dynaquestpc.com/products/edifier-qs20-black-portable-bluetooth-speaker",
+            "price": 1990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Kisonli V350 USB Speakers",
+            "url": "https://dynaquestpc.com/products/kisonli-v350-usb-speakers",
+            "price": 190,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link archer c6 router",
+            "queryId": "q05",
+            "title": "TPLink Archer C64 AC1200 Wireless MU-MIMO WiFi Router",
+            "url": "https://dynaquestpc.com/products/tplink-archer-c64-ac1200-wireless-mu-mimo-wifi-router",
+            "price": 1790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TPLink Deco BE65 (3-Pack) BE11000 Whole Home Mesh Wi-Fi 7 System",
+            "url": "https://dynaquestpc.com/products/tplink-deco-be65-3-pack-be11000-whole-home-mesh-wi-fi-7-system",
+            "price": 35990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "tp-link deco",
+            "queryId": "q07",
+            "title": "TP-Link Deco X20 (3-pack) AX1800 Whole Home Mesh Wi-Fi 6 System",
+            "url": "https://dynaquestpc.com/products/tplink-deco-x20-3-pack-ax1800-whole-home-mesh-wi-fi-system",
+            "price": 10990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Edifier G2000 2.0 Gaming Speakers with Bluetooth RGB Led , USB soundcard , Powerful Bass",
+            "url": "https://dynaquestpc.com/products/edifier-g2000",
+            "price": 2980,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech M240 Silent Bluetooth Mouse ( Graphite | White  | Rose )",
+            "url": "https://dynaquestpc.com/products/logitech-m240-silent-bluetooth-mouse-graphite-white",
+            "price": 785,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Edifier ES20 Portable Bluetooth Wireless Speaker IP67 Waterproof Light Effects Outdoor Speakers Deep Bass with Mic",
+            "url": "https://dynaquestpc.com/products/edifier-es20-portable-bluetooth-wireless-speaker-ip67-waterproof-light-effects-outdoor-speakers-deep-bass-with-mic",
+            "price": 1930,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl filp 6",
+            "queryId": "q19",
+            "title": "JBL Tune 225 TWS True Wireless Earbuds",
+            "url": "https://dynaquestpc.com/products/jbl-tune-225tws-true-wireless-earbud-headphones-pure-bass-sound-bluetooth-25h-battery-dual-connect-native-voice-assistant-black",
+            "price": 4250,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "NZXT Function Mini TKL Gateron Red Hot-swappable (BLACK KB-175US-BR / WHITE KB-175US-WR)",
+            "url": "https://dynaquestpc.com/products/nzxt-function-mini-tkl-gateron-red-hot-swappable-black-kb-175us-br-white-kb-175us-wr",
+            "price": 2995,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Logitech G PRO X Superlight Wireless Gaming Mouse ( Black - No Box | White )",
+            "url": "https://dynaquestpc.com/products/logitech-g-pro-x-superlight-black-wireless-910-005882",
+            "price": 5295,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Edifier ES60 Portable Speaker| Bluetooth V5.4 with support for stereo pairing and multipoint connection (Black | White)",
+            "url": "https://dynaquestpc.com/products/edifier-es60-portable-speaker-bluetooth-v5-4-with-support-for-stereo-pairing-and-multipoint-connection",
+            "price": 3395,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ]
+      },
+      "digitalwalker": {
+        "seed": 20261218,
+        "poolSize": 29,
+        "enough": true,
+        "sample": [
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Slim X2 Bluetooth Keyboard",
+            "url": "https://digitalwalker.ph/products/satechi-slim-x2-bluetooth-keyboard",
+            "price": 4990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "UBOOM Raver Wireless Bluetooth Portable Speaker",
+            "url": "https://digitalwalker.ph/products/earfun-uboom-raver-wireless-bluetooth-portable-speaker",
+            "price": 1990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Smart Keyboard for Pad 3",
+            "url": "https://digitalwalker.ph/products/oneplus-smart-keyboard-for-pad-3",
+            "price": 8990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Storm S Portable Speaker",
+            "url": "https://digitalwalker.ph/products/storm-s-portable-speaker",
+            "price": 4990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Middleton Bluetooth Speaker",
+            "url": "https://digitalwalker.ph/products/marshall-middleton-bluetooth-speaker",
+            "price": 12990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "K380s Pebble Keys 2",
+            "url": "https://digitalwalker.ph/products/k380s-pebble-keys-2",
+            "price": 2195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M650 Signature Mouse",
+            "url": "https://digitalwalker.ph/products/m650-signature-mouse",
+            "price": 1795,
+            "priceFrom": true,
+            "variantTitle": "Graphite",
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "OntheGo Wireless Mouse",
+            "url": "https://digitalwalker.ph/products/onthego-wireless-mouse",
+            "price": 1861.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Lava Clip Portable Speaker",
+            "url": "https://digitalwalker.ph/products/lava-clip-portable-speaker",
+            "price": 990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "MX Keys Mini",
+            "url": "https://digitalwalker.ph/products/mx-keys-mini",
+            "price": 6995,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ],
+        "replacements": [
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "F5 Portable Speaker",
+            "url": "https://digitalwalker.ph/products/f5-portable-speaker",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Slim EX1 Wireless Keyboard",
+            "url": "https://digitalwalker.ph/products/slim-ex1-wireless-keyboard",
+            "price": 2881.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "MX Anywhere 3S Mouse",
+            "url": "https://digitalwalker.ph/products/mx-anywhere-3s-mouse",
+            "price": 4695,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Stone M1 Portable Speaker",
+            "url": "https://digitalwalker.ph/products/stone-m1-portable-speaker",
+            "price": 990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Foldboard Touch: Foldable Keyboard with Touchpad",
+            "url": "https://digitalwalker.ph/products/foldboard-touch-foldable-keyboard-with-touchpad",
+            "price": 2790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": false
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Felix 2 Portable Speaker",
+            "url": "https://digitalwalker.ph/products/felix-2-portable-speaker",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Foldboard Stand: Foldable Keyboard with Stand",
+            "url": "https://digitalwalker.ph/products/foldboard-stand-foldable-keyboard-with-stand",
+            "price": 2790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M1 Bluetooth Wireless Mouse",
+            "url": "https://digitalwalker.ph/products/satechi-m1-bluetooth-wireless-mouse",
+            "price": 1776.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "MK250 Compact Bluetooth Combo",
+            "url": "https://digitalwalker.ph/products/mk250-compact-bluetooth-combo",
+            "price": 1295,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "F6 Portable Speaker",
+            "url": "https://digitalwalker.ph/products/f6-portable-speaker",
+            "price": 2490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Slim EX Wireless Mouse Bluetooth Version: 5.3",
+            "url": "https://digitalwalker.ph/products/slim-ex-wireless-mouse-bluetooth-version-5-3",
+            "price": 2290,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "SM1 Mechanical Bluetooth Wireless Keyboard",
+            "url": "https://digitalwalker.ph/products/sm1-mechanical-bluetooth-wireless-keyboard",
+            "price": 6790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Keys-To-Go 2",
+            "url": "https://digitalwalker.ph/products/keys-to-go-2",
+            "price": 4995,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "1-Folio AI-Powered Rechargeable Wireless Mouse - Desert Titanium",
+            "url": "https://digitalwalker.ph/products/momax-1-folio-ai-powered-rechargeable-wireless-mouse-desert-titanium",
+            "price": 4790,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M240 Silent Bluetooth Mouse",
+            "url": "https://digitalwalker.ph/products/m240-silent-bluetooth-mouse",
+            "price": 885,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "OntheGo Wireless Keyboard",
+            "url": "https://digitalwalker.ph/products/onthego-wireless-keyboard",
+            "price": 4666.5,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M350s Pebble Mouse 2",
+            "url": "https://digitalwalker.ph/products/m350s-pebble-mouse-2",
+            "price": 1400,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "F8 Portable Speaker",
+            "url": "https://digitalwalker.ph/products/f8-portable-speaker",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Beat 5 AI Portable Speaker",
+            "url": "https://digitalwalker.ph/products/beat-5-ai-portable-speaker",
+            "price": 1490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ]
+      },
+      "beyondthebox": {
+        "seed": 20261219,
+        "poolSize": 29,
+        "enough": true,
+        "sample": [
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Slim EX Wireless Mouse Bluetooth Version: 5.3",
+            "url": "https://beyondthebox.ph/products/slim-ex-wireless-mouse-bluetooth-version-5-3",
+            "price": 2190,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Magic Keyboard for iPad Pro 13-inch",
+            "url": "https://beyondthebox.ph/products/magic-keyboard-for-ipad-pro-1-inch-mid-2024",
+            "price": 23990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Middleton Bluetooth Speaker",
+            "url": "https://beyondthebox.ph/products/middleton-bluetooth-speaker",
+            "price": 12990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Magic Keyboard for iPad Air 13-inch M3",
+            "url": "https://beyondthebox.ph/products/magic-keyboard-for-ipad-air-13-inch-m3-early-2025",
+            "price": 21990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M350s Pebble Mouse 2",
+            "url": "https://beyondthebox.ph/products/m350s-pebble-mouse-2",
+            "price": 1400,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Magic Keyboard for iPad Pro 11\" (3rd-4th Gen) and iPad Air (4th-5th Gen)",
+            "url": "https://beyondthebox.ph/products/apple-magic-keyboard-for-ipad-pro-11-3rd-gen-and-ipad-air-4th-gen",
+            "price": 18490,
+            "priceFrom": true,
+            "variantTitle": "Black",
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Felix 2 Portable Speaker",
+            "url": "https://beyondthebox.ph/products/felix-2-portable-speaker",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "F8 Portable Speaker",
+            "url": "https://beyondthebox.ph/products/f8-portable-speaker",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Stone M1 Portable Speaker",
+            "url": "https://beyondthebox.ph/products/stone-m1-portable-speaker",
+            "price": 990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "Magic Mouse (USB‑C) Multi-Touch Surface",
+            "url": "https://beyondthebox.ph/products/magic-mouse-usb-c-multi-touch-surface",
+            "price": 3990,
+            "priceFrom": true,
+            "variantTitle": "White",
+            "inStock": true
+          }
+        ],
+        "replacements": [
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "MK250 Compact Bluetooth Combo",
+            "url": "https://beyondthebox.ph/products/mk250-compact-bluetooth-combo",
+            "price": 1295,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "OntheGo Wireless Mouse",
+            "url": "https://beyondthebox.ph/products/onthego-wireless-mouse",
+            "price": 1890,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Uboom Raver Wireless Bluetooth Portable Speaker",
+            "url": "https://beyondthebox.ph/products/uboom-raver-wireless-bluetooth-portable-speaker",
+            "price": 1990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "F5 Portable Speaker",
+            "url": "https://beyondthebox.ph/products/f5-portable-speaker",
+            "price": 3490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "SM1 Mechanical Bluetooth Wireless Keyboard",
+            "url": "https://beyondthebox.ph/products/sm1-mechanical-bluetooth-wireless-keyboard",
+            "price": 6590,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Magic Keyboard for iPad Air 11-inch M3",
+            "url": "https://beyondthebox.ph/products/magic-keyboard-for-ipad-air-11-inch-m3-early-2025",
+            "price": 18990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M650 Signature Mouse",
+            "url": "https://beyondthebox.ph/products/m650-signature-mouse",
+            "price": 1795,
+            "priceFrom": true,
+            "variantTitle": "Graphite",
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M240 Silent Bluetooth Mouse",
+            "url": "https://beyondthebox.ph/products/m240-silent-bluetooth-mouse",
+            "price": 885,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Foldboard: Foldable Keyboard",
+            "url": "https://beyondthebox.ph/products/foldboard-foldable-keyboard",
+            "price": 2590,
+            "priceFrom": true,
+            "variantTitle": "Aluminium Gold",
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "K380s Pebble Keys 2",
+            "url": "https://beyondthebox.ph/products/k380s-pebble-keys-2",
+            "price": 2195,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "F6 Portable Speaker",
+            "url": "https://beyondthebox.ph/products/f6-portable-speaker",
+            "price": 2490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Lava Clip Portable Speaker",
+            "url": "https://beyondthebox.ph/products/lava-clip-portable-speaker",
+            "price": 990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "M1 Bluetooth Wireless Mouse",
+            "url": "https://beyondthebox.ph/products/satechi-m1-bluetooth-wireless-mouse",
+            "price": 1790,
+            "priceFrom": true,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Storm S Portable Speaker",
+            "url": "https://beyondthebox.ph/products/storm-s-portable-speaker",
+            "price": 4990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Shift Keyboard Case Detachable for Apple iPad Air 13’’ M4 2026",
+            "url": "https://beyondthebox.ph/products/shift-keyboard-case-detachable-for-apple-ipad-air-13-m4-2026",
+            "price": 5690,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "OntheGo Wireless Keyboard",
+            "url": "https://beyondthebox.ph/products/onthego-wireless-keyboard",
+            "price": 5190,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "jbl go 4 speaker",
+            "queryId": "q03",
+            "title": "Pill Wireless Bluetooth Speaker",
+            "url": "https://beyondthebox.ph/products/pill-wireless-bluetooth-speaker",
+            "price": 8990,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "logitech g304 mouse",
+            "queryId": "q01",
+            "title": "MX Anywhere 3S Mouse",
+            "url": "https://beyondthebox.ph/products/mx-anywhere-3s-mouse",
+            "price": 4645,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          },
+          {
+            "query": "royal kludge rk61 keyboard",
+            "queryId": "q04",
+            "title": "Slim X2 Bluetooth Keyboard",
+            "url": "https://beyondthebox.ph/products/satechi-slim-x2-bluetooth-keyboard",
+            "price": 4490,
+            "priceFrom": false,
+            "variantTitle": null,
+            "inStock": true
+          }
+        ]
+      }
+    }
+  },
+  "crossStoreLive": {
+    "formula": "met when 2 or more live A9 queries have a cross-store grouped card and every such card is graded correct by title reading",
+    "count": 3,
+    "ids": [
+      "q01",
+      "q03",
+      "q04"
+    ],
+    "met": false,
+    "rows": [
+      {
+        "id": "q01",
+        "query": "logitech g304 mouse",
+        "mode": "matched",
+        "groupSize": 16,
+        "stores": [
+          "lazada",
+          "datablitz",
+          "pcworx"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1200,
+            "title": "Logitech Gaming Mouse G304 LIGHTSPEED Wireless 12,000 DPI Hero Sensor Lightweight",
+            "url": "https://www.lazada.com.ph/products/pdp-i4886266217-s28425639276.html"
+          },
+          {
+            "store": "lazada",
+            "price": 630,
+            "title": "Logitech G304 Wireless Gaming Mouse E-sports Mouse One-year warranty",
+            "url": "https://www.lazada.com.ph/products/pdp-i4581390432-s26367219203.html"
+          },
+          {
+            "store": "lazada",
+            "price": 679.5,
+            "title": "Logitech Mouse G304 Lightspeed Wireless Gaming Mouse (1-year product warranty)",
+            "url": "https://www.lazada.com.ph/products/pdp-i4678346205-s26978740092.html"
+          },
+          {
+            "store": "lazada",
+            "price": 388,
+            "title": "Logitech G304 LIGHTSPEED Wireless Gaming Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i4967059001-s28986491790.html"
+          },
+          {
+            "store": "lazada",
+            "price": 465,
+            "title": "Original Logitech G304 Lightspeed Wireless Gaming Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i4967114948-s28987463345.html"
+          },
+          {
+            "store": "lazada",
+            "price": 2302.43,
+            "title": "【1-Year Warranty】 Logitech Wireless G304 Lightspeed Gaming Mouse USB12000 DPI PC / Mac /Laptop Laptop Accessories Mouse.",
+            "url": "https://www.lazada.com.ph/products/pdp-i15731670544-s134037261634.html"
+          },
+          {
+            "store": "lazada",
+            "price": 756.48,
+            "title": "Original Logitech G304 Ligthspeed Wireless Gaming Mouse Hero 12K Sensor 12000DPI Compatible PC MacOS",
+            "url": "https://www.lazada.com.ph/products/pdp-i4575054355-s26316289637.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1279,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse Hero Sensor 6  Buttons -Fast delivery",
+            "url": "https://www.lazada.com.ph/products/pdp-i15717401787-s134015050520.html"
+          },
+          {
+            "store": "lazada",
+            "price": 728.57,
+            "title": "Logitech Wireless Mouse G304 Gaming Esports Peripheral Programmable Office Desktop Laptop Mouse LOL Compter  Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i4629450527-s26564212065.html"
+          },
+          {
+            "store": "lazada",
+            "price": 665.1,
+            "title": "Logitech mouse logitech g304 gaming mouse wireless mouse same day delivery",
+            "url": "https://www.lazada.com.ph/products/pdp-i4846400626-s28104869903.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1611.9,
+            "title": "Logitech | Logitech G304 Wireless Gaming Mouse HERO Optical Sensor 6 Macro Buttons 1000Hz Polling Rate High Precision Desktop Gaming Mice",
+            "url": "https://www.lazada.com.ph/products/pdp-i15668529205-s133807763284.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1729,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse",
+            "url": "https://www.lazada.com.ph/products/pdp-i267938476-s24590758832.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1339.85,
+            "title": "Logitech | Logitech G304 Wireless Gaming Mouse High‑Speed LIGHTSPEED Connection Adjustable 12000 DPI Gaming Mice",
+            "url": "https://www.lazada.com.ph/products/pdp-i15600575362-s133547879620.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 1599,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (Black)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black-1"
+          },
+          {
+            "store": "datablitz",
+            "price": 1599,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (White)",
+            "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-white"
+          },
+          {
+            "store": "pcworx",
+            "price": 1838,
+            "title": "Logitech G304 Lightspeed Wireless Gaming Mouse Black",
+            "url": "https://pcworx.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black"
+          }
+        ],
+        "grade": {
+          "correct": true,
+          "reason": "All 16 titles are the Logitech G304 (Lightspeed wireless). Datablitz lists Black and White as two listings at the same price and PCWorx lists Black: colours of one model. Very low or very high unofficial Lazada prices are for the too-low flag (FR-11), not grouping."
+        }
+      },
+      {
+        "id": "q03",
+        "query": "jbl go 4 speaker",
+        "mode": "matched",
+        "groupSize": 6,
+        "stores": [
+          "lazada",
+          "datablitz",
+          "pcworx"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1736.03,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+            "url": "https://www.lazada.com.ph/products/pdp-i15586245504-s133503864991.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1599,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+            "url": "https://www.lazada.com.ph/products/pdp-i15502293710-s133179829666.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1319,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
+            "url": "https://www.lazada.com.ph/products/pdp-i15755274227-s134126935079.html"
+          },
+          {
+            "store": "lazada",
+            "price": 3196.37,
+            "title": "JBL | JBL Go 4 Portable Bluetooth Speaker, Punchy Bass Output, Palm Sized Compact Body, Stable Wireless Connection Outdoor Audio",
+            "url": "https://www.lazada.com.ph/products/pdp-i15739408584-s134086198809.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 1695,
+            "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker (Black, Black Orange, Blue, Pink, Purple, Red, Sand, White, Squad)",
+            "url": "https://ecommerce.datablitz.com.ph/products/jbl-go-4-ultra-portable-bluetooth-speaker"
+          },
+          {
+            "store": "pcworx",
+            "price": 2599,
+            "title": "JBL Harman GO 4 Portable Speaker",
+            "url": "https://pcworx.ph/products/jbl-harman-go-4-portable-speaker"
+          }
+        ],
+        "grade": {
+          "correct": true,
+          "reason": "All 6 titles are the JBL Go 4 (Lazada 4, Datablitz 1 with its colour list, PCWorx \"JBL Harman GO 4 Portable Speaker\"). No Go 3 or Go 5 title in the card."
+        }
+      },
+      {
+        "id": "q04",
+        "query": "royal kludge rk61 keyboard",
+        "mode": "matched",
+        "groupSize": 10,
+        "stores": [
+          "lazada",
+          "datablitz"
+        ],
+        "crossStore": true,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 1664,
+            "title": "Royal Kludge RK RK61 RGB 61 Keys Mechanical Gaming Keyboard 2.4G Wireless Wired Hot Swappable with Bluetooth 5.0 (White, Black) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
+            "url": "https://www.lazada.com.ph/products/pdp-i4490444334-s25643462276.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1699,
+            "title": "Royal Kludge RK61 60% Keys Tri-Mode / Three Modes Hotswap Wireless Gaming Mechanical Keyboard with FREEBIES",
+            "url": "https://www.lazada.com.ph/products/pdp-i3776563423-s20709574965.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1709,
+            "title": "Royal Kludge DUAL RK61 RGB 61 Keys Dual Mode Bluetooth 5.2 and Wired Mechanical Gaming Keyboard with Hot Swappable Switches (Black, White) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
+            "url": "https://www.lazada.com.ph/products/pdp-i3442837827-s17663876883.html"
+          },
+          {
+            "store": "lazada",
+            "price": 1500,
+            "title": "Royal Kludge RK61 Dual Mode Non-Hotswap RGB Mechanical Keyboard Bluetooth COD",
+            "url": "https://www.lazada.com.ph/products/pdp-i2536627791-s11727049809.html"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-blue-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Red Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-red-switch-1"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-brown-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Brown Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-brown-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Red Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-red-switch"
+          },
+          {
+            "store": "datablitz",
+            "price": 2595,
+            "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Blue Switch)",
+            "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-blue-switch-1"
+          }
+        ],
+        "grade": {
+          "correct": false,
+          "reason": "Variant mixing: the card holds the RK61 tri-mode version (Bluetooth, 2.4G and wired: Datablitz 6 titles \"RK61 Tri-Mode\" at 2,595, Lazada \"Tri-Mode\" 1,699 and \"2.4G Wireless Wired ... with Bluetooth\" 1,664) together with the RK61 dual-mode version (Bluetooth and wired, no 2.4G: Lazada \"DUAL RK61 ... Dual Mode Bluetooth 5.2 and Wired\" 1,709 and \"RK61 Dual Mode Non-Hotswap\" 1,500). These are two versions sold at different prices. Note: the A7 grade of q04 accepted wired, dual-mode and tri-mode RK61 titles as one keyboard; this A9 grade applies the stricter \"no variant mixing\" rule the user set for A9, so the two grades differ. Not fixed in A9 (matching code is out of scope)."
+        }
+      },
+      {
+        "id": "q05",
+        "query": "tp-link archer c6 router",
+        "mode": "matched",
+        "groupSize": 1,
+        "stores": [
+          "lazada"
+        ],
+        "crossStore": false,
+        "group": [
+          {
+            "store": "lazada",
+            "price": 2537.26,
+            "title": "TP-Link | Tp-Link Archer C6 Mesh Wi-Fi Router, Wired /Wireless, Ap Mode Support, A+",
+            "url": "https://www.lazada.com.ph/products/pdp-i15739182468-s134068929307.html"
+          }
+        ]
+      },
+      {
+        "id": "q07",
+        "query": "tp-link deco",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false,
+        "group": []
+      },
+      {
+        "id": "q19",
+        "query": "jbl filp 6",
+        "mode": "mixed",
+        "groupSize": 0,
+        "stores": [],
+        "crossStore": false,
+        "group": []
+      }
+    ]
+  },
+  "checks": {
+    "datablitz": {
+      "seed": 20261215,
+      "status": "shipped",
+      "readerMiss": null,
+      "score": "10 of 10",
+      "formula": "exact matches / checked rows = 10 / 10; pass at 9 of 10",
+      "blockedAt": null,
+      "disallowed": null,
+      "rows": [
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "JBL Clip 4 Waterproof Bluetooth Wireless Speaker (Yellow)",
+          "url": "https://ecommerce.datablitz.com.ph/products/jbl-clip-4-waterproof-bluetooth-wireless-speaker-yellow",
+          "price": 2195,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/jbl-clip-4-waterproof-bluetooth-wireless-speaker-yellow",
+          "httpStatus": 200,
+          "pagePrice": 2195,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 2195,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱2,195.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 6639,
+          "dom": [
+            "001.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "Logitech G304 Lightspeed Wireless Gaming Mouse (Black)",
+          "url": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black-1",
+          "price": 1599,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/logitech-g304-lightspeed-wireless-gaming-mouse-black-1",
+          "httpStatus": 200,
+          "pagePrice": 1599,
+          "pagePriceFrom": "0:.price--highlight",
+          "variantOnPage": null,
+          "lowestVariantPrice": 1599,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price--highlight",
+              "text": "Sale price₱1,599.00"
+            },
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱1,599.00"
+            },
+            {
+              "sel": "0:.price [old]",
+              "text": "Regular price₱1,795.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 4211,
+          "dom": [
+            "002.html"
+          ]
+        },
+        {
+          "query": "tp-link deco",
+          "queryId": "q07",
+          "title": "TP-Link AX3000 Outdoor/Indoor Mesh WiFi (Deco X50-Outdoor) (1-Pack)",
+          "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax3000-outdoor-indoor-mesh-wi-fi-deco-x50-outdoor-1-pack",
+          "price": 9990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/tp-link-ax3000-outdoor-indoor-mesh-wi-fi-deco-x50-outdoor-1-pack",
+          "httpStatus": 200,
+          "pagePrice": 9990,
+          "pagePriceFrom": "0:.price--highlight",
+          "variantOnPage": null,
+          "lowestVariantPrice": 9990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price--highlight",
+              "text": "Sale price₱9,990.00"
+            },
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱9,990.00"
+            },
+            {
+              "sel": "0:.price [old]",
+              "text": "Regular price₱10,290.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3867,
+          "dom": [
+            "003.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard Black (Red Switch)",
+          "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-red-switch",
+          "price": 2595,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-red-switch",
+          "httpStatus": 200,
+          "pagePrice": 2595,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 2595,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱2,595.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3781,
+          "dom": [
+            "004.html"
+          ]
+        },
+        {
+          "query": "jbl filp 6",
+          "queryId": "q19",
+          "title": "JBL Tune 670NC Adaptive Noise Cancelling Wireless On-Ear Headphones (Blue)",
+          "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-670nc-adaptive-noise-cancelling-wireless-on-ear-headphones-blue",
+          "price": 4295,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/jbl-tune-670nc-adaptive-noise-cancelling-wireless-on-ear-headphones-blue",
+          "httpStatus": 200,
+          "pagePrice": 4295,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 4295,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱4,295.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3265,
+          "dom": [
+            "005.html"
+          ]
+        },
+        {
+          "query": "jbl filp 6",
+          "queryId": "q19",
+          "title": "JBL Tune 310C USB-C Wired Hi-Res In-Ear Headphones (Blue, Black, Red, White)",
+          "url": "https://ecommerce.datablitz.com.ph/products/jbl-tune-310c-usb-c-wired-hi-res-in-ear-headphones",
+          "price": 950,
+          "priceFrom": true,
+          "variantTitle": "Black",
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/jbl-tune-310c-usb-c-wired-hi-res-in-ear-headphones?variant=45190096748703",
+          "httpStatus": 200,
+          "pagePrice": 950,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": {
+            "id": 45190096748703,
+            "title": "Black",
+            "dataPrice": 950
+          },
+          "lowestVariantPrice": 950,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱950.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 6674,
+          "dom": [
+            "006.html",
+            "007.html"
+          ]
+        },
+        {
+          "query": "tp-link archer c6 router",
+          "queryId": "q05",
+          "title": "TP-Link AX5400 Dual-Band 6-Stream Gigabit Wi-Fi 6 Router (Archer AX72)",
+          "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax5400-dual-band-6-stream-gigabit-wi-fi-6-router-archer-ax72",
+          "price": 7490,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/tp-link-ax5400-dual-band-6-stream-gigabit-wi-fi-6-router-archer-ax72",
+          "httpStatus": 200,
+          "pagePrice": 7490,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 7490,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱7,490.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3484,
+          "dom": [
+            "008.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "Logitech M196 Bluetooth Mouse (Graphite, Off-White, Rose)",
+          "url": "https://ecommerce.datablitz.com.ph/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+          "price": 518,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+          "httpStatus": 200,
+          "pagePrice": 518,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 518,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱518.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3622,
+          "dom": [
+            "009.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Royal Kludge RK61 Tri-Mode RGB 61 Keys Hot Swappable Mechanical Keyboard White (Brown Switch)",
+          "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-brown-switch",
+          "price": 2595,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-white-brown-switch",
+          "httpStatus": 200,
+          "pagePrice": 2595,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 2595,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱2,595.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3225,
+          "dom": [
+            "010.html"
+          ]
+        },
+        {
+          "query": "tp-link deco",
+          "queryId": "q07",
+          "title": "TP-Link AX7800 Tri-Band Mesh Wi-Fi 6 System (Deco X95) (2-Pack)",
+          "url": "https://ecommerce.datablitz.com.ph/products/tp-link-ax7800-tri-band-mesh-wi-fi-6-system-deco-x95-2-pack",
+          "price": 27990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://ecommerce.datablitz.com.ph/products/tp-link-ax7800-tri-band-mesh-wi-fi-6-system-deco-x95-2-pack",
+          "httpStatus": 200,
+          "pagePrice": 27990,
+          "pagePriceFrom": "0:.price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 27990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "0:.price",
+              "text": "Sale price₱27,990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3964,
+          "dom": [
+            "011.html"
+          ]
+        }
+      ]
+    },
+    "pcworx": {
+      "seed": 20261216,
+      "status": "shipped",
+      "readerMiss": null,
+      "score": "10 of 10",
+      "formula": "exact matches / checked rows = 10 / 10; pass at 9 of 10",
+      "blockedAt": null,
+      "disallowed": null,
+      "rows": [
+        {
+          "query": "tp-link deco",
+          "queryId": "q07",
+          "title": "TP-LINK Deco X50 (3-Pack) AX3000 Whole Home Mesh Wi-Fi 6 System",
+          "url": "https://pcworx.ph/products/tp-link-deco-x50-3-pack-ax3000-whole-home-mesh-wi-fi-6-system",
+          "price": 14780,
+          "priceFrom": true,
+          "variantTitle": "3 Pack / TP-Link",
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/tp-link-deco-x50-3-pack-ax3000-whole-home-mesh-wi-fi-6-system?variant=45914191266005",
+          "httpStatus": 200,
+          "pagePrice": 14780,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": {
+            "id": 45914191266005,
+            "title": "3 Pack / TP-Link",
+            "dataPrice": 14780
+          },
+          "lowestVariantPrice": 3900,
+          "lowestMatch": false,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱14,780.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱14,780.00 1478000 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 15030,
+          "dom": [
+            "001.html",
+            "002.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Aula F2183 3 in 1 Hot-Swappable RGB Gaming Keyboard",
+          "url": "https://pcworx.ph/products/aula-f2183-3-in-1-hot-swappable-rgb-gaming-keyboard",
+          "price": 2955.5,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/aula-f2183-3-in-1-hot-swappable-rgb-gaming-keyboard",
+          "httpStatus": 200,
+          "pagePrice": 2955.5,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 2955.5,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱2,955.50"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱2,955.50 295550 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 5834,
+          "dom": [
+            "003.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "A4Tech FStyler Fb10c Rechargeable Bluetooth Mouse",
+          "url": "https://pcworx.ph/products/a4tech-fstyler-fb10c-rechargeable-bluetooth-mouse",
+          "price": 701,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/a4tech-fstyler-fb10c-rechargeable-bluetooth-mouse",
+          "httpStatus": 200,
+          "pagePrice": 701,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 701,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱701.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱701.00 70100 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 5635,
+          "dom": [
+            "004.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "A4Tech Fks-11 F-Styler A-Shape Mini Keyboard",
+          "url": "https://pcworx.ph/products/a4tech-fks-11-f-styler-a-shape-mini-keyboard",
+          "price": 468.75,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/a4tech-fks-11-f-styler-a-shape-mini-keyboard",
+          "httpStatus": 200,
+          "pagePrice": 468.75,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 468.75,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱468.75"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱468.75 46875 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 5636,
+          "dom": [
+            "005.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Vortex DX-555 USB Speaker (Black)",
+          "url": "https://pcworx.ph/products/vortex-dx-555-usb-speaker-black",
+          "price": 160,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/vortex-dx-555-usb-speaker-black",
+          "httpStatus": 200,
+          "pagePrice": 160,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 160,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱160.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱160.00 16000 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 6422,
+          "dom": [
+            "006.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "Logitech M196 Bluetooth Mouse Graphite/Off-white/Rose",
+          "url": "https://pcworx.ph/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+          "price": 582,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/logitech-m196-bluetooth-mouse-graphite-off-white-rose",
+          "httpStatus": 200,
+          "pagePrice": 582,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 582,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱582.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱582.00 58200 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 6636,
+          "dom": [
+            "007.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "A4Tech KRS-83 Comfortable A Shape Spill Resistant USB Keyboard",
+          "url": "https://pcworx.ph/products/a4tech-krs-83-comfortable-a-shape-spill-resistant-usb-keyboard",
+          "price": 412.5,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/a4tech-krs-83-comfortable-a-shape-spill-resistant-usb-keyboard",
+          "httpStatus": 200,
+          "pagePrice": 412.5,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 412.5,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱412.50"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱412.50 41250 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 7519,
+          "dom": [
+            "008.html"
+          ]
+        },
+        {
+          "query": "jbl filp 6",
+          "queryId": "q19",
+          "title": "JBL Harman Spinner BT Bluetooth Turntable Black",
+          "url": "https://pcworx.ph/products/jbl-harman-spinner-bt-bluetooth-turntable-black",
+          "price": 15499,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/jbl-harman-spinner-bt-bluetooth-turntable-black",
+          "httpStatus": 200,
+          "pagePrice": 15499,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 15499,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱15,499.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱15,499.00 1549900 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 7459,
+          "dom": [
+            "009.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Asus ROG M605 Falchion Ace (PBT)(HFX)(HFX)(MAGNETIC) Wired Keyboard (PRE-ORDER)",
+          "url": "https://pcworx.ph/products/asus-rog-m605-falchion-ace-pbthfxhfxmagnetic-wired-keyboard-pre-order",
+          "price": 9625,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/asus-rog-m605-falchion-ace-pbthfxhfxmagnetic-wired-keyboard-pre-order",
+          "httpStatus": 200,
+          "pagePrice": 9625,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 9625,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱9,625.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱9,625.00 962500 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 6277,
+          "dom": [
+            "010.html"
+          ]
+        },
+        {
+          "query": "tp-link archer c6 router",
+          "queryId": "q05",
+          "title": "TP-Link Archer C54 AC1200 Dual-Band Wi-Fi Router",
+          "url": "https://pcworx.ph/products/tp-link-archer-c54-ac1200-dual-band-wi-fi-router",
+          "price": 1310,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://pcworx.ph/products/tp-link-archer-c54-ac1200-dual-band-wi-fi-router",
+          "httpStatus": 200,
+          "pagePrice": 1310,
+          "pagePriceFrom": "4:.main-price",
+          "variantOnPage": null,
+          "lowestVariantPrice": 1310,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "4:.main-price",
+              "text": "₱1,310.00"
+            },
+            {
+              "sel": "4:.price",
+              "text": "₱1,310.00 131000 Unit price / per"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 5978,
+          "dom": [
+            "011.html"
+          ]
+        }
+      ]
+    },
+    "dynaquest": {
+      "seed": 20261217,
+      "status": "shipped",
+      "readerMiss": null,
+      "score": "10 of 10",
+      "formula": "exact matches / checked rows = 10 / 10; pass at 9 of 10",
+      "blockedAt": null,
+      "disallowed": null,
+      "rows": [
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "MSI Forge GM300 RGB Black 7200DPI 5-mode Optical Gaming Mouse",
+          "url": "https://dynaquestpc.com/products/msi-forge-gm300-rgb-black-mouse-s12-0402300-hh9",
+          "price": 850,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/msi-forge-gm300-rgb-black-mouse-s12-0402300-hh9",
+          "httpStatus": 200,
+          "pagePrice": 850,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 850,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱850.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱850.00 (Discounted Cash Price) ₱995.00 (SRP) Discounted cash price applies to c"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 4548,
+          "dom": [
+            "001.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Creative Muvo Flex Waterproof Bluetooth Speaker with Auracast Black MF8475",
+          "url": "https://dynaquestpc.com/products/creative-muvo-flex-waterproof-bluetooth-speaker-with-auracast-black-mf8475",
+          "price": 895,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/creative-muvo-flex-waterproof-bluetooth-speaker-with-auracast-black-mf8475",
+          "httpStatus": 200,
+          "pagePrice": 895,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 895,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱895.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱895.00 (Discounted Cash Price) ₱1,095.00 (SRP) Discounted cash price applies to"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2886,
+          "dom": [
+            "002.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Kingston HyperX Alloy Orig 60 TKL Red Linear Gaming Keyboard KHKBO1S-RB-US/G",
+          "url": "https://dynaquestpc.com/products/kingston-hyperx-alloy-orig-60-tkl-red-linear-khkbo1s-rb-us-g",
+          "price": 3450,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/kingston-hyperx-alloy-orig-60-tkl-red-linear-khkbo1s-rb-us-g",
+          "httpStatus": 200,
+          "pagePrice": 3450,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 3450,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱3,450.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱3,450.00 (Discounted Cash Price) ₱4,950.00 ₱5,590.00 (SRP) Discounted cash pric"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2946,
+          "dom": [
+            "003.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "Logitech B100 Optical USB Corded Mouse",
+          "url": "https://dynaquestpc.com/products/logitech-b100-optical-usb-corded-mouse",
+          "price": 220,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/logitech-b100-optical-usb-corded-mouse",
+          "httpStatus": 200,
+          "pagePrice": 220,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 220,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱220.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱220.00 (Discounted Cash Price) Discounted cash price applies to cash, bank tran"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2603,
+          "dom": [
+            "004.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Corsair K65 RGB Mini 60% Mechanical Gaming Keyboard Cherry MX Speed - Black CH-9194014-NA",
+          "url": "https://dynaquestpc.com/products/corsair-k65-rgb-mini-60-mechanical-gaming-keyboard-cherry-mx-speed-ch-9194014-na",
+          "price": 4750,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/corsair-k65-rgb-mini-60-mechanical-gaming-keyboard-cherry-mx-speed-ch-9194014-na",
+          "httpStatus": 200,
+          "pagePrice": 4750,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 4750,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱4,750.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱4,750.00 (Discounted Cash Price) ₱5,390.00 (SRP) Discounted cash price applies "
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2558,
+          "dom": [
+            "005.html"
+          ]
+        },
+        {
+          "query": "tp-link archer c6 router",
+          "queryId": "q05",
+          "title": "TP-Link Archer NX600 5G AX3600 Wireless Dual-Band 2.5 Gig Router",
+          "url": "https://dynaquestpc.com/products/tp-link-archer-nx600-5g-ax3600-wireless-dual-band-2-5-gig-router",
+          "price": 22990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/tp-link-archer-nx600-5g-ax3600-wireless-dual-band-2-5-gig-router",
+          "httpStatus": 200,
+          "pagePrice": 22990,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 22990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱22,990.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱22,990.00 (Discounted Cash Price) ₱25,790.00 (SRP) Discounted cash price applie"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2868,
+          "dom": [
+            "006.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Logitech S150 Crystal-clear Sound Slim Design USB Stereo Speaker 980-001368",
+          "url": "https://dynaquestpc.com/products/logitech-s150-crystal-clear-sound-slim-design-usb-stereo-speaker-980-001368",
+          "price": 710,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/logitech-s150-crystal-clear-sound-slim-design-usb-stereo-speaker-980-001368",
+          "httpStatus": 200,
+          "pagePrice": 710,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 710,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱710.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱710.00 (Discounted Cash Price) ₱795.00 (SRP) Discounted cash price applies to c"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2507,
+          "dom": [
+            "007.html"
+          ]
+        },
+        {
+          "query": "tp-link archer c6 router",
+          "queryId": "q05",
+          "title": "TPLink Archer GE800 BE19000 Tri-Band Wi-Fi 7 Gaming Router",
+          "url": "https://dynaquestpc.com/products/tplink-archer-ge800-be19000-tri-band-wi-fi-7-gaming-router",
+          "price": 28790,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/tplink-archer-ge800-be19000-tri-band-wi-fi-7-gaming-router",
+          "httpStatus": 200,
+          "pagePrice": 28790,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 28790,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱28,790.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱28,790.00 (Discounted Cash Price) ₱32,290.00 (SRP) Discounted cash price applie"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2816,
+          "dom": [
+            "008.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "NZXT Function TKL Gateron Red Hot-swappable BLACK KB-1TKUS-BR / WHITE KB-1TKUS-WR",
+          "url": "https://dynaquestpc.com/products/nzxt-function-tkl-gateron-red-hot-swappable-black-kb-1tkus-br-white-kb-1tkus-wr",
+          "price": 2995,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/nzxt-function-tkl-gateron-red-hot-swappable-black-kb-1tkus-br-white-kb-1tkus-wr",
+          "httpStatus": 200,
+          "pagePrice": 2995,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 2995,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱2,995.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱2,995.00 (Discounted Cash Price) ₱6,450.00 ₱7,295.00 (SRP) Discounted cash pric"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2563,
+          "dom": [
+            "009.html"
+          ]
+        },
+        {
+          "query": "tp-link deco",
+          "queryId": "q07",
+          "title": "TP-Link Deco X50-PoE AX3000 (2-Pack) Home Mesh WiFi 6 Dual Band System with PoE Router",
+          "url": "https://dynaquestpc.com/products/tp-link-deco-x50-poe-ax3000-2-pack-home-mesh-wifi-6-dual-band-system-with-poe-router",
+          "price": 12990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://dynaquestpc.com/products/tp-link-deco-x50-poe-ax3000-2-pack-home-mesh-wifi-6-dual-band-system-with-poe-router",
+          "httpStatus": 200,
+          "pagePrice": 12990,
+          "pagePriceFrom": "1:.price__current",
+          "variantOnPage": null,
+          "lowestVariantPrice": 12990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "1:.price__current",
+              "text": "₱12,990.00 (Discounted Cash Price)"
+            },
+            {
+              "sel": "1:.price",
+              "text": "₱12,990.00 (Discounted Cash Price) ₱14,590.00 (SRP) Discounted cash price applie"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 2571,
+          "dom": [
+            "010.html"
+          ]
+        }
+      ]
+    },
+    "digitalwalker": {
+      "seed": 20261218,
+      "status": "shipped",
+      "readerMiss": null,
+      "score": "10 of 10",
+      "formula": "exact matches / checked rows = 10 / 10; pass at 9 of 10",
+      "blockedAt": null,
+      "disallowed": null,
+      "rows": [
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Slim X2 Bluetooth Keyboard",
+          "url": "https://digitalwalker.ph/products/satechi-slim-x2-bluetooth-keyboard",
+          "price": 4990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/satechi-slim-x2-bluetooth-keyboard",
+          "httpStatus": 200,
+          "pagePrice": 4990,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 4990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "₱4,990.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱4,990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 5742,
+          "dom": [
+            "001.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "UBOOM Raver Wireless Bluetooth Portable Speaker",
+          "url": "https://digitalwalker.ph/products/earfun-uboom-raver-wireless-bluetooth-portable-speaker",
+          "price": 1990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/earfun-uboom-raver-wireless-bluetooth-portable-speaker",
+          "httpStatus": 200,
+          "pagePrice": 1990,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 1990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "Current Price ₱1,990.00"
+            },
+            {
+              "sel": "3:span.money [old]",
+              "text": "₱3,490.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱1,990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 4562,
+          "dom": [
+            "002.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Smart Keyboard for Pad 3",
+          "url": "https://digitalwalker.ph/products/oneplus-smart-keyboard-for-pad-3",
+          "price": 8990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/oneplus-smart-keyboard-for-pad-3",
+          "httpStatus": 200,
+          "pagePrice": 8990,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 8990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "₱8,990.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱8,990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 4941,
+          "dom": [
+            "003.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Storm S Portable Speaker",
+          "url": "https://digitalwalker.ph/products/storm-s-portable-speaker",
+          "price": 4990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/storm-s-portable-speaker",
+          "httpStatus": 200,
+          "pagePrice": 4990,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 4990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "₱4,990.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱4,990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 4133,
+          "dom": [
+            "004.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Middleton Bluetooth Speaker",
+          "url": "https://digitalwalker.ph/products/marshall-middleton-bluetooth-speaker",
+          "price": 12990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/marshall-middleton-bluetooth-speaker",
+          "httpStatus": 200,
+          "pagePrice": 12990,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 12990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "Current Price ₱12,990.00"
+            },
+            {
+              "sel": "3:span.money [old]",
+              "text": "₱15,990.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱12,990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 5435,
+          "dom": [
+            "005.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "K380s Pebble Keys 2",
+          "url": "https://digitalwalker.ph/products/k380s-pebble-keys-2",
+          "price": 2195,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/k380s-pebble-keys-2",
+          "httpStatus": 200,
+          "pagePrice": 2195,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 2195,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "₱2,195.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱2,195.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3723,
+          "dom": [
+            "006.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "M650 Signature Mouse",
+          "url": "https://digitalwalker.ph/products/m650-signature-mouse",
+          "price": 1795,
+          "priceFrom": true,
+          "variantTitle": "Graphite",
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/m650-signature-mouse?variant=48338842943708",
+          "httpStatus": 200,
+          "pagePrice": 1795,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": {
+            "id": 48338842943708,
+            "title": "Graphite",
+            "dataPrice": 1795
+          },
+          "lowestVariantPrice": 1795,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "Current Price ₱1,795.00"
+            },
+            {
+              "sel": "3:span.money [old]",
+              "text": "₱1,895.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱1,795.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 7684,
+          "dom": [
+            "007.html",
+            "008.html"
+          ]
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "OntheGo Wireless Mouse",
+          "url": "https://digitalwalker.ph/products/onthego-wireless-mouse",
+          "price": 1861.5,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/onthego-wireless-mouse",
+          "httpStatus": 200,
+          "pagePrice": 1861.5,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 1861.5,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "Current Price ₱1,861.50"
+            },
+            {
+              "sel": "3:span.money [old]",
+              "text": "₱2,190.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱1,861.50"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 4880,
+          "dom": [
+            "009.html"
+          ]
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Lava Clip Portable Speaker",
+          "url": "https://digitalwalker.ph/products/lava-clip-portable-speaker",
+          "price": 990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/lava-clip-portable-speaker",
+          "httpStatus": 200,
+          "pagePrice": 990,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 990,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "₱990.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱990.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3576,
+          "dom": [
+            "010.html"
+          ]
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "MX Keys Mini",
+          "url": "https://digitalwalker.ph/products/mx-keys-mini",
+          "price": 6995,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "pageUrl": "https://digitalwalker.ph/products/mx-keys-mini",
+          "httpStatus": 200,
+          "pagePrice": 6995,
+          "pagePriceFrom": "3:[data-price]",
+          "variantOnPage": null,
+          "lowestVariantPrice": 6995,
+          "lowestMatch": true,
+          "candidates": [
+            {
+              "sel": "3:[data-price]",
+              "text": "₱6,995.00"
+            },
+            {
+              "sel": "3:span.money",
+              "text": "₱6,995.00"
+            }
+          ],
+          "soldOut": false,
+          "verdict": "match",
+          "durationMs": 3925,
+          "dom": [
+            "011.html"
+          ]
+        }
+      ]
+    },
+    "beyondthebox": {
+      "seed": 20261219,
+      "status": "stopped: page not read or price not found on https://beyondthebox.ph/products/slim-ex-wireless-mouse-bluetooth-version-5-3",
+      "readerMiss": "https://beyondthebox.ph/products/slim-ex-wireless-mouse-bluetooth-version-5-3",
+      "score": "0 of 0",
+      "formula": "exact matches / checked rows = 0 / 0; pass at 9 of 10",
+      "blockedAt": null,
+      "disallowed": null,
+      "rows": [
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "Slim EX Wireless Mouse Bluetooth Version: 5.3",
+          "url": "https://beyondthebox.ph/products/slim-ex-wireless-mouse-bluetooth-version-5-3",
+          "price": 2190,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not read (page.goto: Timeout 45000ms exceeded.)",
+          "durationMs": 45023
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Magic Keyboard for iPad Pro 13-inch",
+          "url": "https://beyondthebox.ph/products/magic-keyboard-for-ipad-pro-1-inch-mid-2024",
+          "price": 23990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Middleton Bluetooth Speaker",
+          "url": "https://beyondthebox.ph/products/middleton-bluetooth-speaker",
+          "price": 12990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Magic Keyboard for iPad Air 13-inch M3",
+          "url": "https://beyondthebox.ph/products/magic-keyboard-for-ipad-air-13-inch-m3-early-2025",
+          "price": 21990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "M350s Pebble Mouse 2",
+          "url": "https://beyondthebox.ph/products/m350s-pebble-mouse-2",
+          "price": 1400,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "royal kludge rk61 keyboard",
+          "queryId": "q04",
+          "title": "Magic Keyboard for iPad Pro 11\" (3rd-4th Gen) and iPad Air (4th-5th Gen)",
+          "url": "https://beyondthebox.ph/products/apple-magic-keyboard-for-ipad-pro-11-3rd-gen-and-ipad-air-4th-gen",
+          "price": 18490,
+          "priceFrom": true,
+          "variantTitle": "Black",
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Felix 2 Portable Speaker",
+          "url": "https://beyondthebox.ph/products/felix-2-portable-speaker",
+          "price": 3490,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "F8 Portable Speaker",
+          "url": "https://beyondthebox.ph/products/f8-portable-speaker",
+          "price": 3490,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "jbl go 4 speaker",
+          "queryId": "q03",
+          "title": "Stone M1 Portable Speaker",
+          "url": "https://beyondthebox.ph/products/stone-m1-portable-speaker",
+          "price": 990,
+          "priceFrom": false,
+          "variantTitle": null,
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        },
+        {
+          "query": "logitech g304 mouse",
+          "queryId": "q01",
+          "title": "Magic Mouse (USB‑C) Multi-Touch Surface",
+          "url": "https://beyondthebox.ph/products/magic-mouse-usb-c-multi-touch-surface",
+          "price": 3990,
+          "priceFrom": true,
+          "variantTitle": "White",
+          "inStock": true,
+          "verdict": "not run (stopped: reader miss)"
+        }
+      ]
+    }
+  },
+  "runNotes": [
+    "Same seeded sample in every run below; the sample was never re-drawn. Runs stopped on a tool problem were rerun with the reader fixed; no verdict from a stopped run was kept.",
+    "Run 1 (all stores): the reader found no price on 10 Datablitz pages (it chose a product container without the price in the Warehouse theme) and marked them not checkable, using replacements. Stopped by hand after 10 Datablitz loads; nothing saved. Fix: read from the main cart form outwards, and stop a store on a reader miss instead of replacing.",
+    "Run 2 (Datablitz): 10 of 10. Page gap was 5 s start to start (loads took 3 to 7 s), so idle time between some loads was under 4 s; changed to 5 s after each load ends for all later runs.",
+    "Run 3 (PCWorx, DynaQuest, Digital Walker, Beyond the Box): DynaQuest 10 of 10, Digital Walker 10 of 10. PCWorx stopped on its first page: the first cart form was a hidden quick-view copy. Beyond the Box: its first page did not fire the load event in 45 s, script crashed, no verdict.",
+    "Run 4 (PCWorx, Beyond the Box): waits for domcontentloaded plus 4 s from here. PCWorx stopped again: price found but tagged as an old price because <html> has the class js-snap-compare-empty. Beyond the Box: domcontentloaded not reached in 45 s, second attempt; no HTTP answer, no challenge page seen. Not tried again.",
+    "Run 5 (PCWorx): old-price check limited to the price element and its ancestors, with specific compare-price class names (Datablitz price--compare and Digital Walker price--compare-at still tagged old, checked on the saved pages). 10 of 10.",
+    "Earlier runs read Datablitz, DynaQuest and Digital Walker with the load event plus 1.5 s and the first old-price check; their recorded candidates show each chosen price was the product form price and each old price was a compare-at price.",
+    "Beyond the Box rows marked \"not run (stopped: reader miss)\" were written by run 4 under the older label; the store stopped because its first product page did not load (timeout), not because of the reader. The label in the script now reads \"not run (store stopped: page not read or price not found)\".",
+    "PCWorx q07 (TP-Link Deco X50): Cheapr shows from 14,780 for 3 Pack / TP-Link and the page shows 14,780 for that variant (match). The page data lists a 1 Pack at 3,900; its option button is marked disabled on the saved page, so it is sold out, and the connector picks the lowest variant you can buy. Lowest-variant comparison: no."
+  ]
+}

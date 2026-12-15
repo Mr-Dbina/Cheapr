@@ -1,0 +1,15 @@
+{
+  "_rule": "A9 cross-store check (docs/PLAN.md A9). Graded by reading the titles of each cross-store grouped card from the fresh live runs (spike/match-fixtures/a9/). Correct = every title is the same brand and model and the card mixes no product versions. Colours and switch colours of one model are treated as variants of one product, as in the A7 grades. Different versions of a model (connection modes, editions) in one card count as variant mixing. Grades written 2026-12-15 before the result was scored; the user may overrule a grade.",
+  "q01": {
+    "correct": true,
+    "reason": "All 16 titles are the Logitech G304 (Lightspeed wireless). Datablitz lists Black and White as two listings at the same price and PCWorx lists Black: colours of one model. Very low or very high unofficial Lazada prices are for the too-low flag (FR-11), not grouping."
+  },
+  "q03": {
+    "correct": true,
+    "reason": "All 6 titles are the JBL Go 4 (Lazada 4, Datablitz 1 with its colour list, PCWorx \"JBL Harman GO 4 Portable Speaker\"). No Go 3 or Go 5 title in the card."
+  },
+  "q04": {
+    "correct": false,
+    "reason": "Variant mixing: the card holds the RK61 tri-mode version (Bluetooth, 2.4G and wired: Datablitz 6 titles \"RK61 Tri-Mode\" at 2,595, Lazada \"Tri-Mode\" 1,699 and \"2.4G Wireless Wired ... with Bluetooth\" 1,664) together with the RK61 dual-mode version (Bluetooth and wired, no 2.4G: Lazada \"DUAL RK61 ... Dual Mode Bluetooth 5.2 and Wired\" 1,709 and \"RK61 Dual Mode Non-Hotswap\" 1,500). These are two versions sold at different prices. Note: the A7 grade of q04 accepted wired, dual-mode and tri-mode RK61 titles as one keyboard; this A9 grade applies the stricter \"no variant mixing\" rule the user set for A9, so the two grades differ. Not fixed in A9 (matching code is out of scope)."
+  }
+}
