@@ -1,0 +1,237 @@
+# Cheapr v1 plan (Phase 2, step 3)
+
+Status: **draft, waiting for the user's review.** Written 2026-12-15 from the approved `docs/PRD.md`. No app code is written until this is approved.
+
+How to read this:
+- Sections 1 to 4 follow the PRD. Anything the PRD, the spec or the user's answers do not decide is tagged **(P-n)** and listed in section 5, **Proposed**. Approve or reject those; none blocks Release A.
+- Release A (local, FR-1 to FR-17) is finished first. Release B (public link, FR-18 to FR-23) starts after it.
+- Build steps are numbered A1… and B1…. Each one fits one sitting and ends with a "Done when" check. **(YOU)** marks a step that needs the user.
+
+---
+
+## 1. Tech: what runs where
+
+| Part | Release A (local) | Release B: Vercel site | Release B: worker on the PC |
+|---|---|---|---|
+| Next.js site (`app/`, `components/`) | `npm run dev` on the PC. The search page calls `lib/search.ts`, which scrapes inline. | Serves pages, Google sign-in, reads saved results, creates search jobs. **Never scrapes.** [Spec: "the worker runs both adapters"] | Not used. |
+| Connectors (`lib/connectors/`) | Run inside the Next.js server. | Not called. | Run here: Lazada (Playwright) and the 5 Shopify stores. |
+| Matching and ranking (`lib/search.ts` `toResult`, `lib/rank.ts`) | Next.js server and browser, as today. | Same code, run on the saved listings at page time. | Not used. |
+| Supabase (Postgres + Auth) | Not used. | Anon key only, plus the visitor's session. | Service key, kept in the PC's `.env`. |
+| Groq `openai/gpt-oss-120b` | Only if FR-13 is needed (step A10). | Same. | Not used. |
+
+**The connector interface does not change.** `Connector`, `Listing`, `StoreError` and `SearchAllResult` in `lib/connectors/types.ts` stay as they are, and `lib/connectors/` has no Next.js imports today (checked: only `node:` modules and `playwright`). The worker imports `searchAll` from `lib/connectors/index.ts` directly, the same way `npm test` already runs these files with Node. Moving scraping to the worker is a new caller, not a rewrite.
+
+### How the site, Supabase and the worker fit together (Release B)
+
+```
+Visitor's browser
+   |  /search?q=...
+   v
+Vercel site (Next.js) ---- reads ----> search_results  (anyone)
+   |                 ---- reads ----> worker_status   (is the PC on?)
+   |  invited + signed in + no fresh result + worker on
+   |---- inserts ----> search_jobs (status queued)      RLS: invited only
+                            ^
+                            | claim_job(), then update status
+Worker on the PC (npm run worker)
+   |-- searchAll(query): Lazada + 5 Shopify stores, one search at a time
+   |-- inserts ----> search_results (listings, errors)
+   |-- updates ----> search_jobs (done / blocked / failed, result_id)
+   '-- every 15 s --> worker_status.last_seen_at (P-5)
+```
+
+**Who writes, who reads**
+
+| Table | Written by | Read by |
+|---|---|---|
+| `invites` | The user, in the Supabase dashboard (P-14) | Only the `is_invited()` database function |
+| `search_jobs` | Site server: insert, as the signed-in invited user. Worker: status updates. | Worker; site (status of a job while the page waits) |
+| `search_results` | Worker only | Site, for every visitor (FR-21) |
+| `worker_status` | Worker only | Site |
+
+**A search, step by step**
+1. The page normalises the query to a `query_key` (P-3) and reads the newest `search_results` row for it.
+2. Under 6 hours old: show it, no store requests (FR-18, NFR-1).
+3. Older or none, and the visitor is signed out or not invited: show the newest saved result with its age, or "no saved result", and say why a new search cannot start (FR-21).
+4. Older or none, the visitor is invited, the worker is on: the site's server inserts a `search_jobs` row, or reuses a queued or running one for the same `query_key`. The page shows the saved result, if any, and a "getting new prices" message, and checks the job every 2 seconds (P-6).
+5. The worker claims the job, runs `searchAll`, saves one `search_results` row, and marks the job `done`, or `blocked` when a store blocked (FR-14). The page then shows the new result through the same `toResult` and components used today. Per-store messages come from the saved `errors` (FR-14, FR-15).
+6. No answer within 30 seconds: the page says the search is taking too long and keeps the saved result on screen (NFR-2).
+
+**When the PC is off**
+- `worker_status.last_seen_at` is older than 60 seconds, so the worker counts as off (P-5).
+- The site does not create a job. It shows the newest saved result with its age and says new prices need the worker; with no saved result it says so (FR-19). Saved results load, because they come from Supabase only (FR-23).
+- A job queued just before the PC went off hits the 30-second message. When the worker starts again it expires queued jobs older than 5 minutes instead of running them (P-7).
+
+**Invite list against FR-20 (the server enforces it, not the UI)**
+- Layer 1, site server: the route that creates a job reads the session from the cookie on the server. No session: 401. Session whose email is not invited: 403. The page's button state is only a hint.
+- Layer 2, database: the anon key is public, so anyone can call Supabase directly. `search_jobs` allows `insert` only when `is_invited()` is true and `created_by = auth.uid()`. The anon role has no insert policy. A signed-out caller and a non-invited account are both refused by Postgres, even if they skip the site.
+- `invites`, `search_results` and `worker_status` have no client write policies. Only the worker (service key) and the user (dashboard) write them.
+- The service key is only in the PC's `.env`, never in Vercel and never in the browser (NFR-10). The Vercel site needs only the anon key.
+- Both layers are tested in steps B3 and B8, and again on the deployed site in B13.
+
+**NFR-4 (shared rate limit and cache).** In Release B only one process scrapes: the single worker (P-8). Its in-memory rate limit is therefore shared by every scrape. The 6-hour cache is the `search_results` table, shared by every site process. The in-memory cache in `createSearchAll` stays as a second, short-lived layer inside the worker.
+
+---
+
+## 2. Screens
+
+No visual redesign. The hero, logo and theme stay as they are.
+
+| Screen | Path | Purpose | Release |
+|---|---|---|---|
+| Home | `/` | Search box and example searches. Unchanged in A. In B, a "Sign in with Google" / "Sign out" link is added to the existing header (P-15). | A, B |
+| Search results | `/search?q=` | One page with the states below. | A, B |
+| Sign-in callback | `/auth/callback` | No UI. Finishes Google sign-in and returns to the page the visitor came from. | B |
+
+**Search results states**
+
+| State | Requirement | Release | Built? |
+|---|---|---|---|
+| Grouped card, cheapest first, "too low" warning | FR-7, FR-9, FR-11 | A | Partly |
+| Mixed grid | FR-8 | A | Yes |
+| "Official stores only" toggle, on by default | FR-10 | A | Yes |
+| Lazada promo note, once | FR-2 | A | Yes |
+| Store blocked / store failed / Lazada local-only messages | FR-14, FR-15, FR-16 | A | Yes for Lazada |
+| No results | FR-17 | A | Yes |
+| Loading | FR-17 | A | No |
+| Error (page could not load) | FR-17 | A | No |
+| Every store failed | FR-15, FR-17 | A | No |
+| Saved result with its age | FR-18, FR-19 | B | No |
+| Getting new prices (job queued or running) | FR-22, NFR-2 | B | No |
+| Worker off: saved result plus "new prices need the worker", or no saved result | FR-19, FR-23 | B | No |
+| Signed out, or not on the invite list: saved result plus the reason a new search cannot start | FR-20, FR-21 | B | No |
+| Taking too long (30 seconds) | NFR-2 | B | No |
+
+There is no invite-list screen, no saved-searches screen and no alerts screen.
+
+---
+
+## 3. Database (Supabase Postgres, Release B)
+
+One migration file, `supabase/migrations/0001_init.sql`. Row level security (RLS) is on for every table.
+
+### `invites`
+| Column | Type | Notes |
+|---|---|---|
+| `email` | text, primary key | Stored lower case: `check (email = lower(email))`. |
+| `added_at` | timestamptz, default `now()` | |
+
+No policies, so no client can read or write it. Function `is_invited()`: `security definer`, returns true when `lower(auth.jwt() ->> 'email')` is in `invites`. Google sign-in gives a verified email.
+
+### `search_results`
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, primary key, default `gen_random_uuid()` | |
+| `query_key` | text, not null | Normalised query (P-3). |
+| `query` | text, not null | As typed, for the page heading. |
+| `listings` | jsonb, not null | `Listing[]` exactly as `searchAll` returns it (P-2). |
+| `errors` | jsonb, not null | `StoreError[]` exactly as `searchAll` returns it. |
+| `created_at` | timestamptz, default `now()` | The result's age (FR-18, FR-19). |
+
+Index on `(query_key, created_at desc)`. Policy: `select` for `anon` and `authenticated`. No insert policy: only the worker's service key writes. The site rebuilds the page with `toResult(query, { listings, errors })`, the function used today, so ranking and the official toggle work on saved results too.
+
+### `search_jobs`
+| Column | Type | Notes |
+|---|---|---|
+| `id` | uuid, primary key, default `gen_random_uuid()` | |
+| `query` | text, not null | `check (char_length(query) between 1 and 80)` (FR-1). |
+| `query_key` | text, not null | |
+| `status` | text, not null, default `'queued'` | `queued`, `running`, `done`, `blocked`, `failed`, `expired` (P-4). |
+| `created_by` | uuid, not null, default `auth.uid()`, references `auth.users` | |
+| `created_at` | timestamptz, default `now()` | |
+| `started_at`, `finished_at` | timestamptz, null | |
+| `result_id` | uuid, null, references `search_results` | Set when the worker saves a result. |
+| `error` | text, null | Short reason for `failed`. |
+
+Unique partial index on `query_key` where `status in ('queued', 'running')`, so two people searching the same thing share one job. Policies: `insert` for `authenticated` with check `is_invited() and created_by = auth.uid() and status = 'queued'`; `select` for `authenticated` using `is_invited()`. No update or delete policy for clients. Function `claim_job()`, granted to `service_role` only: marks the oldest `queued` row `running` and returns it (`for update skip locked`). The worker reads queued rows; the site never scrapes.
+
+### `worker_status`
+| Column | Type | Notes |
+|---|---|---|
+| `id` | int, primary key, `check (id = 1)` | One row. |
+| `last_seen_at` | timestamptz | Updated by the worker every 15 seconds (P-5). |
+
+Policy: `select` for `anon` and `authenticated`. Only the worker writes.
+
+---
+
+## 4. Build steps
+
+Every step names the FRs it serves. Steps marked "check" confirm built work and change code only if the check fails.
+
+### Release A: local app (FR-1 to FR-17)
+
+- **A1. Shopify login and challenge pages count as "blocked" (FR-14).** In `lib/connectors/shopify.ts`, an HTML answer instead of JSON (login, password or challenge page) or an HTTP 403 throws an error named `BlockedError`, with no retry. `searchAll` already reports that name as `blocked`. Done when a new test in `lib/connectors.test.ts` with a fake HTML answer gives `blocked: true` after one request.
+- **A2. "Every store failed" state (FR-15, FR-17).** When no listings come back and every store failed or was blocked, `components/SearchResults.tsx` says "Could not check any store" with the per-store reasons, instead of "No products found". Done when the page shows that text with `CHEAPR_SIMULATE_BLOCK=1` and the Shopify stores unreachable.
+- **A3. Loading and error states (FR-17).** Add `app/search/loading.tsx` ("Checking stores…") and `app/search/error.tsx` (a message and a retry link). Read the Next.js 16 docs in `node_modules/next/dist/docs/` first. Done when a slow search shows the loading text and a thrown error shows the message, not a blank page.
+- **A4. Apply the approved "too low" rule (FR-11).** In `lib/rank.ts`, flag a non-official listing whose price is under 50% of the median of the **other** listings in the same group (today: under 60% of the median official price). Applied to the grouped card only (P-10). Update the test in `lib/search.test.ts`. Done when tests show: flagged under 50%, not flagged at 50% or more, a flagged listing is never "Cheapest".
+- **A5. Check "shipping not included" on every price view (FR-12).** Check `PriceComparisonCard`, `MixedResultsGrid`, the results header and the home page. Done when every view that shows a price says "shipping not included" and a search of the code finds no "shipping included".
+- **A6. (YOU) The 20-query match list (SM-1, FR-7, FR-9).** Write `spike/match-queries.json`: 20 real queries, at least 12 with a brand and model, a mix of gadgets and other items. Done when the user has reviewed and approved the list.
+- **A7. Run the match check and save the listings (SM-1, FR-7, FR-9).** `spike/match-check.ts` runs the 20 queries through `searchAll` once, spaced out, and saves raw listings to `spike/match-fixtures/` so later checks need no store requests. It prints each grouped card for grading. Done when the fixtures exist and the user has graded each query right or wrong, giving a score.
+- **A8. Fix grouping misses (FR-7, FR-9).** For each wrong group from A7, add a test from the saved fixture, then fix `sameProduct` in `lib/search.ts`. One sitting fixes one batch of misses; repeat the step if more are left. Done when SM-1 reaches 90% or more on the fixtures and `npm test` passes.
+- **A9. Shopify 10-price check (FR-6, SM-3).** `spike/shopify-price-check.ts` compares Cheapr's price for 10 listings per store with the live product page (P-9). Record the result per store in `docs/TRACKER.md`. A store that fails is marked "not shipped" there and does not block Release A. Done when all 5 stores have a recorded pass or fail.
+- **A10. Only if A8 ends under 90%: Groq checks unclear pairs (FR-13).** Planned in detail only if needed (P-13). Done when SM-1 reaches 90%, or skipped with the reason written in the tracker.
+- **A11. Release A walkthrough (FR-1 to FR-5, FR-7, FR-8, FR-10, FR-14 to FR-17, NFR-3, NFR-11).** Playwright at 390 px and 1440 px: a branded search, a broad search, a non-gadget search, the official toggle, Lazada blocked (`CHEAPR_SIMULATE_BLOCK=1`), one Shopify store failing, an 81-character query, the rice cooker variant link, "HHRCFS". Done when every item works and screenshots are saved to `spike/screenshots/release-a/`. **Release A is done.**
+
+### Release B: public link (FR-18 to FR-23)
+
+- **B1. (YOU) Supabase project and Google sign-in setup (FR-20).** Create a free Supabase project (P-12), create a Google OAuth client, turn on the Google provider, and put the URL and keys in `.env.local` (site) and `.env` (worker). Never paste a key in chat. Done when the dashboard shows the project with Google enabled.
+- **B2. Migration: tables, policies, functions (FR-18, FR-20, FR-21, FR-22).** Write and apply `supabase/migrations/0001_init.sql` from section 3. Done when the four tables exist with RLS on.
+- **B3. Check the database policies (FR-20, FR-21).** A short SQL script, run as the `anon` role and as `authenticated` with a fake invited and a fake non-invited email. Done when: anon insert into `search_jobs` is refused, non-invited insert is refused, invited insert works, anon can read `search_results`, nobody but the service role can write `search_results`.
+- **B4. Worker: claim, search, save (FR-22, NFR-4, NFR-5).** `worker/index.ts`, started with `npm run worker`: every 2 seconds calls `claim_job()`, runs `searchAll(query)`, inserts `search_results`, marks the job `done` or `blocked` with `result_id`, one job at a time. Done when a job inserted by hand in SQL is `done` with a result within 30 seconds (NFR-2).
+- **B5. Worker: heartbeat and stale jobs (FR-19, FR-22).** Every 15 seconds update `worker_status`. On start, expire queued jobs older than 5 minutes and fail running ones older than 2 minutes (P-7). Done when stopping the worker leaves `last_seen_at` stale and a restart expires an old test job.
+- **B6. Google sign-in on the site (FR-20).** Sign-in and sign-out link in the existing header, `/auth/callback` route, session read on the server (P-1, P-15). Done when the user can sign in locally and the server sees the email.
+- **B7. Show saved results (FR-18, FR-21, FR-23).** The search page reads the newest `search_results` row for the `query_key` and renders it with `toResult` and the existing components, with its age. Done when a result saved by the worker shows signed out, with the worker stopped, within 2 seconds (NFR-1).
+- **B8. Server-side job creation with the invite check (FR-20).** A server route creates the job: no session 401, not invited 403, worker off 503, otherwise insert or reuse the job and return its id. Done when a request without a cookie gets 401 and a request as a non-invited account gets 403, both refused by the server, and an invited request creates one job.
+- **B9. Waiting and finished states (FR-22, FR-14, FR-15, NFR-2).** The page checks the job every 2 seconds and shows the new result when it is done; blocked and failed stores show the existing messages; after 30 seconds it shows "taking too long" and keeps the saved result. Done when a new search with the worker on shows Lazada prices on the page.
+- **B10. Worker-off, signed-out and not-invited states (FR-19, FR-21, FR-23).** With the worker off: saved result with its age and "new prices need the worker", or "no saved result yet". Signed out: "Sign in to get new prices". Not invited: "Your account is not on the invite list". Done when each state shows on the local site.
+- **B11. (YOU) Vercel deploy (FR-20, NFR-10).** Create the Vercel account and project, set the Supabase URL and anon key only. Done when the site loads on its Vercel link and a search of the built JavaScript finds no service key.
+- **B12. Shopify check from Vercel's servers (tracker C-8).** One request per Shopify store from a Vercel function, then remove it. Under this plan the site never scrapes, so the result only settles C-8 (P-11). Done when the result per store is recorded in `docs/TRACKER.md`.
+- **B13. Deployed checks (FR-18 to FR-23, NFR-1, NFR-2, NFR-11).** On the Vercel link: B8's 401 and 403 checks; an anon-key insert straight to Supabase refused; PC off, a saved result loads and says the worker is off; PC on, a new invited search gets Lazada prices within 30 seconds; 390 px and 1440 px screenshots. Done when all pass. **Release B is done.**
+- **B14. (YOU) Fill the invite list (FR-20).** Add each friend's email to `invites` in the Supabase dashboard. Done when one invited friend starts a search from the link (SM-5).
+
+### Coverage check
+
+| FR | Steps | | FR | Steps |
+|---|---|---|---|---|
+| FR-1 | A11 (check), B2 (length check in the database) | | FR-13 | A10 (only if needed) |
+| FR-2 | A11 (check) | | FR-14 | A1, A11, B9 |
+| FR-3 | A11 (check) | | FR-15 | A2, A11, B9 |
+| FR-4 | A11 (check) | | FR-16 | A11 (check); replaced on the deployed site by B10 |
+| FR-5 | A11 (check) | | FR-17 | A2, A3, A11 |
+| FR-6 | A9 | | FR-18 | B2, B7, B13 |
+| FR-7 | A6, A7, A8, A11 | | FR-19 | B5, B10, B13 |
+| FR-8 | A11 (check) | | FR-20 | B1, B2, B3, B6, B8, B11, B13, B14 |
+| FR-9 | A6, A7, A8 | | FR-21 | B2, B3, B7, B10 |
+| FR-10 | A11 (check) | | FR-22 | B2, B4, B5, B9, B13 |
+| FR-11 | A4 | | FR-23 | B7, B10, B13 |
+| FR-12 | A5 | | | |
+
+Every FR has at least one step. Every step names at least one FR, except B12, which serves tracker item C-8 and FR-6's Vercel limit (R-5). FR-1 to FR-5, FR-8 and FR-10 are built; their only step is the A11 check. NFR coverage: NFR-1 B7, NFR-2 B4 and B9, NFR-3 A11, NFR-4 B4, NFR-5 B4, NFR-10 B11, NFR-11 A11 and B13. NFR-6, NFR-8 and NFR-9 are rules every step follows. NFR-7 is still Proposed in the PRD.
+
+---
+
+## 5. Proposed (not decided)
+
+- **P-1. Libraries.** `@supabase/supabase-js` in the worker and the site, `@supabase/ssr` for the sign-in cookie in Next.js. Both are Supabase's own packages; no other new dependency.
+- **P-2. Listings as one jsonb column** in `search_results`, not a separate listings table. A result is always read whole for one query, and v1 has no cross-search queries (price history is Later).
+- **P-3. `query_key`** = the query trimmed, inner spaces collapsed, lower case. The same rule the in-memory cache in `lib/connectors/index.ts` uses today.
+- **P-4. Job statuses `failed` and `expired`** in addition to `queued`, `running`, `done`, `blocked`.
+- **P-5. Worker on/off.** Heartbeat every 15 seconds; off when the last one is older than 60 seconds. The site creates no job while the worker is off.
+- **P-6. Timings.** Worker checks for jobs every 2 seconds; the page checks a job every 2 seconds and gives up after 30 seconds (NFR-2).
+- **P-7. Stale jobs.** On start, the worker expires queued jobs older than 5 minutes and fails running jobs older than 2 minutes (a crash mid-search).
+- **P-8. One worker process only.** That makes its in-memory rate limit the shared one (NFR-4). Running two workers is out of scope.
+- **P-9. Shopify price check size.** 10 listings per store, pass at 9 of 10 per store, so each store ships or not on its own. (The PRD says "10-price check" without saying per store or in total.)
+- **P-10. FR-11 only in the grouped card.** The mixed grid holds different products, so a median there means nothing and nothing in it is called "Cheapest" today.
+- **P-11. Keep B12 or drop it.** With the worker doing all scraping, the Vercel check gates no FR. It is kept only because the user tied the C-8 tick to it. Drop it if the user unties them.
+- **P-12. Supabase free plan.** Not checked against current limits. Free projects may be paused after a period without activity, which would stop saved results loading (FR-23). Check the current rule during B1; if it applies, decide then (for example, open the site once a week, or a paid plan).
+- **P-13. Groq, if FR-13 is needed.** Runs on the server only (NFR-10), only for pairs the rules mark unclear, with the answer stored with the result. Details planned in A10.
+- **P-14. Invite list managed in the Supabase dashboard** (table editor or SQL). No invite screen.
+- **P-15. Sign-in link placement.** A text link in the existing header; no other layout change.
+- **P-16. Old results are kept.** No clean-up job in v1; the newest row per `query_key` is the one shown.
+
+## 6. Phase mapping
+
+The 8-phase tracker stays. The releases cut across it:
+- **Release A:** Phase 3 (scrapers, finish), Phase 4 (match and rank), Phase 6 (website, finish), Phase 7 first item (full test at phone and desktop sizes).
+- **Release B:** Phase 5 (database, login and worker), Phase 7 security check and the people on the invite list trying it, Phase 8 (put it online).
