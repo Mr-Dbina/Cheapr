@@ -321,9 +321,10 @@ test('A8 (q08): a category noun is never a model code, even when a few sellers w
 })
 
 test('A8 (q08): a letter code written in capitals by most titles that name it is still a model', () => {
-  const listings = acme('Acme Rice Cooker ZRCFS 1.4L', 'Acme ZRCFS Rice Cooker 10L', 'Acme Zrcfs cooker', 'Acme Classic Rice Cooker')
-  // 2 of 3 titles naming it write it in capitals; the 1.4L and 10L sizes of one cooker group together.
-  assert.deepEqual(sameProduct('acme ZRCFS', listings).map(l => l.title), ['Acme Rice Cooker ZRCFS 1.4L', 'Acme ZRCFS Rice Cooker 10L', 'Acme Zrcfs cooker'])
+  // A8e (P-25): one size only, so the size rule does not split this capitals test (it had a 1.4L and a 10L title).
+  const listings = acme('Acme Rice Cooker ZRCFS 1.4L', 'Acme ZRCFS Rice Cooker White', 'Acme Zrcfs cooker', 'Acme Classic Rice Cooker')
+  // 2 of 3 titles naming it write it in capitals.
+  assert.deepEqual(sameProduct('acme ZRCFS', listings).map(l => l.title), ['Acme Rice Cooker ZRCFS 1.4L', 'Acme ZRCFS Rice Cooker White', 'Acme Zrcfs cooker'])
   // 2 of 4 is not most.
   assert.deepEqual(sameProduct('acme ZRCFS', [...listings, ...acme('Acme Zrcfs steamer')]), [])
 })
@@ -360,9 +361,42 @@ test('A8 (q02): "play" or "active" right after the model code names a sub-model;
   assert.deepEqual(titles('acme pods 6 play', 'Acme Pods 6 Play Earbuds', 'Acme Pods 6 Earbuds'), ['Acme Pods 6 Play Earbuds'])
 })
 
-test('A8: size variants of one model still group', () => {
-  assert.deepEqual(sameProduct('acme ac18 rice cooker', acme('Acme AC18 Rice Cooker 1.4L', 'Acme AC18 Rice Cooker 10L', 'Acme AC18 Rice Cooker 1.8 Liters'))
-    .map(l => l.price), [100, 101, 102])
+test('A8e (P-25, decided 2026-12-15): sizes of one model are different products; one each, no majority, is not grouped', () => {
+  // Was "A8: size variants of one model still group" (expected all 3 grouped); changed by the user's P-25 decision.
+  assert.deepEqual(sameProduct('acme ac18 rice cooker', acme('Acme AC18 Rice Cooker 1.4L', 'Acme AC18 Rice Cooker 10L', 'Acme AC18 Rice Cooker 1.8 Liters')), [])
+})
+
+test('A8e (q06): a size with a strict majority stays with the titles naming no size; one spelling of a size is one size', () => {
+  assert.deepEqual(pad('acme ac18 rice cooker',
+    'Acme AC18 Rice Cooker 1.8L', 'Acme AC18 Rice Cooker 1.8 Liters White', 'Acme AC18 Rice Cooker 10L', 'Acme AC18 Rice Cooker',
+  ), ['Acme AC18 Rice Cooker 1.8L', 'Acme AC18 Rice Cooker 1.8 Liters White', 'Acme AC18 Rice Cooker'])
+  assert.deepEqual(pad('acme ac18 rice cooker', 'Acme AC18 Rice Cooker 1.8L', 'Acme AC18 Rice Cooker 1.8 L', 'Acme AC18 1.8 Litres Rice Cooker'),
+    ['Acme AC18 Rice Cooker 1.8L', 'Acme AC18 Rice Cooker 1.8 L', 'Acme AC18 1.8 Litres Rice Cooker'])
+})
+
+test('A8e (q06): a listing selling several sizes ("in 7 Sizes", "1.4L / 1.8L") is priced for one unknown size', () => {
+  assert.deepEqual(pad('acme ac18 rice cooker', 'Acme AC18 Rice Cooker in 7 Sizes', 'Acme AC18 Rice Cooker 10L'), [])
+  assert.deepEqual(pad('acme ac18 rice cooker', 'Acme AC18 Rice Cooker 1.4L / 1.8L', 'Acme AC18 Rice Cooker 10L'), [])
+  // With no single size in the group there is nothing to compare: it groups as before.
+  assert.equal(pad('acme ac18 rice cooker', 'Acme AC18 Rice Cooker in 7 Sizes', 'Acme AC18 Rice Cooker Steamer').length, 2)
+})
+
+test('A8e: a searched size is respected, and a number that is not a size is no size', () => {
+  assert.deepEqual(pad('acme ac18 10l rice cooker', 'Acme AC18 10L Rice Cooker', 'Acme AC18 10L Rice Cooker Red', 'Acme AC18 1.8L Rice Cooker'),
+    ['Acme AC18 10L Rice Cooker', 'Acme AC18 10L Rice Cooker Red'])
+  assert.equal(pad('acme ac18 rice cooker', 'Acme AC18 Rice Cooker 50 Cups', 'Acme AC18 Rice Cooker 1 Year Warranty').length, 2)
+})
+
+test('A8e (h02): titles naming different part numbers are different versions; one each is not grouped', () => {
+  assert.deepEqual(pad('acme 622 power bank', 'Acme 622 Powerbank (A1614)', 'Acme 622 Powerbank A1611H11'), [])
+  // A1611 and A1611H11 are one part number (the letters after the number are a SKU suffix); a majority stays with titles naming none.
+  assert.deepEqual(pad('acme 622 power bank', 'Acme 622 Powerbank A1611', 'Acme 622 Powerbank A1611H11', 'Acme 622 Powerbank A1614', 'Acme 622 Powerbank Blue'),
+    ['Acme 622 Powerbank A1611', 'Acme 622 Powerbank A1611H11', 'Acme 622 Powerbank Blue'])
+})
+
+test('A8e: the searched code written another way is not a part number, and one part number in every title still groups', () => {
+  assert.equal(pad('acme xq-zb520 headphones', 'Acme XQ-ZB520 / ZB520 Headphones', 'Acme XQ-ZB520 Headphones', 'Acme XQ-ZB520 Headphones A1234').length, 3)
+  assert.equal(pad('acme 622 power bank', 'Acme 622 Powerbank A1614', 'Acme 622 Powerbank (A1614) Black').length, 2)
 })
 
 test('A8b (h01): a hyphenated code is one token; a title naming a second model of its family is not grouped', () => {

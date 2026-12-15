@@ -11,10 +11,11 @@ const queries = loadQueries()
 const grades = loadGrades()
 const live: { verdicts?: { id: string; status: string }[] } = existsSync(RESULTS_FILE) ? JSON.parse(readFileSync(RESULTS_FILE, 'utf8')) : {}
 const liveStatus = (id: string) => live.verdicts?.find(v => v.id === id)?.status
-// Misses from the strict regrade (P-24, 2026-12-15) that the A8d rule does not fix: TODO tests until a later step fixes them.
+// Misses from the strict regrade (P-24, 2026-12-15). After A8e their cards are safe mixed grids, but each expects a grouped card:
+// TODO tests until the user decides their expect (the two listings, one each, have no majority, so no single product is shown).
 const STRICT_MISSES: Record<string, string> = {
-  q06: 'strict regrade: the 1.4L (975) and 10L (6,098) HHRCFS sizes in one card, one each; no rule reads sizes',
-  h02: 'strict regrade: the A1614 and A1611 versions of the Anker 622 in one card, one each; no rule reads a second model number',
+  q06: 'A8e: a mixed grid (the 7-size listing and the 10L, one each); expects a grouped card',
+  h02: 'A8e: a mixed grid (A1614 and A1611H11, one each); expects a grouped card',
 }
 
 for (const q of queries) {
@@ -54,6 +55,10 @@ test('A8d q04: the dual-mode RK61 titles leave the tri-mode group; tri-mode titl
   assert.equal(group.filter(t => /tri-mode/i.test(t)).length, 7)
   assert.ok(group.some(t => t.includes('2.4G Wireless Wired Hot Swappable with Bluetooth 5.0')), 'a title with no version-count word stays')
 })
+test('A8e q06: the 7-size listing and the 10L listing, one each, are not grouped (a safe grid)', () => {
+  assert.deepEqual(groupOf('q06'), [])
+  assert.equal(toResult('hanabishi HHRCFS', loadFixture('q06')!).mode, 'mixed')
+})
 test('A8 q08: "sunsilk shampoo" names no model, so it is a mixed grid', () => {
   assert.deepEqual(groupOf('q08'), [])
   assert.equal(toResult('sunsilk shampoo', loadFixture('q08')!).mode, 'mixed')
@@ -64,7 +69,7 @@ test('A8 q08: "sunsilk shampoo" names no model, so it is a mixed grid', () => {
 const regGrades = loadGrades(REGRESSION_SET)
 for (const [id, size, rule] of [
   ['h01', 36, 'the WH-CH520 / WH-CH530 title (a hyphenated code is one token)'],
-  ['h02', 2, 'nothing it should keep: "Powerbank" counts as "power bank"'],
+  ['h02', 0, 'A8e: the A1614 and A1611H11 titles, one each, no majority (different part numbers)'],
   ['h05', 0, 'the Bluetooth and the Wired titles, one each, no majority (conflicting connection types)'],
 ] as const) {
   const q = loadQueries(REGRESSION_SET).find(x => x.id === id)!
