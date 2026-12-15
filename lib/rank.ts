@@ -13,19 +13,22 @@ const median = (sorted: number[]) => {
 }
 
 /**
- * Cheapest first. An unofficial price under 60% of the median official price is
- * flagged, listed last, and can never be the cheapest: it is likely a fake.
+ * Cheapest first. In a grouped card (one product), an unofficial price under 50% of the median of
+ * the other listings in the group is flagged, listed last, and can never be the cheapest: it is likely
+ * a fake (FR-11). The mixed grid holds different products, so nothing there is flagged (P-10).
  * Sold-out prices also come after the real offers and never win.
  */
-export function rankListings(listings: Listing[], officialOnly: boolean): RankedListing[] {
-  const officialPrices = listings.filter(l => l.official).map(l => l.price).sort((a, b) => a - b)
-  const floor = officialPrices.length ? median(officialPrices) * 0.6 : 0
+export function rankListings(listings: Listing[], officialOnly: boolean, grouped = true): RankedListing[] {
+  const othersMedian = (i: number) => {
+    const others = listings.filter((_, j) => j !== i).map(l => l.price).sort((a, b) => a - b)
+    return others.length ? median(others) : 0
+  }
   return listings
-    .filter(l => l.official || !officialOnly)
-    .map(l => {
-      const tooLow = !l.official && l.price < floor
+    .map((l, i) => {
+      const tooLow = grouped && !l.official && l.price < othersMedian(i) * 0.5
       return { ...l, tooLow, comparable: !tooLow && l.inStock !== false }
     })
+    .filter(l => l.official || !officialOnly)
     .sort((a, b) =>
       Number(b.comparable) - Number(a.comparable)
       || Number(a.tooLow) - Number(b.tooLow)

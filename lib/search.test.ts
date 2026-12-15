@@ -3,6 +3,7 @@ import { test } from 'node:test'
 import type { Listing as StoreListing } from './connectors/types.ts'
 import { rankListings } from './rank.ts'
 import { toResult } from './search.ts'
+import type { Listing } from './types.ts'
 
 const item = (over: Partial<StoreListing>): StoreListing => ({
   storeId: 'datablitz', title: 'Logitech G304 Lightspeed Wireless Mouse', brand: 'Logitech', model: null, variantTitle: null,
@@ -71,4 +72,33 @@ test('A2 (FR-15): some stores failing, or a valid empty answer, is not "every st
   assert.equal(everyStoreFailed(toResult('nothing here', { listings: [], errors: [] })), false)
   const fiveOfSix = toResult('x', { listings: [], errors: (['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker'] as const).map(storeId => ({ storeId, reason: 'timeout' })) })
   assert.equal(everyStoreFailed(fiveOfSix), false)
+})
+
+// A4 (FR-11): group median ₱1,000; an unofficial price under 50% of the median of the other listings is flagged.
+const row = (store: Listing['store'], price: number, official = true): Listing =>
+  ({ id: `${store}-${price}`, store, title: 'Logitech G304', seller: store, price, official, inStock: true, url: `https://x.ph/${store}`, kind: 'mouse' })
+const group = (price: number, official = false) => [row('datablitz', 1000), row('pcworx', 1000), row('dynaquest', 1000), row('lazada', price, official)]
+const lazadaRow = (rows: ReturnType<typeof rankListings>) => rows.find(r => r.store === 'lazada')!
+
+test('A4 (FR-11): below 50% of the group median is flagged, last, and never cheapest', () => {
+  const rows = rankListings(group(499), false)
+  assert.equal(lazadaRow(rows).tooLow, true)
+  assert.equal(lazadaRow(rows).cheapest, false)
+  assert.equal(rows[rows.length - 1].store, 'lazada')
+})
+
+test('A4 (FR-11): at 50% of the group median is not flagged and can be the cheapest', () => {
+  const rows = rankListings(group(500), false)
+  assert.deepEqual([lazadaRow(rows).tooLow, lazadaRow(rows).cheapest], [false, true])
+})
+
+test('A4 (FR-11): above 50% of the group median is not flagged', () => {
+  const rows = rankListings(group(501), false)
+  assert.deepEqual([lazadaRow(rows).tooLow, lazadaRow(rows).cheapest], [false, true])
+})
+
+test('A4 (FR-11): an official price is never flagged, and the mixed grid is never flagged (P-10)', () => {
+  assert.equal(lazadaRow(rankListings(group(100, true), false)).tooLow, false)
+  assert.equal(lazadaRow(rankListings(group(100), false, false)).tooLow, false)
+  assert.equal(rankListings(group(100).slice(3), false)[0].tooLow, false, 'no other listings, no median')
 })

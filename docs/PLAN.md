@@ -247,4 +247,4 @@ The 8-phase tracker stays. The releases cut across it:
 
 ## Proposed (found during the build, not decided)
 
-None yet.
+- **P-17. Which median and which listings for "too low" (A4, FR-11).** The A4 instructions of 2026-12-15 say "50% of the median official price", and their example flags a "₱499 official listing". The approved FR-11 and step A4 above say a **non-official** listing under 50% of the median of the **other** listings in the group. Built as FR-11 and A4 say, since the PRD is approved and the example's numbers (median ₱1,000: ₱499 flagged, ₱500 not) give the same result either way. Official listings are never flagged. Change it if the median should use official prices only.

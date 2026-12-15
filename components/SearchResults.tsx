@@ -13,7 +13,7 @@ import { PriceComparisonCard } from './PriceComparisonCard'
 export function SearchResults({ result }: { result: SearchResult }) {
   const [officialOnly, setOfficialOnly] = useState(true)
   const all = result.mode === 'matched' ? result.cluster.listings : result.listings
-  const listings = rankListings(all, officialOnly)
+  const listings = rankListings(all, officialOnly, result.mode === 'matched')
   const missing = (
     <>
       {result.localOnly?.map(id => <p key={id} className="mt-1 text-sm text-warn">{STORES[id].name} prices are only available when the local server is running.</p>)}
