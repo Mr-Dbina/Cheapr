@@ -18,9 +18,9 @@
   "holdout": {
     "formula": "hold-out = passes / judged, over the hold-out queries only; invalid queries are excluded; not part of SM-1",
     "pass": 2,
-    "judged": 2,
+    "judged": 3,
     "excluded": 1,
-    "percent": 100
+    "percent": 66.7
   },
   "verdicts": [
     {
@@ -51,6 +51,35 @@
         }
       ],
       "wrong": []
+    },
+    {
+      "id": "h05",
+      "query": "8bitdo ultimate 2c controller",
+      "expect": "grouped-one-product",
+      "tag": "hold-out",
+      "sm1": false,
+      "shopifyA9": false,
+      "status": "miss",
+      "got": "grouped",
+      "rows": 68,
+      "grouped": [
+        {
+          "store": "lazada",
+          "title": "8BitDo Ultimate 2C Bluetooth Controller",
+          "price": 945,
+          "url": "https://www.lazada.com.ph/products/pdp-i5353601330-s31963144842.html"
+        },
+        {
+          "store": "lazada",
+          "title": "8BITDO Ultimate 2C Wired Controller",
+          "price": 1050,
+          "url": "https://www.lazada.com.ph/products/pdp-i4919146789-s28664905107.html"
+        }
+      ],
+      "wrong": [
+        "https://www.lazada.com.ph/products/pdp-i5353601330-s31963144842.html",
+        "https://www.lazada.com.ph/products/pdp-i4919146789-s28664905107.html"
+      ]
     },
     {
       "id": "h06",
