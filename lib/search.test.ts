@@ -139,9 +139,9 @@ test('partial words: an unfinished or shorter search keeps the full title in the
   }
 })
 
-test('empty result: with Lazada skipped the hint says only the gadget stores were checked, not "check the spelling"', async () => {
+test('empty result: with Lazada skipped the hint says no store checked on this link lists it, not "check the spelling"', async () => {
   const { emptyHint } = await import('./failures.ts')
   const skipped = toResult('promatrix whey protein', { listings: [], errors: [{ storeId: 'lazada', reason: 'Lazada needs the local server', localOnly: true }] })
-  assert.equal(emptyHint(skipped), 'Only the gadget stores were checked, and none of them lists this item.')
+  assert.equal(emptyHint(skipped), 'No store checked on this link lists this item. Lazada, which sells most items, needs the local server.')
   assert.equal(emptyHint(toResult('promatrix whey protein', { listings: [], errors: [] })), 'Check the spelling, or try a brand and model.')
 })

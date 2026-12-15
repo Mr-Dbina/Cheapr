@@ -18,9 +18,9 @@ export function storeProblems(result: SearchResult): string[] {
   })
 }
 
-/** Why a search found nothing. Without Lazada (local server only) just the gadget stores were asked, so spelling is not the likely cause. */
+/** Why a search found nothing. Without Lazada (local server only) the stores asked sell few kinds of items, so spelling is not the likely cause. */
 export function emptyHint(result: SearchResult): string {
   return result.localOnly?.includes('lazada')
-    ? 'Only the gadget stores were checked, and none of them lists this item.'
+    ? 'No store checked on this link lists this item. Lazada, which sells most items, needs the local server.'
     : 'Check the spelling, or try a brand and model.'
 }
