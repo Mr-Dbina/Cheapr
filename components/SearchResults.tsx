@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { everyStoreFailed, storeProblems } from '@/lib/failures'
+import { emptyHint, everyStoreFailed, storeProblems } from '@/lib/failures'
 import { rankListings } from '@/lib/rank'
 import { STORES } from '@/lib/stores'
 import type { SearchResult } from '@/lib/types'
@@ -39,7 +39,7 @@ export function SearchResults({ result }: { result: SearchResult }) {
     return (
       <div className="py-14 text-center">
         <h1 className="text-xl font-semibold break-words">No products found for “{result.query}”</h1>
-        <p className="mt-1 text-muted">Check the spelling, or try a brand and model.</p>
+        <p className="mt-1 text-muted">{emptyHint(result)}</p>
         {missing}
         <ExampleChips />
       </div>

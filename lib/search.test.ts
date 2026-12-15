@@ -129,3 +129,19 @@ test('P-17 (FR-11): a group with no official listing still flags under 50% of th
   assert.equal(rows[0].cheapest && rows[0].price, 1000)
   assert.equal(lazadaRow(rankListings([...noOfficial, row('lazada', 500, false)], false)).tooLow, false)
 })
+
+test('partial words: an unfinished or shorter search keeps the full title in the mixed grid', () => {
+  const rows = [item({ storeId: 'lazada', title: 'Promatrix Whey Protein 5lbs Chocolate', brand: 'Promatrix', price: 2500 }), item({ storeId: 'lazada', title: 'Other Brand Whey Protein', brand: 'Other', price: 2000 })]
+  for (const q of ['promat whey', 'promatrix whey', 'promatrix whey protein', 'Promatrix  WHEY']) {
+    const r = toResult(q.trim().replace(/\s+/g, ' '), { listings: rows, errors: [] })
+    const titles = r.mode === 'mixed' ? r.listings.map(l => l.title) : r.cluster.listings.map(l => l.title)
+    assert.deepEqual(titles, ['Promatrix Whey Protein 5lbs Chocolate'], q)
+  }
+})
+
+test('empty result: with Lazada skipped the hint says only the gadget stores were checked, not "check the spelling"', async () => {
+  const { emptyHint } = await import('./failures.ts')
+  const skipped = toResult('promatrix whey protein', { listings: [], errors: [{ storeId: 'lazada', reason: 'Lazada needs the local server', localOnly: true }] })
+  assert.equal(emptyHint(skipped), 'Only the gadget stores were checked, and none of them lists this item.')
+  assert.equal(emptyHint(toResult('promatrix whey protein', { listings: [], errors: [] })), 'Check the spelling, or try a brand and model.')
+})

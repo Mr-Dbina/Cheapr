@@ -17,3 +17,10 @@ export function storeProblems(result: SearchResult): string[] {
     return []
   })
 }
+
+/** Why a search found nothing. Without Lazada (local server only) just the gadget stores were asked, so spelling is not the likely cause. */
+export function emptyHint(result: SearchResult): string {
+  return result.localOnly?.includes('lazada')
+    ? 'Only the gadget stores were checked, and none of them lists this item.'
+    : 'Check the spelling, or try a brand and model.'
+}
