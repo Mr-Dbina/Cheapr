@@ -15,9 +15,17 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
 ## Phase 2: plan
 
 - [x] **Write the PRD.** `docs/PRD.md`, 2026-12-15.
-- [ ] **User approves the PRD** and answers its 5 blocking questions. Waiting.
-- [ ] **Fill in tech, screens, database, build steps.** Not started; only after approval.
+- [x] **User approves the PRD** and answers its 5 blocking questions. Approved 2026-12-15; answers applied in `docs/PRD.md` section 12.
+- [ ] **Fill in tech, screens, database, build steps.** Written 2026-12-15 in `docs/PLAN.md`. Waiting for the user's review; no app code until then.
+
+## v1 releases
+
+- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Not started.
+- **Release B, public link (FR-18 to FR-23):** steps B1 to B14 in `docs/PLAN.md`. Starts after Release A. Not started.
+- Shopify stores count as shipped only after their 10-price check (step A9). A store that fails is marked "not shipped" here and does not delay Release A.
 
 ## Later
 
 - [ ] **Live Lazada price for one product.** When someone opens a single product, check its live page price once, on demand only. Not built.
+- [ ] **Saved searches** (a personal list) and **price alerts.** Moved out of v1 on 2026-12-15. The 6-hour result cache stays in v1.
+- [ ] **"Check on Shopee" link.** Moved out of v1 on 2026-12-15.
