@@ -102,3 +102,12 @@ test('A4 (FR-11): an official price is never flagged, and the mixed grid is neve
   assert.equal(lazadaRow(rankListings(group(100), false, false)).tooLow, false)
   assert.equal(rankListings(group(100).slice(3), false)[0].tooLow, false, 'no other listings, no median')
 })
+
+test('P-17 (FR-11): a group with no official listing still flags under 50% of the median', () => {
+  const noOfficial = [row('datablitz', 1000, false), row('pcworx', 1000, false), row('dynaquest', 1000, false)]
+  const rows = rankListings([...noOfficial, row('lazada', 499, false)], false)
+  assert.deepEqual([lazadaRow(rows).tooLow, lazadaRow(rows).cheapest], [true, false])
+  assert.equal(rows.filter(r => r.tooLow).length, 1, 'the 1,000 listings are not flagged')
+  assert.equal(rows[0].cheapest && rows[0].price, 1000)
+  assert.equal(lazadaRow(rankListings([...noOfficial, row('lazada', 500, false)], false)).tooLow, false)
+})

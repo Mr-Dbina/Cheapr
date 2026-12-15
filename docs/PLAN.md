@@ -244,7 +244,12 @@ The 8-phase tracker stays. The releases cut across it:
 
 - **NFR-7 (robots.txt): adopted as written in the PRD.** A connector that conflicts with it is reported, not changed.
 - **Phase 7 wording:** "you and people on the invite list" try it.
+- **A1 to A5 report (2026-12-15):** the four `docs/PRD.md` line changes (NFR-7 adopted, the C-8 entries) are approved. The A2 and A3 checks that read source files instead of rendering the pages are accepted for now; render-level tests are listed under Later below.
 
 ## Proposed (found during the build, not decided)
 
-- **P-17. Which median and which listings for "too low" (A4, FR-11).** The A4 instructions of 2026-12-15 say "50% of the median official price", and their example flags a "₱499 official listing". The approved FR-11 and step A4 above say a **non-official** listing under 50% of the median of the **other** listings in the group. Built as FR-11 and A4 say, since the PRD is approved and the example's numbers (median ₱1,000: ₱499 flagged, ₱500 not) give the same result either way. Official listings are never flagged. Change it if the median should use official prices only.
+- **P-17. Which median and which listings for "too low" (A4, FR-11).** The A4 instructions of 2026-12-15 say "50% of the median official price", and their example flags a "₱499 official listing". The approved FR-11 and step A4 above say a **non-official** listing under 50% of the median of the **other** listings in the group. Built as FR-11 and A4 say, since the PRD is approved and the example's numbers (median ₱1,000: ₱499 flagged, ₱500 not) give the same result either way. Official listings are never flagged. Change it if the median should use official prices only. **Decided 2026-12-15: accepted as built.** A test for a group with no official listing was added (`lib/search.test.ts`) and passes with no rule change.
+
+## Later
+
+- **Render-level tests for the loading and error pages** (`app/search/loading.tsx`, `app/search/error.tsx`, and the A2 "Could not check any store" state). A2 and A3 are checked today by reading the source files, not by rendering the pages. Not in a release step.
