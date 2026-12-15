@@ -14,5 +14,13 @@
     "why": "A8 hold-out, power: digits-only model code next to the brand; never used while tuning the A8 rules",
     "expect": "grouped-one-product",
     "notes": "Chosen after the A8 fixes, run live once. Not part of SM-1. A8 hold-out 0 / 3; tuned on in A8b (P-20), so moved to the regression set and no longer counted as hold-out."
+  },
+  {
+    "id": "h05",
+    "query": "8bitdo ultimate 2c controller",
+    "kind": "regression",
+    "why": "A8b fresh hold-out, gaming: digit-letter model code after a family word; never used while tuning",
+    "expect": "mixed-grid",
+    "notes": "Chosen in A8b before any run, after the A8b fixes; run live once. Not part of SM-1. Never tuned on. A8c (P-21): moved to the regression set, no longer hold-out. User decision 2026-12-15: expect changed from grouped-one-product to mixed-grid, since the search names two products (Ultimate 2C Bluetooth and Ultimate 2C Wired) and neither has a majority."
   }
 ]

@@ -7,21 +7,6 @@
     "notTheProduct": [],
     "note": "Graded by reading the title: the one grouped listing is a Samsung EP-TA800 25W charger (sold with a cable). A group of 1 listing: it passes the expect, but compares no stores."
   },
-  "h05": {
-    "notTheProduct": [
-      {
-        "url": "https://www.lazada.com.ph/products/pdp-i5353601330-s31963144842.html",
-        "title": "8BitDo Ultimate 2C Bluetooth Controller",
-        "reason": "the search names no connection type; the card mixes the Ultimate 2C Bluetooth and the Ultimate 2C Wired, two products at different prices (FR-9: when unsure, do not group)"
-      },
-      {
-        "url": "https://www.lazada.com.ph/products/pdp-i4919146789-s28664905107.html",
-        "title": "8BITDO Ultimate 2C Wired Controller",
-        "reason": "the search names no connection type; the card mixes the Ultimate 2C Bluetooth and the Ultimate 2C Wired, two products at different prices (FR-9: when unsure, do not group)"
-      }
-    ],
-    "note": "Cause: a connection type (Wired, Bluetooth, Wireless) names a separate product here, and no rule reads it. Not fixed in A8b (stop rule: no tuning on h04 to h06)."
-  },
   "h06": {
     "notTheProduct": [],
     "note": "Graded by reading the titles: both grouped listings are the HUAWEI Band 9. Both are Lazada rows; no Shopify store listed the Band 9."

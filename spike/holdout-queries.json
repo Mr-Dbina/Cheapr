@@ -17,14 +17,6 @@
     "notes": "Chosen in A8b before any run, after the A8b fixes; run live once. Not part of SM-1. Never tuned on."
   },
   {
-    "id": "h05",
-    "query": "8bitdo ultimate 2c controller",
-    "kind": "hold-out",
-    "why": "A8b fresh hold-out, gaming: digit-letter model code after a family word; never used while tuning",
-    "expect": "grouped-one-product",
-    "notes": "Chosen in A8b before any run, after the A8b fixes; run live once. Not part of SM-1. Never tuned on."
-  },
-  {
     "id": "h06",
     "query": "huawei band 9",
     "kind": "hold-out",

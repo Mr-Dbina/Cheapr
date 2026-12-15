@@ -84,6 +84,28 @@ function namesSubModel(title: string[], words: string[], codes: { family: string
 /** "Vitality Edition" or "Youth Edition" names an edition the search did not ask for: another product, or unsure (FR-9). */
 const namesOtherEdition = (title: string[], words: string[]) => title.some((w, j) => w === 'edition' && j > 0 && !words.includes(title[j - 1]))
 
+// Connection types, one closed family in two sides (P-21). Add a word only with a test. A Bluetooth product is wireless, so
+// those two never conflict; a cable title and a wireless title do ("Ultimate 2C Wired" and "Ultimate 2C Bluetooth").
+const CONNECTIVITY = new Map([['wired', 'cable'], ['usb', 'cable'], ['wireless', 'wireless'], ['bluetooth', 'wireless'], ['2.4g', 'wireless']])
+
+/**
+ * Cable titles and wireless titles are not grouped together. A title naming one side only has that side; both (a tri-mode
+ * keyboard) or neither has none and stays. The side with a strict majority stays; with no majority nothing is grouped (FR-9).
+ * A searched connection word is in every title, so those titles get that side or none and never conflict.
+ */
+function splitConnectivity(matches: StoreListing[]): StoreListing[] {
+  const sides = matches.map(l => {
+    const s = new Set(wordsOf(fullTitle(l)).flatMap(w => CONNECTIVITY.get(w) ?? []))
+    return s.size === 1 ? [...s][0] : null
+  })
+  const cable = sides.filter(s => s === 'cable').length
+  const wireless = sides.filter(s => s === 'wireless').length
+  if (!cable || !wireless) return matches
+  if (cable === wireless) return []
+  const keep = cable > wireless ? 'cable' : 'wireless'
+  return matches.filter((_, i) => sides[i] === keep || sides[i] === null)
+}
+
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''
 
 /** Listings that are surely the searched product. Empty when unsure: no match is better than a wrong "cheapest". */
@@ -95,7 +117,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   const brandWords = new Set([...brands].flatMap(b => b.split(' ')))
   if (!hasBrand || !words.some((w, i) => (/\d/.test(w) && !SPEC.test(w)) || isLetterModel(query, i, brandWords, listings))) return []
   const codes = modelCodes(words)
-  const matches = listings.filter(l => {
+  const matches = splitConnectivity(listings.filter(l => {
     const ordered = wordsOf(fullTitle(l))
     const title = new Set(ordered)
     // "power bank" is in a title that writes "Powerbank": two adjacent searched words joined equal one title word.
@@ -104,7 +126,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
     const has = (w: string, i: number) => title.has(w) || joined(w, words[i + 1]) || joined(words[i - 1], w)
     return words.every(has) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
       && !namesSubModel(ordered, words, codes)
-  })
+  }))
   return new Set(matches.map(capacity)).size > 1 ? [] : matches
 }
 

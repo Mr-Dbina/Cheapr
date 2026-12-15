@@ -405,6 +405,35 @@ test('A8b (h03): when no title carries the searched model, nothing is grouped (a
   assert.equal(toResult('acme af252 air fryer', { listings, errors: [] }).mode, 'mixed')
 })
 
+const pad = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+
+test('A8c (h05): one cable title and one wireless title, no majority, are not grouped (a safe grid)', () => {
+  const listings = acme('Acme X5 Bluetooth Controller', 'Acme X5 Wired Controller', 'Acme X9 Controller')
+  assert.deepEqual(sameProduct('acme x5 controller', listings), [])
+  assert.equal(toResult('acme x5 controller', { listings, errors: [] }).mode, 'mixed')
+  assert.deepEqual(pad('acme x5 controller', 'Acme X5 2.4G Controller', 'Acme X5 USB Controller'), [])
+})
+
+test('A8c: a clear majority side stays, the other side leaves, titles with no connection word stay', () => {
+  assert.deepEqual(pad('acme x5 controller',
+    'Acme X5 Wireless Controller', 'Acme X5 Bluetooth Controller', 'Acme X5 Wired Controller', 'Acme X5 Controller Black',
+  ), ['Acme X5 Wireless Controller', 'Acme X5 Bluetooth Controller', 'Acme X5 Controller Black'])
+})
+
+test('A8c: a group where every title says "wireless" still groups, and a title with no connection word is not forced out', () => {
+  assert.deepEqual(pad('acme x5 mouse', 'Acme X5 Wireless Mouse', 'Acme X5 Wireless Mouse Black', 'Acme X5 Mouse'),
+    ['Acme X5 Wireless Mouse', 'Acme X5 Wireless Mouse Black', 'Acme X5 Mouse'])
+  // "Bluetooth" and "Wireless" are the same side: a Bluetooth product is wireless.
+  assert.deepEqual(pad('acme x5 speaker', 'Acme X5 Bluetooth Speaker', 'Acme X5 Wireless Speaker'), ['Acme X5 Bluetooth Speaker', 'Acme X5 Wireless Speaker'])
+})
+
+test('A8c: a title naming both sides (tri-mode) has no side, and a connection word named in the search is respected', () => {
+  assert.deepEqual(pad('acme k61 keyboard', 'Acme K61 Wired Bluetooth 2.4G Keyboard', 'Acme K61 Wireless Keyboard'),
+    ['Acme K61 Wired Bluetooth 2.4G Keyboard', 'Acme K61 Wireless Keyboard'])
+  assert.deepEqual(pad('acme x5 wired controller', 'Acme X5 Wired Controller', 'Acme X5 Wired Controller USB Bluetooth', 'Acme X5 Bluetooth Controller'),
+    ['Acme X5 Wired Controller', 'Acme X5 Wired Controller USB Bluetooth'])
+})
+
 test('Lazada keeps its cheapest official and cheapest unverified row, other stores keep one', () => {
   const rows = (...xs: [Connector['storeId'], number, boolean][]) =>
     xs.map(([storeId, price, official]) => item({ storeId, price, official, brand: 'Logitech', title: 'Logitech G304', url: `https://x.ph/${storeId}-${price}` }))
