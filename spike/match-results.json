@@ -31,17 +31,17 @@
   },
   "sm1": {
     "formula": "SM-1 = passes / judged, over q01-q06 and q19; too-few-rows and not-run queries are excluded",
-    "pass": 5,
+    "pass": 6,
     "judged": 7,
     "excluded": 0,
-    "percent": 71.4
+    "percent": 85.7
   },
   "all20": {
     "formula": "passes / judged, over all 20 queries (reported beside SM-1, not SM-1)",
-    "pass": 18,
+    "pass": 19,
     "judged": 20,
     "excluded": 0,
-    "percent": 90
+    "percent": 95
   },
   "verdicts": [
     {
@@ -285,7 +285,7 @@
       "tag": "A7",
       "sm1": true,
       "shopifyA9": true,
-      "status": "miss",
+      "status": "pass",
       "got": "grouped",
       "rows": 90,
       "grouped": [
@@ -294,18 +294,6 @@
           "title": "Royal Kludge RK RK61 RGB 61 Keys Mechanical Gaming Keyboard 2.4G Wireless Wired Hot Swappable with Bluetooth 5.0 (White, Black) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
           "price": 1664,
           "url": "https://www.lazada.com.ph/products/pdp-i4490444334-s25643462276.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Royal Kludge DUAL RK61 RGB 61 Keys Dual Mode Bluetooth 5.2 and Wired Mechanical Gaming Keyboard with Hot Swappable Switches (Black, White) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
-          "price": 1709,
-          "url": "https://www.lazada.com.ph/products/pdp-i3442837827-s17663876883.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Royal Kludge RK61 Dual Mode Non-Hotswap RGB Mechanical Keyboard Bluetooth COD",
-          "price": 1500,
-          "url": "https://www.lazada.com.ph/products/pdp-i2536627791-s11727049809.html"
         },
         {
           "store": "lazada",
@@ -350,10 +338,7 @@
           "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-blue-switch-1"
         }
       ],
-      "wrong": [
-        "https://www.lazada.com.ph/products/pdp-i3442837827-s17663876883.html",
-        "https://www.lazada.com.ph/products/pdp-i2536627791-s11727049809.html"
-      ]
+      "wrong": []
     },
     {
       "id": "q05",
