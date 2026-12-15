@@ -1,12 +1,12 @@
 {
   "id": "q19",
   "query": "jbl filp 6",
-  "ranAt": "2026-12-15T13:08:25.551Z",
-  "durationMs": 7314,
+  "ranAt": "2026-12-15T14:02:13.636Z",
+  "durationMs": 18763,
   "stores": {
     "lazada": {
-      "status": "failed",
-      "reason": "page.goto: net::ERR_INSUFFICIENT_RESOURCES at https://www.lazada.com.ph/catalog/?q=jbl%20filp%206\nCall log:\n\u001b[2m  - navigating to \"https://www.lazada.com.ph/catalog/?q=jbl%20filp%206\", waiting until \"domcontentloaded\"\u001b[22m\n"
+      "status": "ok",
+      "rows": 40
     },
     "datablitz": {
       "status": "ok",
@@ -29,6 +29,572 @@
   },
   "listings": [
     {
+      "storeId": "lazada",
+      "title": "JBL Flip 6 Bluetooth Speaker FLIP6 Portable IPX7 Waterproof Outdoor Stereo Bass Music Track Speaker-Delivery Fast",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i5046861119-s29618894285.html",
+      "imageUrl": "https://ph-live-01.slatic.net/p/b38f9c2bcafbc6efe7c891647158a672.jpg",
+      "price": 2446.27,
+      "currency": "PHP",
+      "inStock": true,
+      "official": false,
+      "rating": 4.204819277108434,
+      "soldCount": 218,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "OriginalJBL Flip 6 Waterproof Portable Wireless Speaker Built-in Hands-free Speakerphone for IOS/Android/PC Speaker Bluetooth Bass 12Hours of Battery Life Support USB Flash Drive Playback",
+      "brand": null,
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15568865577-s133444100768.html",
+      "imageUrl": "https://ph-live-01.slatic.net/p/ba057f86be11faba2eb2162ac111477e.jpg",
+      "price": 499,
+      "currency": "PHP",
+      "inStock": true,
+      "official": false,
+      "rating": 4.691358024691358,
+      "soldCount": 312,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip 6 Bluetooth Speaker, lakeside casual meetups, water safe, punchy bass, compact form, seamless bluetooth link",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743110911-s134081289819.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S971832629d3d405a93c6f82ad3e5c1cdB.png",
+      "price": 3565.94,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Bluetooth Speaker, ideal for cyclists roadside pause, crisp output, water resistant, anti-slip base, clean midrange",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743927131-s134087355929.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S0aae85a5243f41b9b4a4972da1b157188.png",
+      "price": 3511.21,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Kaleidoscope 6th Generation Flip6 Bluetooth subwoofer PartyBoost Interconnected Dual Speaker Stereo Sound System",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15676119778-s133835111025.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S5bd408f6ede443b687241d7a27e4ef33y.jpg",
+      "price": 2864.8,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "rating": 1,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 lightweight rugged speaker, ideal for backpacker, lakeside camp, deep bass, natural audio & water repellent shell",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15744948883-s134087235677.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S5635e62bceff47c58c7a366305cea418y.png",
+      "price": 3203.36,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip6 Kaleidoscope 6 Wireless Bluetooth Speaker Home Desktop Bedroom Outdoor Camping Multi functional Mini Audio",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15689355408-s133895477067.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S0649f4f23a1740988403a07e1beb6d8d7.jpg",
+      "price": 3042.01,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Handheld Speaker, Ideal for skaters at urban park, IP67 tough shell, easy carry, punchy tone, well-rounded sound",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15725467484-s134021721310.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S127a7cf2a0084cc38c07126ab4eabff9B.png",
+      "price": 3634.62,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "OriginalJ.B.L Flip 6 Portable Waterproof Outdoor Bluetooth Speaker Extra Bass IP67 12H Playtime Louder Powerful Sound",
+      "brand": "Speaker",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15747694265-s134094161832.html",
+      "imageUrl": "https://ph-live-01.slatic.net/p/8ba88b124bb7fb8446be025095ca29fa.jpg",
+      "price": 749,
+      "currency": "PHP",
+      "inStock": true,
+      "official": false,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip6 Music Kaleidoscope 6 Wireless Bluetooth Speaker Anti Drop Braided Shell Outdoor Complex Environment Small Sound System",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15665240345-s133808224365.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sd928c391f5284d9cbf22a2c231f7d3e3a.jpg",
+      "price": 2842.15,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 lightweight outdoor speaker, for relaxing music at sunset beach, tough exterior, water resistant and mellow tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15701916272-s133959996352.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sc1bc9c7dd7d1479e9044ed7631f296f2s.png",
+      "price": 3724.84,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "rating": 5,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip 6 Wireless Speaker, festival casual crowds, powerful Pro Sound, scratch resistant, intuitive controls",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15739266784-s134069857552.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S971832629d3d405a93c6f82ad3e5c1cdB.png",
+      "price": 3345.01,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL Flip 6 Portable Bluetooth Speaker IP67 Waterproof Outdoor Stereo Bass FLIP6 Music Track Speaker",
+      "brand": null,
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15747855639-s134117816146.html",
+      "imageUrl": "https://ph-live-01.slatic.net/p/445d04046c0517309f6ed1ca0d2884a7.jpg_webp",
+      "price": 2440.12,
+      "currency": "PHP",
+      "inStock": true,
+      "official": false,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 pocket-sized portable speaker, ideal for student, park hangout, vivid audio, clean sound & splash resistant build",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15749807775-s134128896067.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S6d255bcc571e48cabe4b74fca7ac51c3c.png",
+      "price": 3152.04,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip6 Music Kaleidoscope 6th Generation Portable Bluetooth Speaker Outdoor Camping Strong Low Bass Wireless Audio",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15730539862-s134053972494.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sd15dfbbe27334d96807f906adada81bbs.jpg",
+      "price": 3106.35,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6, rugged wireless speaker, ideal for angler, river shore, bright sound, steady pairing & wear-resistant outer cover",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15738107759-s134086216306.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S1dd7822abb0d4058878e06a4eb7998c3K.png",
+      "price": 3272.66,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip6 Music Kaleidoscope 6th Generation Outdoor Audio Camping Party Wireless Bluetooth Series Subwoofer Speaker",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15709156911-s133982392862.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S47f1d458ffa5472095cbd97e612322c6R.jpg",
+      "price": 2959.69,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6, portable wireless speaker, ideal for camper, lakeside camp, crisp audio, wide sound projection & dustproof frame",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15738203283-s134069865291.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sf6f3dc011c054b339719f34b4b39375f7.png",
+      "price": 3214.43,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip6 Music Kaleidoscope 6th Generation Portable Low Sound Camping Equipment High Quality Wireless Bluetooth Speaker",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15707544577-s133959505762.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sa0ba742f93d04384ab5dbfd12805f02d7.jpg",
+      "price": 3070.33,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Light Speaker, Ideal for joggers at lakeside track, IP67 water resistant, handy size, balanced audio, clean vocal",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15745158385-s134103674380.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sba51b4f1c89a46ee8a5b432e9e0fa335Y.png",
+      "price": 3505.61,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 lightweight rugged speaker, ideal for backpacker, lakeside camp, deep bass, natural audio & water repellent shell",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15751413138-s134117747392.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S51c4ef1f1c1149aab2de7dd4b6bf3b42f.png",
+      "price": 3074.61,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 premium wireless speaker, ideal for entertainer, rooftop gathering, deep low end, tuned drivers & anti-slip pad",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15739775687-s134074488000.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sd4ec19946d5e4484a62664cd18bb05795.png",
+      "price": 3519.64,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip 6 Bluetooth Speaker, campground group hangouts, IP67 rated, clear loud audio, PartyBoost, balanced rich tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743136832-s134097772889.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S3f6587711a714225be73278a3ba197b7c.png",
+      "price": 3596.04,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 lightweight rugged speaker, ideal for backpacker, lakeside camping, deep bass, natural audio & water repellent shell",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15739416500-s134069847374.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sf7bb48759abe4a118fd11ca1aee95313N.png",
+      "price": 3504.66,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP6 Portable Wireless Speaker, deep punchy bass, stable Bluetooth, rugged body for road trips and backyard fun",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15740642990-s134091208463.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sa272d80b1453454cb832b08840610a63f.png",
+      "price": 3534.75,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6, lightweight cylinder speaker, ideal for student, campus lawn, energetic tone, balanced output & tough enclosure",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15737231244-s134065757789.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S0aa300918aa240fc9f68d8dface002baJ.png",
+      "price": 3272.66,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Rugged Speaker, Ideal for campers at woodland site, IP67 dustproof, slim build, bright treble, balanced mid tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15745230840-s134103654804.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sac82f8f0f1404ae2a06edb94cf5f1d80m.png",
+      "price": 3505.61,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Durable Speaker, Ideal for bikers at gravel path, IP67 dust resistant, good grip, warm vocal, smooth bass output",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743951370-s134087369545.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S200501377efd44d1a106546d0fc315abl.png",
+      "price": 3505.61,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 robust bluetooth speaker, ideal for cyclist, trail rest stop, vibrant tone wide sound dispersion & tough outer casing",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15739601574-s134091166761.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sa9a7af5a6d034b9785ead4c9a7fe6f117.png",
+      "price": 3610.18,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Travel Speaker, Ideal for hikers at mountain trail, IP67 resistant shell, light weight, full sound, natural tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15744980803-s134087449635.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sc1edfdc636f34928826548c4d9554729z.png",
+      "price": 3505.61,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 sturdy wireless speaker, ideal for cycling fan, trail stop, punchy bass, balanced vocal & dustproof tough outer shell",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15738167384-s134069817736.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S46a1dad6ee0a43bbb87271970ad26decy.png",
+      "price": 3534.75,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP6 Bluetooth Speaker, compact sturdy design, rich bass, ideal for poolside and hiking music moments",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15740874930-s134074675308.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S5a07fa11b752419f88ee1ee96c75e99eK.png",
+      "price": 3564.98,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Bluetooth Speaker, ideal for picnic lovers lawn chill, balanced audio, scratch resistant, compact body, natural tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743951371-s134087179524.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S5bc616da7c0c492daa21a48907a8d6988.png",
+      "price": 3511.21,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Bluetooth Speaker, ideal for road trippers rest stop, immersive sound, durable housing, steady wireless, fine detail",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743645907-s134103608997.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sd94625159c754728a091efed8bbf87ccW.png",
+      "price": 3511.21,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP6 Wireless Outdoor Speaker, Punchy Bass, IP67 All-Weather Shield, grab-and-go build, mountain camping",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15752624985-s134134480342.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S45e96b0b82d944e2b6f11aec863d0c0aT.png",
+      "price": 3079.27,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Bluetooth Speaker, ideal for runners trail pause, lively tone, rugged body, scratch resistant, broad sound projection",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15744958895-s134103748966.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S080a0a333645461eb2f61051112c4669c.png",
+      "price": 3511.21,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip 6 Lightweight Outdoor Bluetooth Speaker For Travellers Road Trip Rainproof Drop Resistant PartyBoost Multi Link",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15700616529-s133956358145.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S4334e9682e634b3f8111bc01ed615ef3K.png",
+      "price": 3634.82,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 compact wireless speaker, ideal for casual traveller, roadside rest, crisp vocal, punchy sound & dust resistant frame",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15738199958-s134086306168.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sbb5c69fbd0fd4f408bf867618acf43aep.png",
+      "price": 3625.29,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL Flip 6 Bluetooth Speaker, campground hangouts, IP67 rated, clear loud audio, PartyBoost, balanced rich tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15751542464-s134128726843.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/Sfc1832350882466c9916b5749b485af2N.png",
+      "price": 3345.01,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
+      "storeId": "lazada",
+      "title": "JBL | JBL FLIP 6 Bluetooth Speaker, ideal for poolside guests casual chill, immersive bass, splash resistant, scratch proof clean tone",
+      "brand": "JBL",
+      "model": null,
+      "variantTitle": null,
+      "url": "https://www.lazada.com.ph/products/pdp-i15743937132-s134087351489.html",
+      "imageUrl": "https://filebroker-cdn.lazada.com.ph/kf/S01d9a9bcb19e46909ca9968424cd6d640.png",
+      "price": 3511.21,
+      "currency": "PHP",
+      "inStock": true,
+      "official": true,
+      "lastChecked": "2026-12-15T14:02:31.881Z"
+    },
+    {
       "storeId": "datablitz",
       "title": "JBL Flip 6 Portable Waterproof Speaker (Black, Blue, Green. Grey, Pink, Red, Teal, White)",
       "brand": "JBL",
@@ -40,7 +606,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -55,7 +621,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -69,7 +635,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -83,7 +649,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -98,7 +664,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -113,7 +679,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -127,7 +693,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -142,7 +708,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -156,7 +722,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "datablitz",
@@ -170,7 +736,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.521Z"
+      "lastChecked": "2026-12-15T14:02:14.923Z"
     },
     {
       "storeId": "pcworx",
@@ -184,7 +750,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -198,7 +764,7 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -212,7 +778,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -226,7 +792,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -240,7 +806,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -254,7 +820,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -268,7 +834,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -282,7 +848,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -296,7 +862,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "pcworx",
@@ -310,7 +876,7 @@
       "currency": "PHP",
       "inStock": false,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.614Z"
+      "lastChecked": "2026-12-15T14:02:14.921Z"
     },
     {
       "storeId": "dynaquest",
@@ -324,13 +890,8 @@
       "currency": "PHP",
       "inStock": true,
       "official": true,
-      "lastChecked": "2026-12-15T13:08:26.348Z"
+      "lastChecked": "2026-12-15T14:02:14.917Z"
     }
   ],
-  "errors": [
-    {
-      "storeId": "lazada",
-      "reason": "page.goto: net::ERR_INSUFFICIENT_RESOURCES at https://www.lazada.com.ph/catalog/?q=jbl%20filp%206\nCall log:\n\u001b[2m  - navigating to \"https://www.lazada.com.ph/catalog/?q=jbl%20filp%206\", waiting until \"domcontentloaded\"\u001b[22m\n"
-    }
-  ]
+  "errors": []
 }
