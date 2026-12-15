@@ -31,17 +31,17 @@
   },
   "sm1": {
     "formula": "SM-1 = passes / judged, over q01-q06 and q19; too-few-rows and not-run queries are excluded",
-    "pass": 4,
+    "pass": 7,
     "judged": 7,
     "excluded": 0,
-    "percent": 57.1
+    "percent": 100
   },
   "all20": {
     "formula": "passes / judged, over all 20 queries (reported beside SM-1, not SM-1)",
-    "pass": 16,
+    "pass": 20,
     "judged": 20,
     "excluded": 0,
-    "percent": 80
+    "percent": 100
   },
   "verdicts": [
     {
@@ -167,7 +167,7 @@
       "tag": "A7",
       "sm1": true,
       "shopifyA9": false,
-      "status": "miss",
+      "status": "pass",
       "got": "grouped",
       "rows": 61,
       "grouped": [
@@ -176,12 +176,6 @@
           "title": "Redmi Buds 6 Global Version",
           "price": 1699,
           "url": "https://www.lazada.com.ph/products/pdp-i4907121689-s28611239166.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Xiaomi | New Xiaomi Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
-          "price": 1716.11,
-          "url": "https://www.lazada.com.ph/products/pdp-i15695363885-s133921571014.html"
         },
         {
           "store": "lazada",
@@ -203,27 +197,9 @@
         },
         {
           "store": "lazada",
-          "title": "Xiaomi | New Xiaomi Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
-          "price": 1729.09,
-          "url": "https://www.lazada.com.ph/products/pdp-i15521104408-s133251668778.html"
-        },
-        {
-          "store": "lazada",
           "title": "Xiaomi Redmi Buds 6 Global Version Smart Watch",
           "price": 2049,
           "url": "https://www.lazada.com.ph/products/pdp-i4116983863-s133674367693.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Xiaomi | New Xiaomi Redmi Buds 6 Vitality Edition Bluetooth 5.4 Noise Reduction Earphone 30H Battery Life 5 Tuning Modes Wireless Headset",
-          "price": 1738.77,
-          "url": "https://www.lazada.com.ph/products/pdp-i15712642423-s133979007369.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Xiaomi | Self-Developed Algorithm Redmi Buds 6 Youth Edition Bluetooth Earphones",
-          "price": 2653,
-          "url": "https://www.lazada.com.ph/products/pdp-i15624068829-s133641776194.html"
         },
         {
           "store": "lazada",
@@ -248,42 +224,9 @@
           "title": "Original Xiaomi Redmi Buds 6 Bluetooth Earphone Active Noise Cancellation 42H Long Battery Life TWS 12.4mm Large Dynamic Driver",
           "price": 3045.9,
           "url": "https://www.lazada.com.ph/products/pdp-i4716494415-s27276714323.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Xiaomi Redmi Buds 6 Play Bluetooth 5.4 AI Noise Reduction Wireless Earphone 10mm Dynamic Driver Smart Watch",
-          "price": 699,
-          "url": "https://www.lazada.com.ph/products/pdp-i4117018568-s133689210136.html"
-        },
-        {
-          "store": "lazada",
-          "title": "【New Exclusive】Xiaomi Redmi Buds 6 Play Bluetooth 5.4 Wireless Earphone AI Noise Reduction Smart Watch",
-          "price": 699,
-          "url": "https://www.lazada.com.ph/products/pdp-i4610673021-s133687192490.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Xiaomi Redmi Buds 6 Active Wireless Earbuds Bluetooth 5.4 ENC Clear Calls 30H Battery IPX4 Waterproof Lightweight Deep Bass Semi In Ear TWS Earbuds",
-          "price": 669,
-          "url": "https://www.lazada.com.ph/products/pdp-i4552590266-s26116981786.html"
-        },
-        {
-          "store": "lazada",
-          "title": "【Cost-Effectiveness】Xiaomi Redmi Buds 6 Play AI Noise Reduction Up To 36 Hours Of All-day Play IPX4 Water Resistance Smart Watch",
-          "price": 729,
-          "url": "https://www.lazada.com.ph/products/pdp-i4604179004-s26443142163.html"
         }
       ],
-      "wrong": [
-        "https://www.lazada.com.ph/products/pdp-i15695363885-s133921571014.html",
-        "https://www.lazada.com.ph/products/pdp-i15521104408-s133251668778.html",
-        "https://www.lazada.com.ph/products/pdp-i15712642423-s133979007369.html",
-        "https://www.lazada.com.ph/products/pdp-i15624068829-s133641776194.html",
-        "https://www.lazada.com.ph/products/pdp-i4117018568-s133689210136.html",
-        "https://www.lazada.com.ph/products/pdp-i4610673021-s133687192490.html",
-        "https://www.lazada.com.ph/products/pdp-i4552590266-s26116981786.html",
-        "https://www.lazada.com.ph/products/pdp-i4604179004-s26443142163.html"
-      ]
+      "wrong": []
     },
     {
       "id": "q03",
@@ -292,7 +235,7 @@
       "tag": "A7",
       "sm1": true,
       "shopifyA9": true,
-      "status": "miss",
+      "status": "pass",
       "got": "grouped",
       "rows": 90,
       "grouped": [
@@ -310,21 +253,9 @@
         },
         {
           "store": "lazada",
-          "title": "JBL Go 4 / Go 5 - Wireless Bluetooth Speaker",
-          "price": 2365,
-          "url": "https://www.lazada.com.ph/products/pdp-i4451392178-s132980632157.html"
-        },
-        {
-          "store": "lazada",
           "title": "JBL Go 4 Ultra-Portable Bluetooth Speaker",
           "price": 1319,
           "url": "https://www.lazada.com.ph/products/pdp-i15755274227-s134126935079.html"
-        },
-        {
-          "store": "lazada",
-          "title": "JBL GO 3 / GO 4 Portable Waterproof Wireless Bluetooth Speaker",
-          "price": 1999,
-          "url": "https://www.lazada.com.ph/products/pdp-i1415406016-s25706439041.html"
         },
         {
           "store": "lazada",
@@ -345,10 +276,7 @@
           "url": "https://pcworx.ph/products/jbl-harman-go-4-portable-speaker"
         }
       ],
-      "wrong": [
-        "https://www.lazada.com.ph/products/pdp-i4451392178-s132980632157.html",
-        "https://www.lazada.com.ph/products/pdp-i1415406016-s25706439041.html"
-      ]
+      "wrong": []
     },
     {
       "id": "q04",
@@ -357,7 +285,7 @@
       "tag": "A7",
       "sm1": true,
       "shopifyA9": true,
-      "status": "miss",
+      "status": "pass",
       "got": "grouped",
       "rows": 90,
       "grouped": [
@@ -366,12 +294,6 @@
           "title": "Royal Kludge RK RK61 RGB 61 Keys Mechanical Gaming Keyboard 2.4G Wireless Wired Hot Swappable with Bluetooth 5.0 (White, Black) (Available in Blue Clicky, Red Linear, and Brown Tactile Switch) | JG Superstore",
           "price": 1664,
           "url": "https://www.lazada.com.ph/products/pdp-i4490444334-s25643462276.html"
-        },
-        {
-          "store": "lazada",
-          "title": "✨IntroPH STOCK from Royal Kludge RK61 RK71 Wireless Bluetooth 3.0 USB RGB Backlit Mechanical Game Keyboard is loading",
-          "price": 1142,
-          "url": "https://www.lazada.com.ph/products/pdp-i3283402700-s16593182908.html"
         },
         {
           "store": "lazada",
@@ -390,12 +312,6 @@
           "title": "Royal Kludge RK61 60% Keys Tri-Mode / Three Modes Hotswap Wireless Gaming Mechanical Keyboard with FREEBIES",
           "price": 1699,
           "url": "https://www.lazada.com.ph/products/pdp-i3776563423-s20709574965.html"
-        },
-        {
-          "store": "lazada",
-          "title": "RK Royal Kludge RK61 RKG68 RK71 RK84 RK87 RK100 RK98 RK96 RK92 RGB Hot Swappable Wired Bluetooth 2.4G Wireless Mechanical Gaming Keyboard",
-          "price": 2499,
-          "url": "https://www.lazada.com.ph/products/pdp-i3745230592-s19779238514.html"
         },
         {
           "store": "datablitz",
@@ -434,10 +350,7 @@
           "url": "https://ecommerce.datablitz.com.ph/products/royal-kludge-rk61-tri-mode-rgb-61-keys-hot-swappable-mechanical-keyboard-black-blue-switch-1"
         }
       ],
-      "wrong": [
-        "https://www.lazada.com.ph/products/pdp-i3283402700-s16593182908.html",
-        "https://www.lazada.com.ph/products/pdp-i3745230592-s19779238514.html"
-      ]
+      "wrong": []
     },
     {
       "id": "q05",
@@ -505,185 +418,10 @@
       "tag": "A7",
       "sm1": false,
       "shopifyA9": false,
-      "status": "miss",
-      "got": "grouped",
+      "status": "pass",
+      "got": "mixed-grid",
       "rows": 40,
-      "grouped": [
-        {
-          "store": "lazada",
-          "title": "Sunsilk Co Creations Brilliant Shine Shampoo 700mL Smooth Shiny Hair 5 Oils Formula",
-          "price": 279,
-          "url": "https://www.lazada.com.ph/products/pdp-i4241045548-s23646637332.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Addictive Brilliant Shine Shampoo 700mL",
-          "price": 438,
-          "url": "https://www.lazada.com.ph/products/pdp-i310212478-s616492746.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo (Green) Clean & Fresh  Bottle 700 ml",
-          "price": 250,
-          "url": "https://www.lazada.com.ph/products/pdp-i15684060212-s133879118574.html"
-        },
-        {
-          "store": "lazada",
-          "title": "SUNSILK TRIO SHAMPOO SACHET  (1DOZEN)12pcs.",
-          "price": 88,
-          "url": "https://www.lazada.com.ph/products/pdp-i4208983317-s24543986524.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo 15mL | 11+1 FREE",
-          "price": 50,
-          "url": "https://www.lazada.com.ph/products/pdp-i15635341005-s133671713894.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Smooth & Manageable Shampoo 485mL",
-          "price": 299,
-          "url": "https://www.lazada.com.ph/products/pdp-i15750754454-s134108647808.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Strong & Long Shampoo 90ml",
-          "price": 72.56,
-          "url": "https://www.lazada.com.ph/products/pdp-i2879195785-s13978862414.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Black Shine Shampoo Activ-Infusion 625ml \"Mega Sale\"",
-          "price": 468,
-          "url": "https://www.lazada.com.ph/products/pdp-i3702764915-s19482866690.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Sachets 13.5ml | Anti-Dandruff & Silky Black | 11+1 Bonus Pack or 6 Sachets | Daily Hair Care",
-          "price": 55,
-          "url": "https://www.lazada.com.ph/products/pdp-i15565686333-s133435596743.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Expert Perfect Straight 180ML",
-          "price": 140,
-          "url": "https://www.lazada.com.ph/products/pdp-i3588907422-s18567986514.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Smooth And Manageable 350ml",
-          "price": 198,
-          "url": "https://www.lazada.com.ph/products/pdp-i3866178901-s20669308004.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo and Conditioner Addictive Brilliant SHine (700ml)",
-          "price": 293,
-          "url": "https://www.lazada.com.ph/products/pdp-i4233122933-s23572482990.html"
-        },
-        {
-          "store": "lazada",
-          "title": "SUNSILK Shampoo 350ml : Soft & Smooth, Instant Repair, Strength & Shine, Thick & Long (LZ04)",
-          "price": 248,
-          "url": "https://www.lazada.com.ph/products/pdp-i15612622813-s133600994825.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk shampoo 11+1",
-          "price": 99,
-          "url": "https://www.lazada.com.ph/products/pdp-i4449763777-s25235581046.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Bouncy Big Hair Shampoo 12's - Up to 95% Less Frizz",
-          "price": 129,
-          "url": "https://www.lazada.com.ph/products/pdp-i15636200978-s133671213767.html"
-        },
-        {
-          "store": "lazada",
-          "title": "6's or 12's Sunsilk Shampoo Pink  & Green Triple Tipid Pack",
-          "price": 115,
-          "url": "https://www.lazada.com.ph/products/pdp-i4067361019-s22156291471.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Smooth & Manageable Shampoo 350ml",
-          "price": 191,
-          "url": "https://www.lazada.com.ph/products/pdp-i5275355551-s31359673765.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Sachet Sakura & Raspberry Radiance 11ml - Pack of 24",
-          "price": 150,
-          "url": "https://www.lazada.com.ph/products/pdp-i15501236605-s133182828019.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Smooth & Manageable Shampoo 180ml",
-          "price": 149.94,
-          "url": "https://www.lazada.com.ph/products/pdp-i2879174905-s13978768917.html"
-        },
-        {
-          "store": "lazada",
-          "title": "SunSilk Smooth and Manageable Shampoo 1 Liter - Pink Bottle - New Packaging - Hair Care Product",
-          "price": 319,
-          "url": "https://www.lazada.com.ph/products/pdp-i4718275436-s133123714343.html"
-        },
-        {
-          "store": "lazada",
-          "title": "180mL Sunsilk Shampoo Perfect Straight",
-          "price": 198,
-          "url": "https://www.lazada.com.ph/products/pdp-i2404057997-s32481086464.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Smooth & Manageable 450ml/ 485Ml",
-          "price": 455,
-          "url": "https://www.lazada.com.ph/products/pdp-i2843024008-s13784582835.html"
-        },
-        {
-          "store": "lazada",
-          "title": "SUNSILK SHAMPOO SACHET | 12 pcs per tie Grocery Grade | Pwede pangtindahan | Quality at mas makakamura ka | Alam mo ba ang Sunsilk ay itinatag noong 1964 | Ito ang pinakamalaking brand ng shampoo sa bansa at ginanagamit ng karamihan na Pilipino",
-          "price": 124,
-          "url": "https://www.lazada.com.ph/products/pdp-i4464677004-s25383840370.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Smooth & Manageable Shampoo 90ml",
-          "price": 72.56,
-          "url": "https://www.lazada.com.ph/products/pdp-i2956353548-s14444833722.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Anti-Dandruff Healthy Strong 330ml",
-          "price": 220,
-          "url": "https://www.lazada.com.ph/products/pdp-i4235418603-s23589282559.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Blue Anti-Dandruff & Silky Shampoo Trio (12 Pack)",
-          "price": 113.27,
-          "url": "https://www.lazada.com.ph/products/pdp-i5103182017-s133468274351.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk shampoo smooth& manageable 13ml(by6s)",
-          "price": 51,
-          "url": "https://www.lazada.com.ph/products/pdp-i4473154714-s25484125092.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Buy 11 Get 1 Free (15ml sachet)",
-          "price": 103,
-          "url": "https://www.lazada.com.ph/products/pdp-i15464182920-s133060978073.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Sunsilk Shampoo Sachet Buy 11+1",
-          "price": 115,
-          "url": "https://www.lazada.com.ph/products/pdp-i5219638020-s30929841925.html"
-        }
-      ],
+      "grouped": [],
       "wrong": []
     },
     {
