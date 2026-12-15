@@ -13,6 +13,8 @@ const BLOCK_URL = '_____tmd_____/punish'
 const BLOCK_JSON = /"action"\s*:\s*"captcha"/
 const BLOCK_TEXT = /captcha|slide to verify/i
 const OFFICIAL_BADGE = 'lazMall'
+// "pdp-i123.html" opens the store's default size; "pdp-i123-s456.html" opens size 456, the one the search price is for.
+const skuUrl = (pathname: string, skuId: string | null) => (skuId && /-i\d+\.html$/.test(pathname) ? pathname.replace(/\.html$/, `-s${skuId}.html`) : pathname)
 const NO_BRAND = 'no brand'
 
 const SEARCH_GAP_MS = 4000
@@ -49,7 +51,7 @@ export function parseLazada(items: unknown, lastChecked: string): Listing[] {
       console.warn(`[lazada] dropped, link to ${hostname}: ${title}`)
       continue
     }
-    const url = ORIGIN + pathname
+    const url = ORIGIN + skuUrl(pathname, text(i.skuId))
     if (byUrl.has(url)) continue
     const brand = text(i.brandName)
     const rating = Number(i.ratingScore)

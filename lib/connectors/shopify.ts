@@ -51,6 +51,7 @@ export function parseSuggest(body: unknown, store: ShopifyStore, lastChecked: st
         url,
         imageUrl: text(p.image) ?? undefined,
         price,
+        ...(Number(p.price_max) > price && { priceFrom: true as const }),
         currency: 'PHP',
         inStock: p.available,
         official: true,

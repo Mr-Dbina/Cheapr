@@ -2,6 +2,7 @@ import { formatPeso } from '@/lib/format'
 import type { RankedListing } from '@/lib/rank'
 import { STORES } from '@/lib/stores'
 import { ListingTags } from './ListingTags'
+import { From } from './PriceComparisonCard'
 import { ProductIcon } from './ProductIcon'
 import { StoreBadge } from './StoreBadge'
 
@@ -21,7 +22,7 @@ export function MixedResultsGrid({ listings }: { listings: RankedListing[] }) {
               <ProductIcon kind={l.kind} className="size-10" />
             </div>
             <h2 className="text-sm leading-snug font-medium break-words">{l.title}</h2>
-            <p className="text-xl font-semibold tabular-nums">{formatPeso(l.price)}</p>
+            <p className="text-xl font-semibold tabular-nums">{l.priceFrom && <From />}{formatPeso(l.price)}</p>
             <StoreBadge store={l.store} />
             {l.seller !== STORES[l.store].name && <p className="text-sm break-words text-muted">{l.seller}</p>}
             <div className="flex flex-wrap gap-1 empty:hidden"><ListingTags listing={l} /></div>

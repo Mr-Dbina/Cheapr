@@ -21,7 +21,7 @@ export function PriceComparisonCard({ name, listings }: { name: string; listings
           <h2 className="min-w-0 leading-snug font-medium break-words">{name}</h2>
         </div>
         <p className="mt-6 text-sm text-muted">{best.cheapest ? 'Cheapest price' : 'Lowest listed price'}</p>
-        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">{formatPeso(best.price)}</p>
+        <p className="mt-1 text-5xl font-semibold tracking-tight tabular-nums">{best.priceFrom && <From />}{formatPeso(best.price)}</p>
         {saving > 0 && <p className="mt-2 text-sm font-medium text-ok">{formatPeso(saving)} less than the highest price here</p>}
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1">
           <StoreBadge store={best.store} />
@@ -43,7 +43,8 @@ export function PriceComparisonCard({ name, listings }: { name: string; listings
                   <div className="flex flex-wrap gap-1 empty:hidden"><ListingTags listing={l} /></div>
                 </div>
                 <div className="text-right tabular-nums">
-                  <p className="text-lg font-semibold">{formatPeso(l.price)}</p>
+                  <p className="text-lg font-semibold">{l.priceFrom && <From />}{formatPeso(l.price)}</p>
+                  {l.variant && <p className="text-sm break-words text-muted">{l.variant}</p>}
                   {l.comparable && l.price > best.price && <p className="text-sm text-muted">{formatPeso(l.price - best.price)} more</p>}
                 </div>
                 <StoreLink listing={l} className="border border-line hover:border-accent" />
@@ -54,6 +55,11 @@ export function PriceComparisonCard({ name, listings }: { name: string; listings
       )}
     </div>
   )
+}
+
+/** Other sizes or variants cost more. */
+export function From() {
+  return <span className="mr-1 align-baseline text-sm font-normal text-muted">from</span>
 }
 
 /** Shown only when it adds something: a store selling its own stock would repeat its name. */

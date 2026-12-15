@@ -114,14 +114,14 @@ const lazadaItem = (over: Record<string, unknown> = {}) => ({
   name: 'Hanabishi Rice Cooker HHRCFS Rice Cooker with Food Steamer in 7 Sizes', price: '975', priceShow: '₱975.00',
   brandName: 'Hanabishi', itemUrl: '//www.lazada.com.ph/products/pdp-i1310856161.html?search=1',
   image: 'https://ph-live-01.slatic.net/p/ba8f8f81e3bb2d21dee36a77840e2d33.jpg', ratingScore: '4.844971339239187',
-  itemSoldCntShow: '10.0K sold', inStock: true, sellerName: 'Hanabishi',
+  itemSoldCntShow: '10.0K sold', inStock: true, sellerName: 'Hanabishi', skuId: '4779308694',
   icons: [{ type: 'img', bizType: 'FreeshippingAndSuperSaver' }, { type: 'img', bizType: 'lazMall' }], ...over,
 })
 
 test('a Lazada item becomes a listing', () => {
   assert.deepEqual(parseLazada([lazadaItem()], CHECKED), [{
     storeId: 'lazada', title: 'Hanabishi Rice Cooker HHRCFS Rice Cooker with Food Steamer in 7 Sizes', brand: 'Hanabishi', model: null,
-    variantTitle: null, url: 'https://www.lazada.com.ph/products/pdp-i1310856161.html',
+    variantTitle: null, url: 'https://www.lazada.com.ph/products/pdp-i1310856161-s4779308694.html',
     imageUrl: 'https://ph-live-01.slatic.net/p/ba8f8f81e3bb2d21dee36a77840e2d33.jpg', price: 975, currency: 'PHP', inStock: true,
     official: true, rating: 4.844971339239187, soldCount: 10000, lastChecked: CHECKED,
   }])
@@ -139,6 +139,19 @@ test('Lazada: no LazMall mark is unverified, "No Brand" is no brand, bad prices 
   assert.deepEqual([rows[0].brand, rows[0].official, rows[0].rating, rows[0].soldCount], [null, false, undefined, undefined])
   assert.deepEqual(parseLazada([], CHECKED), [])
   for (const body of [null, {}, 'x', ['x']]) assert.throws(() => parseLazada(body, CHECKED), /unexpected response/)
+})
+
+test('Lazada links open the size the search price is for, and fall back to the plain link', () => {
+  const url = (over: Record<string, unknown>) => parseLazada([lazadaItem(over)], CHECKED)[0].url
+  assert.equal(url({ skuId: undefined }), 'https://www.lazada.com.ph/products/pdp-i1310856161.html')
+  assert.equal(url({ itemUrl: '//www.lazada.com.ph/products/some-name.html' }), 'https://www.lazada.com.ph/products/some-name.html')
+})
+
+test('a Shopify price range is a "from" price', () => {
+  const [ranged, single] = parseSuggest(suggest(product({ price_max: '2000.00' }), product({ url: '/products/other' })), store, CHECKED)
+  assert.deepEqual([ranged.listing.priceFrom, single.listing.priceFrom], [true, undefined])
+  const r = toResult('logitech', { listings: [ranged.listing], errors: [] })
+  assert.equal(r.mode === 'mixed' && r.listings[0].priceFrom, true)
 })
 
 test('sold counts are read, not guessed', () => {

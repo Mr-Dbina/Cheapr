@@ -9,6 +9,10 @@ export interface Listing {
   seller: string
   /** Item price in PHP. Shipping is not included: the stores' search data does not show it. */
   price: number
+  /** Other sizes or variants cost more: show "from". */
+  priceFrom?: boolean
+  /** Name of the size or variant the price is for, when the store gives it. */
+  variant?: string
   /** Sold by the retailer itself, or carrying Lazada's LazMall mark. */
   official: boolean
   /** Missing means not known to be sold out. */

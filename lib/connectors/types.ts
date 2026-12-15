@@ -11,6 +11,8 @@ export interface Listing {
   url: string
   imageUrl?: string
   price: number
+  /** Other variants cost more: `price` is the lowest. */
+  priceFrom?: true
   currency: 'PHP'
   inStock: boolean
   official: boolean

@@ -47,6 +47,8 @@ function toListing(l: StoreListing): Listing {
     title: l.variantTitle ? `${l.title} (${l.variantTitle})` : l.title,
     seller: STORES[l.storeId].name,
     price: l.price,
+    ...(l.priceFrom && { priceFrom: true }),
+    ...(l.variantTitle && { variant: l.variantTitle }),
     official: l.official,
     inStock: l.inStock,
     url: l.url,
