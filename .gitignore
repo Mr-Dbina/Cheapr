@@ -5,3 +5,8 @@ spike/out/
 .next/
 next-env.d.ts
 *.tsbuildinfo
+# Local env overrides and Playwright output; browsers live in %LOCALAPPDATA%\ms-playwright, outside the repo.
+.env*.local
+/test-results/
+/playwright-report/
+/playwright/.cache/
