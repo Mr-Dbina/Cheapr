@@ -1,6 +1,6 @@
 import { searchAll } from './connectors/index.ts'
 import type { Listing as StoreListing, SearchAllResult } from './connectors/types'
-import { STORES } from './stores.ts'
+import { SHIPPED_STORE_IDS, STORES } from './stores.ts'
 import type { Listing, ProductKind, SearchResult } from './types'
 
 const KINDS: [RegExp, ProductKind][] = [
@@ -203,7 +203,13 @@ export function toResult(query: string, { listings, errors }: SearchAllResult): 
   return { mode: 'mixed', query, failed, blocked, localOnly, reasons, listings: relevant.map(toListing) }
 }
 
-/** Real prices from Lazada and the Shopify stores. */
+/** Live results keep shipped stores only (FR-6). Saved fixtures are scored as saved, without this gate. */
+export const shippedOnly = ({ listings, errors }: SearchAllResult): SearchAllResult => ({
+  listings: listings.filter(l => SHIPPED_STORE_IDS.includes(l.storeId)),
+  errors: errors.filter(e => SHIPPED_STORE_IDS.includes(e.storeId)),
+})
+
+/** Real prices from Lazada and the shipped Shopify stores. */
 export async function search(q: string): Promise<SearchResult> {
-  return toResult(q.trim().replace(/\s+/g, ' '), await searchAll(q))
+  return toResult(q.trim().replace(/\s+/g, ' '), shippedOnly(await searchAll(q)))
 }

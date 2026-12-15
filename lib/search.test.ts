@@ -70,8 +70,26 @@ test('A2 (FR-15): some stores failing, or a valid empty answer, is not "every st
   const some = toResult('logitech g304', { listings: [item({ price: 1695 })], errors: [{ storeId: 'pcworx', reason: 'timeout' }] })
   assert.equal(everyStoreFailed(some), false)
   assert.equal(everyStoreFailed(toResult('nothing here', { listings: [], errors: [] })), false)
-  const fiveOfSix = toResult('x', { listings: [], errors: (['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker'] as const).map(storeId => ({ storeId, reason: 'timeout' })) })
-  assert.equal(everyStoreFailed(fiveOfSix), false)
+  // One shipped store (Digital Walker) answered, so not every store failed.
+  const oneAnswered = toResult('x', { listings: [], errors: (['lazada', 'datablitz', 'pcworx', 'dynaquest', 'beyondthebox'] as const).map(storeId => ({ storeId, reason: 'timeout' })) })
+  assert.equal(everyStoreFailed(oneAnswered), false)
+})
+
+test('FR-6 gate: an unshipped store (Beyond the Box, A9) is left out of live results, rows and errors', async () => {
+  const { shippedOnly } = await import('./search.ts')
+  const r = shippedOnly({
+    listings: [item({ price: 1695 }), item({ storeId: 'beyondthebox', price: 1500 }), item({ storeId: 'lazada', price: 1590 })],
+    errors: [{ storeId: 'beyondthebox', reason: 'timeout' }, { storeId: 'pcworx', reason: 'timeout' }],
+  })
+  assert.deepEqual(r.listings.map(l => l.storeId), ['datablitz', 'lazada'])
+  assert.deepEqual(r.errors.map(e => e.storeId), ['pcworx'])
+})
+
+test('FR-6 gate: every shipped store failing is "every store failed", with the unshipped store hidden', async () => {
+  const { everyStoreFailed } = await import('./failures.ts')
+  const { shippedOnly } = await import('./search.ts')
+  const errors = (['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker', 'beyondthebox'] as const).map(storeId => ({ storeId, reason: 'timeout' }))
+  assert.equal(everyStoreFailed(toResult('x', shippedOnly({ listings: [], errors }))), true)
 })
 
 // A4 (FR-11): group median ₱1,000; an unofficial price under 50% of the median of the other listings is flagged.

@@ -10,3 +10,5 @@ export const STORES: Record<StoreId, { name: string; color: string; searchUrl: s
 }
 
 export const STORE_IDS = Object.keys(STORES) as StoreId[]
+// FR-6: a Shopify store shows in live results only after its 10-price check passed (A9). Beyond the Box is not shipped (P-23).
+export const SHIPPED_STORE_IDS = STORE_IDS.filter(id => id !== 'beyondthebox')
