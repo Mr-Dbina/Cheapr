@@ -13,13 +13,19 @@ export interface Listing {
   price: number
   currency: 'PHP'
   inStock: boolean
-  official: true
+  official: boolean
+  /** 0 to 5, when the store shows one. */
+  rating?: number
+  soldCount?: number
   /** ISO time the store was asked, not the time the result was shown. */
   lastChecked: string
 }
 
 export interface Connector {
   storeId: StoreId
+  /** Overrides searchAll's default timeout and cache time. */
+  timeoutMs?: number
+  cacheTtlMs?: number
   /** Rejects when the store cannot be read. No matches is an empty list, not an error. */
   search(query: string, signal: AbortSignal): Promise<Listing[]>
 }
@@ -27,6 +33,8 @@ export interface Connector {
 export interface StoreError {
   storeId: StoreId
   reason: string
+  /** The store showed a CAPTCHA or block page. */
+  blocked?: true
 }
 
 export interface SearchAllResult {

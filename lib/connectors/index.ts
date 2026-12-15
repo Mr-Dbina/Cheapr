@@ -1,4 +1,5 @@
 import { MAX_QUERY_LENGTH } from '../query.ts'
+import { lazadaConnector } from './lazada.ts'
 import { shopifyConnector } from './shopify.ts'
 import { SHOPIFY_STORES } from './stores.ts'
 import type { Connector, Listing, SearchAllResult, StoreError } from './types'
@@ -17,14 +18,14 @@ export function createSearchAll(connectors: Connector[], timeoutMs = STORE_TIMEO
     const hit = cache.get(key)
     if (hit && hit.expires > Date.now()) return hit.listings
 
-    const signal = AbortSignal.timeout(timeoutMs)
+    const signal = AbortSignal.timeout(connector.timeoutMs ?? timeoutMs)
     const timedOut = new Promise<never>((_, reject) => {
       signal.addEventListener('abort', () => reject(signal.reason), { once: true })
     })
     const listings = await Promise.race([connector.search(query, signal), timedOut])
     cache.delete(key)
     if (cache.size >= CACHE_MAX) cache.delete(cache.keys().next().value!)
-    cache.set(key, { expires: Date.now() + CACHE_TTL_MS, listings })
+    cache.set(key, { expires: Date.now() + (connector.cacheTtlMs ?? CACHE_TTL_MS), listings })
     return listings
   }
 
@@ -40,10 +41,10 @@ export function createSearchAll(connectors: Connector[], timeoutMs = STORE_TIMEO
       const e: unknown = r.reason
       const reason = e instanceof Error ? (e.name === 'TimeoutError' ? 'timeout' : e.message) : String(e)
       console.warn(`[${connectors[i].storeId}] search failed: ${reason}`)
-      errors.push({ storeId: connectors[i].storeId, reason })
+      errors.push({ storeId: connectors[i].storeId, reason, ...(e instanceof Error && e.name === 'BlockedError' && { blocked: true as const }) })
     })
     return { listings, errors }
   }
 }
 
-export const searchAll = createSearchAll(SHOPIFY_STORES.map(s => shopifyConnector(s)))
+export const searchAll = createSearchAll([lazadaConnector, ...SHOPIFY_STORES.map(s => shopifyConnector(s))])

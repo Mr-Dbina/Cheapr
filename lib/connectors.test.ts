@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { afterEach, mock, test } from 'node:test'
 import { createSearchAll } from './connectors/index.ts'
+import { parseLazada, parseSold } from './connectors/lazada.ts'
 import { lowestVariant, parseSuggest, shopifyConnector } from './connectors/shopify.ts'
 import type { Connector, Listing as StoreListing } from './connectors/types.ts'
 import { rankListings } from './rank.ts'
@@ -107,6 +108,42 @@ test('answers are cached, failures are not, and bad queries send nothing', async
   await searchAll('G304')
   await searchAll(' g304 ')
   assert.deepEqual([good, bad], [1, 2])
+})
+
+// Trimmed from a real search, spike/out/lazada/rice-cooker-hanabishi.json.
+const lazadaItem = (over: Record<string, unknown> = {}) => ({
+  name: 'Hanabishi Rice Cooker HHRCFS Rice Cooker with Food Steamer in 7 Sizes', price: '975', priceShow: '₱975.00',
+  brandName: 'Hanabishi', itemUrl: '//www.lazada.com.ph/products/pdp-i1310856161.html?search=1',
+  image: 'https://ph-live-01.slatic.net/p/ba8f8f81e3bb2d21dee36a77840e2d33.jpg', ratingScore: '4.844971339239187',
+  itemSoldCntShow: '10.0K sold', inStock: true, sellerName: 'Hanabishi',
+  icons: [{ type: 'img', bizType: 'FreeshippingAndSuperSaver' }, { type: 'img', bizType: 'lazMall' }], ...over,
+})
+
+test('a Lazada item becomes a listing', () => {
+  assert.deepEqual(parseLazada([lazadaItem()], CHECKED), [{
+    storeId: 'lazada', title: 'Hanabishi Rice Cooker HHRCFS Rice Cooker with Food Steamer in 7 Sizes', brand: 'Hanabishi', model: null,
+    variantTitle: null, url: 'https://www.lazada.com.ph/products/pdp-i1310856161.html',
+    imageUrl: 'https://ph-live-01.slatic.net/p/ba8f8f81e3bb2d21dee36a77840e2d33.jpg', price: 975, currency: 'PHP', inStock: true,
+    official: true, rating: 4.844971339239187, soldCount: 10000, lastChecked: CHECKED,
+  }])
+})
+
+test('Lazada: no LazMall mark is unverified, "No Brand" is no brand, bad prices and links are dropped, never guessed', () => {
+  const rows = parseLazada([
+    lazadaItem({ brandName: 'No Brand', icons: [], ratingScore: '0', itemSoldCntShow: undefined, itemUrl: '//www.lazada.com.ph/products/a.html' }),
+    lazadaItem({ price: '', itemUrl: '//www.lazada.com.ph/products/b.html' }),
+    lazadaItem({ price: 'abc', itemUrl: '//www.lazada.com.ph/products/c.html' }),
+    lazadaItem({ itemUrl: 'https://evil.example/products/d.html' }),
+    lazadaItem({ itemUrl: '//www.lazada.com.ph/products/a.html?again=1' }),
+  ], CHECKED)
+  assert.equal(rows.length, 1)
+  assert.deepEqual([rows[0].brand, rows[0].official, rows[0].rating, rows[0].soldCount], [null, false, undefined, undefined])
+  assert.deepEqual(parseLazada([], CHECKED), [])
+  for (const body of [null, {}, 'x', ['x']]) assert.throws(() => parseLazada(body, CHECKED), /unexpected response/)
+})
+
+test('sold counts are read, not guessed', () => {
+  assert.deepEqual(['10.0K sold', '1.2M sold', '523 sold', '1,234 sold', 'sold', undefined].map(parseSold), [10000, 1200000, 523, 1234, undefined, undefined])
 })
 
 test('only the searched product is matched', () => {

@@ -5,6 +5,9 @@ import { SearchResults } from '@/components/SearchResults'
 import { MAX_QUERY_LENGTH } from '@/lib/query'
 import { search } from '@/lib/search'
 
+// Lazada is read with Playwright, which needs Node.
+export const runtime = 'nodejs'
+
 type Props = { searchParams: Promise<{ q?: string | string[] }> }
 
 async function readQuery(searchParams: Props['searchParams']) {
