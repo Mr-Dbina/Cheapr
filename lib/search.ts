@@ -67,6 +67,9 @@ function namesOtherModel(title: string[], codes: { family: string; num: string }
   }))
 }
 
+/** "Vitality Edition" or "Youth Edition" names an edition the search did not ask for: another product, or unsure (FR-9). */
+const namesOtherEdition = (title: string[], words: string[]) => title.some((w, j) => w === 'edition' && j > 0 && !words.includes(title[j - 1]))
+
 const capacity = (l: StoreListing) => normalize(l.title).match(/\b\d+(\.\d+)?\s?(gb|tb|mah)\b/)?.[0].replace(/\s/g, '') ?? ''
 
 /** Listings that are surely the searched product. Empty when unsure: no match is better than a wrong "cheapest". */
@@ -81,7 +84,7 @@ export function sameProduct(query: string, listings: StoreListing[]): StoreListi
   const matches = listings.filter(l => {
     const ordered = wordsOf(fullTitle(l))
     const title = new Set(ordered)
-    return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes)
+    return words.every(w => title.has(w)) && ![...title].some(w => OTHER_PRODUCT.has(w) && !words.includes(w)) && !namesOtherModel(ordered, codes) && !namesOtherEdition(ordered, words)
   })
   return new Set(matches.map(capacity)).size > 1 ? [] : matches
 }

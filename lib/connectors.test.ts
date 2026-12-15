@@ -340,6 +340,15 @@ test('A8 (q03, q04): a title naming a second model of the same family is not gro
   ), ['Acme Zoom 4 Speaker Blue', 'Acme Zoom 4 Speaker 5W 4 Colors'])
 })
 
+test('A8 (q02): a title naming an edition the search does not name is not grouped', () => {
+  const titles = (q: string, ...ts: string[]) => sameProduct(q, acme(...ts)).map(l => l.title)
+  assert.deepEqual(titles('acme pods 6',
+    'Acme Pods 6 Wireless Earbuds', 'Acme Pods 6 Vitality Edition Earbuds', 'Acme Pods 6 Earbuds Youth Edition', 'Acme Pods 6 Limited Edition Blue',
+  ), ['Acme Pods 6 Wireless Earbuds'])
+  // An edition the search names is the product searched.
+  assert.deepEqual(titles('acme pods 6 youth edition', 'Acme Pods 6 Youth Edition Earbuds', 'Acme Pods 6 Earbuds'), ['Acme Pods 6 Youth Edition Earbuds'])
+})
+
 test('A8: size variants of one model still group', () => {
   assert.deepEqual(sameProduct('acme ac18 rice cooker', acme('Acme AC18 Rice Cooker 1.4L', 'Acme AC18 Rice Cooker 10L', 'Acme AC18 Rice Cooker 1.8 Liters'))
     .map(l => l.price), [100, 101, 102])
