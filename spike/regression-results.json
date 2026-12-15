@@ -254,26 +254,10 @@
       "sm1": false,
       "shopifyA9": false,
       "status": "miss",
-      "got": "grouped",
+      "got": "mixed-grid",
       "rows": 90,
-      "grouped": [
-        {
-          "store": "lazada",
-          "title": "ANKER 622 MAGNETIC BATTERY (MAGGO) 5000 mAh POWERBANK (A1614)",
-          "price": 2990,
-          "url": "https://www.lazada.com.ph/products/pdp-i5266843757-s31275421079.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Anker MagGo 622 5000mAh Magnetic Wireless Charging PowerBank  A1611H11",
-          "price": 5345.13,
-          "url": "https://www.lazada.com.ph/products/pdp-i5151314279-s30483213581.html"
-        }
-      ],
-      "wrong": [
-        "https://www.lazada.com.ph/products/pdp-i5266843757-s31275421079.html",
-        "https://www.lazada.com.ph/products/pdp-i5151314279-s30483213581.html"
-      ]
+      "grouped": [],
+      "wrong": []
     },
     {
       "id": "h05",

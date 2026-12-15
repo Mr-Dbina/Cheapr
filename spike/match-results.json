@@ -368,26 +368,10 @@
       "sm1": true,
       "shopifyA9": false,
       "status": "miss",
-      "got": "grouped",
+      "got": "mixed-grid",
       "rows": 40,
-      "grouped": [
-        {
-          "store": "lazada",
-          "title": "Hanabishi Rice Cooker HHRCFS Rice Cooker with Food Steamer in 7 Sizes",
-          "price": 975,
-          "url": "https://www.lazada.com.ph/products/pdp-i1310856161-s4779308694.html"
-        },
-        {
-          "store": "lazada",
-          "title": "Hanabishi Rice Cooker 10L 50 Cups w/ Food Steamer Flower Design HHRCFS Original w/ 1 Year Warranty HHRC 100FS",
-          "price": 6098,
-          "url": "https://www.lazada.com.ph/products/pdp-i1056216560-s26463226298.html"
-        }
-      ],
-      "wrong": [
-        "https://www.lazada.com.ph/products/pdp-i1310856161-s4779308694.html",
-        "https://www.lazada.com.ph/products/pdp-i1056216560-s26463226298.html"
-      ]
+      "grouped": [],
+      "wrong": []
     },
     {
       "id": "q07",
