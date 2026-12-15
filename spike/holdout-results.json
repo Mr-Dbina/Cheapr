@@ -1,18 +1,26 @@
 {
   "run": {
     "log": [
-      "h03 philips hd9252 air fryer | lazada ok 40 | datablitz empty | pcworx ok 3 | dynaquest empty | digitalwalker empty | beyondthebox empty | total 43 | 8.3 s"
+      "h03 philips hd9252 air fryer | lazada ok 40 | datablitz empty | pcworx ok 3 | dynaquest empty | digitalwalker empty | beyondthebox empty | total 43 | 8.3 s",
+      "h04 samsung ep-ta800 charger | lazada ok 40 | datablitz ok 10 | pcworx ok 8 | dynaquest ok 6 | digitalwalker ok 10 | beyondthebox ok 7 | total 81 | 8.1 s",
+      "h05 8bitdo ultimate 2c controller | lazada ok 40 | datablitz ok 10 | pcworx ok 7 | dynaquest ok 10 | digitalwalker ok 1 | beyondthebox empty | total 68 | 8.0 s",
+      "h06 huawei band 9 | lazada ok 40 | datablitz ok 2 | pcworx empty | dynaquest empty | digitalwalker ok 10 | beyondthebox ok 10 | total 62 | 10.7 s"
     ],
     "ranAt": "2026-12-15T14:09:12.135Z",
     "stopped": null,
-    "notRun": {}
+    "notRun": {},
+    "reruns": [
+      "h04 rerun 2026-12-15T14:23:11.048Z",
+      "h05 rerun 2026-12-15T14:23:19.138Z",
+      "h06 rerun 2026-12-15T14:23:27.167Z"
+    ]
   },
   "holdout": {
     "formula": "hold-out = passes / judged, over the hold-out queries only; invalid queries are excluded; not part of SM-1",
-    "pass": 0,
-    "judged": 0,
+    "pass": 2,
+    "judged": 3,
     "excluded": 1,
-    "percent": null
+    "percent": 66.7
   },
   "verdicts": [
     {
@@ -23,6 +31,81 @@
       "sm1": false,
       "shopifyA9": false,
       "status": "invalid hold-out: no store listed the product"
+    },
+    {
+      "id": "h04",
+      "query": "samsung ep-ta800 charger",
+      "expect": "grouped-one-product",
+      "tag": "hold-out",
+      "sm1": false,
+      "shopifyA9": false,
+      "status": "pass",
+      "got": "grouped",
+      "rows": 81,
+      "grouped": [
+        {
+          "store": "lazada",
+          "title": "Samsung Charger Type C 25W Adapter Original EP-TA800 (with 3A Cable, USB C to USB C)",
+          "price": 853,
+          "url": "https://www.lazada.com.ph/products/pdp-i756408595-s2262880345.html"
+        }
+      ],
+      "wrong": []
+    },
+    {
+      "id": "h05",
+      "query": "8bitdo ultimate 2c controller",
+      "expect": "grouped-one-product",
+      "tag": "hold-out",
+      "sm1": false,
+      "shopifyA9": false,
+      "status": "miss",
+      "got": "grouped",
+      "rows": 68,
+      "grouped": [
+        {
+          "store": "lazada",
+          "title": "8BitDo Ultimate 2C Bluetooth Controller",
+          "price": 945,
+          "url": "https://www.lazada.com.ph/products/pdp-i5353601330-s31963144842.html"
+        },
+        {
+          "store": "lazada",
+          "title": "8BITDO Ultimate 2C Wired Controller",
+          "price": 1050,
+          "url": "https://www.lazada.com.ph/products/pdp-i4919146789-s28664905107.html"
+        }
+      ],
+      "wrong": [
+        "https://www.lazada.com.ph/products/pdp-i5353601330-s31963144842.html",
+        "https://www.lazada.com.ph/products/pdp-i4919146789-s28664905107.html"
+      ]
+    },
+    {
+      "id": "h06",
+      "query": "huawei band 9",
+      "expect": "grouped-one-product",
+      "tag": "hold-out",
+      "sm1": false,
+      "shopifyA9": false,
+      "status": "pass",
+      "got": "grouped",
+      "rows": 62,
+      "grouped": [
+        {
+          "store": "lazada",
+          "title": "HUAWEI Band 9 Smartwatch      Comfortable All-Day Wearing      Up to Two-Week Battery LifeFast shipping",
+          "price": 2603.7,
+          "url": "https://www.lazada.com.ph/products/pdp-i15658795515-s133771999725.html"
+        },
+        {
+          "store": "lazada",
+          "title": "HUAWEI Band 9 Smartwatch |     Comfortable All-Day Wearing |     Up to Two-Week Battery LifeFast shipping",
+          "price": 2873.31,
+          "url": "https://www.lazada.com.ph/products/pdp-i15750412513-s134106725156.html"
+        }
+      ],
+      "wrong": []
     }
   ]
 }
