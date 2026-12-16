@@ -201,3 +201,54 @@ no public Shopify JSON.
 
 N0b added these as class X rows in the N0b table, plus DataBlitz, DynaQuest PC
 and Beyond the Box (already tested in A9).
+
+## N0c: /search/suggest.json check
+
+Run date: 2026-12-16. One GET per class A domain, sequential, 2 s apart, 15 s timeout, at most 3 redirects, no retries. User-Agent: `CheaprProbe/1.0 (personal price comparison tool; single request per store)`.
+
+Endpoint (copied from `lib/connectors/shopify.ts`, term is the only variable): `GET https://<domain>/search/suggest.json?q=<term>&resources[type]=product&resources[limit]=10`
+
+Classes: S1 = 200, JSON, at least one product, first result has title and price. S2 = 200, JSON, zero results. S3 = any other response. C = 401/403/429/503 or challenge page. D = DNS, TLS or timeout. No response bodies, product names or prices are stored.
+
+| Store | Domain | Term | HTTP | Results | First has title and price | Class |
+|---|---|---|---|---|---|---|
+| Happy Skin | happyskincosmetics.com | lipstick | 200 | 10 | yes | S1 |
+| GRWM Cosmetics | grwmcosmetics.com.ph | lipstick | 200 | 10 | yes | S1 |
+| The Body Shop PH | thebodyshop.com.ph | lipstick | 200 | 4 | yes | S1 |
+| Toby's Sports | tobys.com | shoes | 200 | 10 | yes | S1 |
+| World Balance | worldbalance.com.ph | sandals | 200 | 10 | yes | S1 |
+| Res Toe Run | restoerun.com | shoes | 200 | 10 | yes | S1 |
+| RUNNR | runnr.com.ph | shoes | 200 | 10 | yes | S1 |
+| Urban Athletics | urbanathletics.com.ph | shoes | 200 | 10 | yes | S1 |
+| Baby Company | babycompany.ph | diaper | 200 | 10 | yes | S1 |
+| Baby Company (alt) | babycompany.com.ph | diaper | 200 | 10 | yes | S1 |
+| Pet Express | petexpress.com.ph | dog food | 200 | 10 | yes | S1 |
+| Octagon Computer Superstore | octagon.com.ph | keyboard | 200 | 10 | yes | S1 |
+| Penshoppe | penshoppe.com | shirt | 200 | 10 | yes | S1 |
+| BENCH | shop.bench.com.ph | shirt | 200 | 10 | yes | S1 |
+| Oxygen | oxgnfashion.com | shirt | 200 | 10 | yes | S1 |
+| Plains & Prints | plainsandprints.com | shirt | 200 | 10 | yes | S1 |
+| Regatta | regattalifestyle.com | shirt | 200 | 10 | yes | S1 |
+| Bayo | styleshops.com.ph | shirt | 200 | 10 | yes | S1 |
+| Kultura | kulturafilipino.com | shirt | 200 | 10 | yes | S1 |
+| Rustan's | rustans.com | pillow | 200 | 10 | yes | S1 |
+| SM Home | smhome.ph | pillow | 200 | 10 | yes | S1 |
+| Our Home | ourhome.ph | pillow | 200 | 10 | yes | S1 |
+| Mandaue Foam | mandauefoam.ph | pillow | 200 | 10 | yes | S1 |
+| Robinsons Appliances | robinsonsappliances.com.ph | fan | 200 | 10 | yes | S1 |
+| Sports Central | sportscentral.ph | shoes | 200 | 10 | yes | S1 |
+| Olympic Village | olympicvillageunited.com | shoes | 200 | 10 | yes | S1 |
+| Chris Sports | chrissports.com | shoes | 200 | 10 | yes | S1 |
+| Mizuno Philippines | phl.mizuno.com | shoes | 200 | 10 | yes | S1 |
+| PC Express | pcx.com.ph | keyboard | 200 | 10 | yes | S1 |
+| VillMan Computers | shop.villman.com | keyboard | 200 | 10 | yes | S1 |
+| Power Mac Center | powermaccenter.com | keyboard | 200 | 10 | yes | S1 |
+| Kimstore | kimstore.com | keyboard | 200 | 10 | yes | S1 |
+| CLN | cln.com.ph | sandals | 200 | 10 | yes | S1 |
+| Payless Philippines | payless.ph | sandals | 200 | 10 | yes | S1 |
+| Crocs Philippines | crocs.com.ph | sandals | 200 | 10 | yes | S1 |
+| Toy Kingdom | toykingdom.ph | puzzle | 200 | 10 | yes | S1 |
+| Southstar Drug | southstardrug.com.ph | vitamin | 200 | 10 | yes | S1 |
+| Healthy Options | shop.healthyoptions.com.ph | vitamin | 200 | 10 | yes | S1 |
+
+Counts: S1 38, S2 0, S3 0, C 0, D 0; total 38. No request redirected.
