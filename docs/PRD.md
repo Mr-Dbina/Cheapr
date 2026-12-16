@@ -88,7 +88,7 @@ Not in v1. The full "Later" list is in section 12.3.
 - **FR-3.** Lazada items marked LazSelects (app-only) are not shown. [Decision] Status: Built.
 - **FR-4.** A Lazada result link opens the product with the variant whose price was shown (check: rice cooker shows ₱975 and opens the 1.4L variant). [Tracker] Status: Built.
 - **FR-5.** Model codes without digits are recognised as model codes (check: "HHRCFS"). [Tracker] Status: Built.
-- **FR-6.** One search also returns results from the 5 Shopify stores: Datablitz, PCWorx, DynaQuest, Digital Walker, Beyond the Box. No other store is added. Each store counts as shipped only after its 10-price check (SM-3) passes; a store that fails is marked "not shipped" and does not delay Release A. [Decision] Status: Built (local), price check not done.
+- **FR-6.** One search also returns results from the 5 Shopify stores: Datablitz, PCWorx, DynaQuest, Digital Walker, Beyond the Box. No other store is added. Each store counts as shipped only after its 10-price check (SM-3) passes; a store that fails is marked "not shipped" and does not delay Release A. [Decision] Status: Built (local). Price check done 2026-12-15 (A9): 4 of 5 stores shipped (Datablitz, PCWorx, DynaQuest, Digital Walker); Beyond the Box not shipped (P-23).
 
 ### Results and ranking (Release A)
 
@@ -96,13 +96,13 @@ Not in v1. The full "Later" list is in section 12.3.
 - **FR-8.** When the query names no brand, results show as a mixed grid. [Spec] Status: Built.
 - **FR-9.** Two listings are grouped only when the brand matches and, when both have one, the style or model code matches. When unsure, they are not grouped. [Spec] Status: Partly built.
 - **FR-10.** "Official stores only" is on by default. A Lazada listing is official only if Lazada marks it LazMall. A Shopify store listing is official because it is sold on the store's own website. [Decision] This differs from the spec's wording ("official only if the platform marks it so"): the Shopify stores are not a marketplace, so there is no platform mark; the store's own website is treated as the mark. Status: Built.
-- **FR-11.** A listing from a non-official store whose price is under 50% of the median price of the other listings in the same group gets a visible warning and is never labelled "Cheapest". [Spec] [Decision] Status: Partly built: the app flags prices under 60% of the median **official** price; the approved rule is not applied yet.
+- **FR-11.** A listing from a non-official store whose price is under 50% of the median price of the other listings in the same group gets a visible warning and is never labelled "Cheapest". [Spec] [Decision] Status: Built (A4, 2026-12-15; grouped card only, P-10). Before A4: partly built, the app flagged prices under 60% of the median **official** price.
 - **FR-12.** Every price is labelled "shipping not included". No page says "shipping included". [Spec] Status: Built on the results header and home page; check every price view during build.
 - **FR-13.** The Groq model checks only pairs the rules mark unclear, and is added only if the rules score under 90% on the 20-query check (SM-1). [Spec] Status: Not built, may not be needed.
 
 ### Failures and limits (Release A)
 
-- **FR-14.** When a store shows a login page or a CAPTCHA, its search stops at once with no retry and no bypass, and the page names that store in a clear message. Results from other stores still show. [Decision] [Spec] Status: Built for Lazada.
+- **FR-14.** When a store shows a login page or a CAPTCHA, its search stops at once with no retry and no bypass, and the page names that store in a clear message. Results from other stores still show. [Decision] [Spec] Status: Built for Lazada and the Shopify stores (A1, 2026-12-15).
 - **FR-15.** When one store fails for any other reason, results from the other stores still show, and the page says which store is missing. [Spec] Status: Partly built.
 - **FR-16.** When Lazada cannot run (deployed copy, no local server or worker), the page says "Lazada prices are only available when the local server is running" and does not say "blocked". [Tracker] Status: Built. In Release B the deployed site sends new searches to the worker, so this message is replaced there by the worker-off message of FR-19.
 - **FR-17.** Loading, no-results and error states each show a message; none shows a blank page. [Tracker] Status: Partly built.
@@ -111,12 +111,12 @@ Not in v1. The full "Later" list is in section 12.3.
 
 "Saved result" means the stored result of one search (the 6-hour cache). It is not a personal list of saved searches, which is Later.
 
-- **FR-18.** A saved result for the same query under 6 hours old is shown at once, without new store requests. [Spec] [Decision] Status: Not built.
-- **FR-19.** When the worker is off, the newest saved result for the query is shown with its age, and the page says new prices need the worker. When there is no saved result, the page says so. [Spec] Status: Not built.
-- **FR-20.** Visitors sign in with Google. Only accounts whose email is on the invite list can start a new search. The user adds people to the list by email; strangers cannot sign up. A signed-out visitor and a signed-in non-invited account both fail to start one, including by calling the server or the database directly: the server and the database policies enforce it, not the page. [Spec] [Decision] Status: Not built. Must be done before any deploy. [docs/TRACKER.md]
-- **FR-21.** Visitors who cannot start a search, including signed-out visitors, can still open saved results. [Spec] Status: Not built.
-- **FR-22.** A worker on the user's PC picks up pending searches and saves their results, so a new search from the public link gets Lazada and Shopify prices while the PC is on. [Spec] [Decision] Status: Not built.
-- **FR-23.** With the worker stopped, saved results still load on the deployed site. [Spec] Status: Not built.
+- **FR-18.** A saved result for the same query under 6 hours old is shown at once, without new store requests. [Spec] [Decision] Status: Built (B7, B9, 2026-12-16, Neon); not yet checked on the deployed site (B13).
+- **FR-19.** When the worker is off, the newest saved result for the query is shown with its age, and the page says new prices need the worker. When there is no saved result, the page says so. [Spec] Status: Built (B5, B10, 2026-12-16, Neon); not yet checked on the deployed site (B13).
+- **FR-20.** Visitors sign in with Google. Only accounts whose email is on the invite list can start a new search. The user adds people to the list by email; strangers cannot sign up. A signed-out visitor and a signed-in non-invited account both fail to start one, including by calling the server or the database directly: the server and the database policies enforce it, not the page. [Spec] [Decision] Status: Built (B2, B3, B6, B8, 2026-12-16, Neon: server route plus Postgres role grants); Google sign-in itself not yet tried. Must be done before any deploy. [docs/TRACKER.md]
+- **FR-21.** Visitors who cannot start a search, including signed-out visitors, can still open saved results. [Spec] Status: Built (B7, B10, 2026-12-16, Neon); not yet checked on the deployed site (B13).
+- **FR-22.** A worker on the user's PC picks up pending searches and saves their results, so a new search from the public link gets Lazada and Shopify prices while the PC is on. [Spec] [Decision] Status: Built (B4, B5, B9, 2026-12-16, Neon); not yet checked on the deployed site (B13).
+- **FR-23.** With the worker stopped, saved results still load on the deployed site. [Spec] Status: Built (B7, B10, 2026-12-16, Neon); not yet checked on the deployed site (B13).
 
 ## 8. Non-functional requirements
 
@@ -144,7 +144,7 @@ Not in v1. The full "Later" list is in section 12.3.
 | Store | Search data | Limit |
 |---|---|---|
 | Lazada | 25 of 30 gadget searches had 10+ relevant listings (pass mark 24); 15 of 15 non-gadget searches passed; 0 blocks; LazMall mark present. | PC only (local server in Release A, worker in Release B). After-load promos missed. Price check 8 of 10, mark waived. Coverage was graded by Groq, which accepted some likely fakes, so 25 is probably generous. |
-| 5 Shopify stores | Live through one adapter. | Gadget stores only. 10-price check not done; a store counts as shipped only after it passes. Not checked from Vercel's servers. |
+| 5 Shopify stores | Live through one adapter. | Gadget stores only. 10-price check done 2026-12-15 (A9): 4 of 5 shipped, Beyond the Box not shipped (P-23); a store counts as shipped only after it passes. Not checked from Vercel's servers. |
 | Shopee | None | Login page. Out of v1. |
 | TikTok Shop, Amazon | None | Refused or login in site test. Not built. |
 

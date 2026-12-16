@@ -4,12 +4,14 @@ Status: **Approved** by the user on 2026-12-15, with the changes in section 5. W
 
 How to read this:
 - Sections 1 to 4 follow the PRD. Anything the PRD, the spec or the user's answers did not decide is tagged **(P-n)** and listed in section 5 with the user's decision of 2026-12-15. New open points found during the build are added under **Proposed** at the end of section 5.
-- Release A (local, FR-1 to FR-17) is finished first. Release B (public link, FR-18 to FR-23) starts after it.
+- Release A (local, FR-1 to FR-17) is finished first. Release B (public link, FR-18 to FR-23) starts after it. **Changed 2026-12-16:** Release B started early by user decision, before Release A was finished (see "Release B: public link" in section 4).
 - Build steps are numbered A1… and B1…. Each one fits one sitting and ends with a "Done when" check. **(YOU)** marks a step that needs the user.
 
 ---
 
 ## 1. Tech: what runs where
+
+**Superseded in part by Neon (2026-12-16):** the Supabase, anon key and RLS text in this section is replaced by server-only database access, Postgres roles and Neon Auth; see "Release B: public link" in section 4. Kept for the record.
 
 | Part | Release A (local) | Release B: Vercel site | Release B: worker on the PC |
 |---|---|---|---|
@@ -93,20 +95,22 @@ No visual redesign. The hero, logo and theme stay as they are.
 | Lazada promo note, once | FR-2 | A | Yes |
 | Store blocked / store failed / Lazada local-only messages | FR-14, FR-15, FR-16 | A | Yes for Lazada |
 | No results | FR-17 | A | Yes |
-| Loading | FR-17 | A | No |
-| Error (page could not load) | FR-17 | A | No |
-| Every store failed | FR-15, FR-17 | A | No |
-| Saved result with its age | FR-18, FR-19 | B | No |
-| Getting new prices (job queued or running) | FR-22, NFR-2 | B | No |
-| Worker off: saved result plus "new prices need the worker", or no saved result | FR-19, FR-23 | B | No |
-| Signed out, or not on the invite list: saved result plus the reason a new search cannot start | FR-20, FR-21 | B | No |
-| Taking too long (30 seconds) | NFR-2 | B | No |
+| Loading | FR-17 | A | Yes (A3) |
+| Error (page could not load) | FR-17 | A | Yes (A3) |
+| Every store failed | FR-15, FR-17 | A | Yes (A2) |
+| Saved result with its age | FR-18, FR-19 | B | Yes (B7) |
+| Getting new prices (job queued or running) | FR-22, NFR-2 | B | Yes (B9) |
+| Worker off: saved result plus "new prices need the worker", or no saved result | FR-19, FR-23 | B | Yes (B10) |
+| Signed out, or not on the invite list: saved result plus the reason a new search cannot start | FR-20, FR-21 | B | Yes (B10) |
+| Taking too long (30 seconds) | NFR-2 | B | Built (B9), not yet checked |
 
 There is no invite-list screen, no saved-searches screen and no alerts screen.
 
 ---
 
 ## 3. Database (Supabase Postgres, Release B)
+
+**Superseded in part by Neon (2026-12-16):** the tables stand, but the file is `db/migrations/0001_init.sql` and Postgres role grants replace RLS policies, `auth.uid()` and `auth.jwt()`; see "Release B: public link" in section 4. Kept for the record.
 
 One migration file, `supabase/migrations/0001_init.sql`. Row level security (RLS) is on for every table.
 
@@ -215,22 +219,22 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 - **P-12 (Supabase pausing):** replaced by the Neon free-plan rule: compute scales to zero when idle and wakes on the next query, so saved results still load (first query a little slower). Checked against current Neon limits in B1.
 
 - **B1. (YOU) Neon project and Google sign-in setup (FR-20), replaced 2026-12-16 (was Supabase).** Sign in to Neon on the PC (`neon login`), create or link the project, enable Neon Auth with Google, and keep the connection strings in `.env` / `.env.local`, never in chat. Original text, kept for the record: Create a free Supabase project (P-12), create a Google OAuth client, turn on the Google provider, and put the URL and keys in `.env.local` (site) and `.env` (worker). Never paste a key in chat. Done when the dashboard shows the project with Google enabled.
-- **B2. Migration: tables, policies, functions (FR-18, FR-20, FR-21, FR-22).** Write and apply `supabase/migrations/0001_init.sql` from section 3. Done when the four tables exist with RLS on.
+- **B2. Migration: tables, policies, functions (FR-18, FR-20, FR-21, FR-22).** Write and apply `supabase/migrations/0001_init.sql` from section 3. Done when the four tables exist with RLS on. **Superseded by Neon (2026-12-16):** built as `db/migrations/0001_init.sql` with role grants instead of RLS; see "B1-B3 on Neon" below.
 - **B1-B3 on Neon, done 2026-12-16.** B1: `neon login` by the user; project `cheapr` (super-fire-73464598) created in aws-ap-southeast-1, branch `main`, linked in `.neon`; connection strings in `.env.neon` (git-ignored, never printed; the user's `.env` untouched). Neon Auth and Google are set up in B6, when sign-in is built. B2: `db/migrations/0001_init.sql` (invites in schema `private`, `is_invited(email)` security definer, `search_results`, `search_jobs` with the one-open-job index, `worker_status` row 1, `claim_job()`), applied in one transaction; role `cheapr_site` created with `neon roles create --access read_only`, then `0002_site_role.sql` (insert of query, query_key, created_by on `search_jobs`; execute `is_invited`; nothing on `private` or `claim_job`). B3: `db/tests/site_role_check.sql` run as `cheapr_site`: 9 of 9 ok (reads the three public tables; inserts a queued job; cannot write `search_results` or `worker_status`, change a job's status, insert a job with its own status, read the invite list, or claim a job; `is_invited` false for an unknown email), rolled back; plus an invited test email answers true in any letter case, then removed. Nothing left in the tables.
 - **B4-B5 on Neon, done 2026-12-16.** `worker/index.ts` (`npm run worker`, reads `DATABASE_URL` from `.env.neon`), driver `@neondatabase/serverless` (the only new dependency; replaces `@supabase/supabase-js` in P-1). It expires queued jobs older than 5 minutes and fails running ones older than 2 minutes on start (P-7), updates `worker_status` every 15 seconds (P-5), and every 2 seconds claims one job with `claim_job()`, runs `searchAll` with the shipped-stores gate (`shippedOnly`, FR-6), saves one `search_results` row and closes the job `done` or `blocked` (`jobStatus` in `worker/job.ts`, unit test) or `failed` with the reason. Connectors unchanged. Live check: a job queued 10 minutes earlier was expired at start; a job inserted by hand ("promatrix whey protein") was `done` in 16.8 s with a result of 40 Lazada rows, 0 store errors (NFR-2: 30 s); heartbeat 9 s old while running, 47 s old 35 s after the worker stopped. The test job was removed; the real result is kept. The worker ran from the scratch clone, because the project folder's `node_modules` does not have the new package until `npm ci` runs there.
 - **B6-B10 on Neon, done 2026-12-16.** B6: Neon Auth enabled on branch `main` (managed Better Auth; Google with Neon's shared development credentials; trusted domain `https://cheapr-azure.vercel.app`, localhost allowed by default). Library `@neon/auth` 0.8.2 (the second new dependency of Release B; it brings `better-auth`). `lib/auth/server.ts` (`createNeonAuth`, `currentUser()` reads the session on the server), `app/api/auth/[...path]` (the auth proxy, replacing the planned `/auth/callback`), `proxy.ts` (runs only when Google returns with `neon_auth_session_verifier`, to swap it for the session cookie; every page stays public), `components/AccountLink.tsx` in the existing header ("Sign in with Google" / email and "Sign out", P-15). B7: with `SITE_DATABASE_URL` set, `/search` shows the newest `search_results` row for the `query_key` (`lib/db.ts`, `cheapr_site`) with "Prices saved N minutes ago"; without it (`npm run dev`) the page searches the stores as in Release A. B8: `POST /api/search-jobs`: 400 bad query, 401 no session, 403 not invited, 503 worker off (no heartbeat for 60 s), else inserts or reuses the open job for the `query_key` and returns its id; rules in `lib/release-b.ts` with unit tests. B9: `components/NewPrices.tsx` starts a job when the saved result is missing or 6 hours old (FR-18), checks `GET /api/search-jobs?id=` every 2 seconds, refreshes the page on `done` or `blocked` (existing store messages), says "taking too long" after 30 seconds while keeping the saved result, and gives up after 2 minutes. B10: messages for signed out, not invited and worker off. Checks on a production build with Release B on (port 3055, scratch clone): saved whey result shown signed out ("49 minutes ago"); no cookie 401; a test email account (email sign-up, used because Google needs a real person) 403, then invited with the worker off 503, then with the worker on a job for "bear brand powdered milk" was done in 12 s and a repeat request in other letter case got the same job id; in a browser, signed in, "lego classic bricks" showed "Getting new prices", then the result 12 s later; the session survived a reload; sign-out worked; signed out on an unsaved query showed "Sign in to get new prices". Not checked: Google sign-in itself (needs your Google account; do it in B11 or on the link), and the "taking too long" message. Test account and invite deleted; the 3 saved results are kept. Tests 113 (111 pass, 2 todo), tsc clean, build OK with and without the Release B settings.
-- **B3. Check the database policies (FR-20, FR-21).** A short SQL script, run as the `anon` role and as `authenticated` with a fake invited and a fake non-invited email. Done when: anon insert into `search_jobs` is refused, non-invited insert is refused, invited insert works, anon can read `search_results`, nobody but the service role can write `search_results`.
+- **B3. Check the database policies (FR-20, FR-21).** A short SQL script, run as the `anon` role and as `authenticated` with a fake invited and a fake non-invited email. Done when: anon insert into `search_jobs` is refused, non-invited insert is refused, invited insert works, anon can read `search_results`, nobody but the service role can write `search_results`. **Superseded by Neon (2026-12-16):** B3 checked the `cheapr_site` grants instead of RLS policies, 9 of 9 ok; see "B1-B3 on Neon" above.
 - **B4. Worker: claim, search, save (FR-22, NFR-4, NFR-5).** `worker/index.ts`, started with `npm run worker`: every 2 seconds calls `claim_job()`, runs `searchAll(query)`, inserts `search_results`, marks the job `done` or `blocked` with `result_id`, one job at a time. Done when a job inserted by hand in SQL is `done` with a result within 30 seconds (NFR-2).
 - **B5. Worker: heartbeat and stale jobs (FR-19, FR-22).** Every 15 seconds update `worker_status`. On start, expire queued jobs older than 5 minutes and fail running ones older than 2 minutes (P-7). Done when stopping the worker leaves `last_seen_at` stale and a restart expires an old test job.
-- **B6. Google sign-in on the site (FR-20).** Sign-in and sign-out link in the existing header, `/auth/callback` route, session read on the server (P-1, P-15). Done when the user can sign in locally and the server sees the email.
+- **B6. Google sign-in on the site (FR-20).** Sign-in and sign-out link in the existing header, `/auth/callback` route, session read on the server (P-1, P-15). Done when the user can sign in locally and the server sees the email. **Changed on Neon (2026-12-16):** built as the auth proxy `app/api/auth/[...path]` instead of `/auth/callback`; see "B6-B10 on Neon" above.
 - **B7. Show saved results (FR-18, FR-21, FR-23).** The search page reads the newest `search_results` row for the `query_key` and renders it with `toResult` and the existing components, with its age. Done when a result saved by the worker shows signed out, with the worker stopped, within 2 seconds (NFR-1).
 - **B8. Server-side job creation with the invite check (FR-20).** A server route creates the job: no session 401, not invited 403, worker off 503, otherwise insert or reuse the job and return its id. Done when a request without a cookie gets 401 and a request as a non-invited account gets 403, both refused by the server, and an invited request creates one job.
 - **B9. Waiting and finished states (FR-22, FR-14, FR-15, NFR-2).** The page checks the job every 2 seconds and shows the new result when it is done; blocked and failed stores show the existing messages; after 30 seconds it shows "taking too long" and keeps the saved result. Done when a new search with the worker on shows Lazada prices on the page.
 - **B10. Worker-off, signed-out and not-invited states (FR-19, FR-21, FR-23).** With the worker off: saved result with its age and "new prices need the worker", or "no saved result yet". Signed out: "Sign in to get new prices". Not invited: "Your account is not on the invite list". Done when each state shows on the local site.
-- **B11. (YOU) Vercel deploy (FR-20, NFR-10).** Create the Vercel account and project, set the Supabase URL and anon key only. Done when the site loads on its Vercel link and a search of the built JavaScript finds no service key.
+- **B11. (YOU) Vercel deploy (FR-20, NFR-10).** Create the Vercel account and project, set the Supabase URL and anon key only. **Changed on Neon (2026-12-16):** set `SITE_DATABASE_URL`, `NEON_AUTH_BASE_URL` and `NEON_AUTH_COOKIE_SECRET` only, as server-only variables (no `NEXT_PUBLIC_`). Done when the site loads on its Vercel link and a search of the built JavaScript finds no service key.
 - **B12. Dropped 2026-12-15 (P-11).** The site never scrapes, so a check of the Shopify scraper from Vercel's servers has no purpose. The number is not reused.
-- **B13. Deployed checks (FR-18 to FR-23, NFR-1, NFR-2, NFR-11).** On the Vercel link: B8's 401 and 403 checks; an anon-key insert straight to Supabase refused; PC off, a saved result loads and says the worker is off; PC on, a new invited search gets Lazada prices within 30 seconds; 390 px and 1440 px screenshots. Done when all pass. **Release B is done.**
-- **B14. (YOU) Fill the invite list (FR-20).** Add each friend's email to `invites` in the Supabase dashboard. Done when one invited friend starts a search from the link (SM-5).
+- **B13. Deployed checks (FR-18 to FR-23, NFR-1, NFR-2, NFR-11).** On the Vercel link: B8's 401 and 403 checks; an anon-key insert straight to Supabase refused; PC off, a saved result loads and says the worker is off; PC on, a new invited search gets Lazada prices within 30 seconds; 390 px and 1440 px screenshots. Done when all pass. **Release B is done.** **Changed on Neon (2026-12-16):** the anon-key check does not apply, since the browser has no database access; the `cheapr_site` grants are checked in B3.
+- **B14. (YOU) Fill the invite list (FR-20).** Add each friend's email to `invites` in the Supabase dashboard (on Neon: by SQL in the Neon console, see "Invite list (P-14)" under "Release B: public link" above). Done when one invited friend starts a search from the link (SM-5).
 - **B15. README and screenshots (portfolio goal, tracker Phase 8).** A `README.md` that says what Cheapr does, its known limits, how to run it and the worker, and screenshots of the deployed site at 390 px and 1440 px. Serves the portfolio goal; no FR. Done when the README is on `main` with its screenshots.
 
 ### Coverage check
@@ -243,9 +247,9 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 | FR-4 | A11 (check) | | FR-16 | A11 (check); replaced on the deployed site by B10 |
 | FR-5 | A11 (check) | | FR-17 | A2, A3, A11 |
 | FR-6 | A9 (and its shipped-stores gate) | | FR-18 | B2, B7, B13 |
-| FR-7 | A6, A7, A8, A8b, A8c, A8d, A11 | | FR-19 | B5, B10, B13 |
+| FR-7 | A6, A7, A8, A8b, A8c, A8d, A8e, A11 | | FR-19 | B5, B10, B13 |
 | FR-8 | A11 (check) | | FR-20 | B1, B2, B3, B6, B8, B11, B13, B14 |
-| FR-9 | A6, A7, A8, A8b, A8c, A8d | | FR-21 | B2, B3, B7, B10 |
+| FR-9 | A6, A7, A8, A8b, A8c, A8d, A8e | | FR-21 | B2, B3, B7, B10 |
 | FR-10 | A11 (check) | | FR-22 | B2, B4, B5, B9, B13 |
 | FR-11 | A4 | | FR-23 | B7, B10, B13 |
 | FR-12 | A5 | | | |
@@ -259,7 +263,7 @@ Every FR has at least one step. Every step names at least one FR, except B15, wh
 The user's decisions on P-1 to P-16. "Accepted as proposed" means the text below it stands as written.
 
 
-- **P-1. Libraries.** `@supabase/supabase-js` in the worker and the site, `@supabase/ssr` for the sign-in cookie in Next.js. Both are Supabase's own packages; no other new dependency. **Decided: accepted as proposed.**
+- **P-1. Libraries.** `@supabase/supabase-js` in the worker and the site, `@supabase/ssr` for the sign-in cookie in Next.js. Both are Supabase's own packages; no other new dependency. **Decided: accepted as proposed.** **Superseded by Neon (2026-12-16):** see "Libraries (P-1 replaced)" under "Release B: public link" in section 4.
 - **P-2. Listings as one jsonb column** in `search_results`, not a separate listings table. A result is always read whole for one query, and v1 has no cross-search queries (price history is Later). **Decided: accepted as proposed.**
 - **P-3. `query_key`** = the query trimmed, inner spaces collapsed, lower case. The same rule the in-memory cache in `lib/connectors/index.ts` uses today. **Decided: accepted as proposed.**
 - **P-4. Job statuses `failed` and `expired`** in addition to `queued`, `running`, `done`, `blocked`. **Decided: accepted as proposed.**
@@ -272,7 +276,7 @@ The user's decisions on P-1 to P-16. "Accepted as proposed" means the text below
 - **P-11. Keep B12 or drop it.** With the worker doing all scraping, the Vercel check gates no FR. It is kept only because the user tied the C-8 tick to it. Drop it if the user unties them. **Decided: B12 is dropped. The site never scrapes, so a Vercel check of the Shopify scraper has no purpose. The C-8 tick for the Shopify scraper depends on step A9 only.**
 - **P-12. Supabase free plan.** Not checked against current limits. Free projects may be paused after a period without activity, which would stop saved results loading (FR-23). Check the current rule during B1; if it applies, decide then (for example, open the site once a week, or a paid plan). **Decided: stays open until B1. Not blocking Release A. Kept as a risk.**
 - **P-13. Groq, if FR-13 is needed.** Runs on the server only (NFR-10), only for pairs the rules mark unclear, with the answer stored with the result. Details planned in A10. **Decided: accepted as proposed.**
-- **P-14. Invite list managed in the Supabase dashboard** (table editor or SQL). No invite screen. **Decided: accepted as proposed.**
+- **P-14. Invite list managed in the Supabase dashboard** (table editor or SQL). No invite screen. **Decided: accepted as proposed.** **Superseded by Neon (2026-12-16):** filled by SQL in the Neon console; see "Invite list (P-14)" under "Release B: public link" in section 4.
 - **P-15. Sign-in link placement.** A text link in the existing header; no other layout change. **Decided: accepted as proposed.**
 - **P-16. Old results are kept.** No clean-up job in v1; the newest row per `query_key` is the one shown. **Decided: accepted as proposed.**
 
