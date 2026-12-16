@@ -68,7 +68,7 @@ function Seller({ listing }: { listing: RankedListing }) {
   return <span className="max-w-full text-sm break-words text-muted">{listing.seller}</span>
 }
 
-function StoreLink({ listing, className }: { listing: RankedListing; className: string }) {
+export function StoreLink({ listing, className }: { listing: RankedListing; className: string }) {
   return (
     <a
       href={listing.url}
