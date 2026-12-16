@@ -15,7 +15,7 @@ export function SearchBar({ defaultValue, className = '' }: { defaultValue?: str
         maxLength={MAX_QUERY_LENGTH}
         defaultValue={defaultValue}
         placeholder="e.g. Logitech G304"
-        aria-label="Search brand and model"
+        aria-label="Search any item"
         autoComplete="off"
         className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-base placeholder:text-muted focus-visible:outline-none"
       />

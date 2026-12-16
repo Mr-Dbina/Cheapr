@@ -41,10 +41,10 @@ async function SavedSearch({ query }: { query: string }) {
   const saved = await newestResult(queryKey(query))
   const fresh = !!saved && isFresh(saved.createdAt)
   return (
-    <div className="pt-2 pb-16">
-      <SearchBar key={query} defaultValue={query} />
+    <div key={query} className="pt-2 pb-16">
+      <SearchBar defaultValue={query} />
       {saved && <p className="mt-3 text-sm text-muted">Prices saved {ageText(saved.createdAt)}.</p>}
-      {!fresh && <NewPrices key={query} query={query} hasSaved={!!saved} />}
+      {!fresh && <NewPrices query={query} hasSaved={!!saved} />}
       {saved && <SearchResults result={toResult(query, saved)} />}
     </div>
   )

@@ -15,7 +15,7 @@ const MESSAGES: Record<Exclude<State, 'starting'>, string> = {
   'too-long': 'This is taking too long. New prices will show here if they arrive.',
   401: 'Sign in to get new prices.',
   403: 'Your account is not on the invite list, so it cannot start new searches.',
-  503: 'New prices need the worker on the owner’s PC, and it is off right now.',
+  503: 'Live prices come from a checker on the owner’s computer, and it is offline right now. Try this search again later.',
   failed: 'Could not get new prices this time. Try again later.',
 }
 
