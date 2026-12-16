@@ -23,7 +23,7 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
 
 ## v1 releases
 
-- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: (YOU) decide P-29 in `docs/PLAN.md` (q06 and h02 expect a grouped card; both are safe grids after A8e). Then A10 (Groq, FR-13): trigger still met (SM-1 6 / 7 = 85.7%), not started; or A11 if SM-1 reaches 90%. P-27 (fresh A11 cross-store query) still proposed.
+- **Release A, local (FR-1 to FR-17):** steps A1 to A11 in `docs/PLAN.md`. Finished first. Started 2026-12-15. Next: P-29 decided 2026-12-16: (a) for q06 and h02 (both stay misses; SM-1 6 / 7 = 85.7%). Then A10 (Groq, FR-13): trigger still met (SM-1 6 / 7 = 85.7%), not started; or A11 if SM-1 reaches 90%. P-27 (fresh A11 cross-store query) still proposed. (YOU) decide whether to build A10 (Groq cannot change q06 or h02) or go to A11 with P-27.
   - [x] A1, 2026-12-15: a Shopify login, password or challenge page, or HTTP 403, counts as "blocked" after one request, no retry; the page names the store and still shows the others (FR-14). Commit 0ac0806.
   - [x] A2, 2026-12-15: when every store failed or was blocked, the page says "Could not check any store" and lists each store with its cause, not "No products found" (FR-15, FR-17). Checked live with Lazada simulated-blocked and the 5 Shopify stores unreachable. Commit 9632875.
   - [x] A3, 2026-12-15: app/search/loading.tsx shows "Checking stores…"; app/search/error.tsx shows a message and a "Try again" button (Next.js 16 retry()), so no blank page (FR-17). Checked live with a slowed search and a thrown error in a scratch copy. Commit 7a9b51b.
