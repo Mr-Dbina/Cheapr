@@ -51,9 +51,15 @@ Open items from the Shopify and Lazada connectors. `feat/shopify-connector` was 
   - [x] N0, N0b, N0c, 2026-12-16: read-only probes of 78 stores (git a8158b2 for N0b, 93656e2 for N0c, `docs/STORE-PROBE.md`). 38 domain rows (37 stores) are class S1 (both `/products.json` and `/search/suggest.json` answer); none blocked; no grocery store. S1 is not a relevance or price check.
   - [x] N1, 2026-12-16: required store `category` (closed union of 16); 11 stores registered, not shipped and not searched live (Penshoppe, BENCH, SM Home, Mandaue Foam, Robinsons Appliances, Toby's Sports, Happy Skin, Baby Company, Toy Kingdom, Southstar Drug, Pet Express). Shipped list unchanged (Lazada and the 4 Shopify gadget stores). No store requested. tsc, 115 of 117 tests pass with 2 TODO (q06, h02), 0 fail (4 new), next build (scratch clone) pass.
 
+- **Fixes**
+  - [x] S2, 2026-12-16: search page added one more search box per search (SearchBar and NewPrices were siblings with the same `key={query}` in `app/search/page.tsx`; key moved to the wrapper div). Worker-off text now "Live prices come from a checker on the owner’s computer, and it is offline right now. Try this search again later." Search box label "Search any item". New `scripts/dev.ps1` starts the worker, then `next dev`, and stops the worker when dev stops with Ctrl+C. Checked on a test route on port 3100: box count stays 1 at 390 px and 1280 px. tsc, 115 of 117 tests pass with 2 TODO, 0 fail, next build (scratch clone) pass. Commit 70f6e14, pushed. Not checked: the real signed-in page, the deployed site, and `scripts/dev.ps1` with the real worker (unverified).
+
 ## Later
 
 - [ ] **Live Lazada price for one product.** When someone opens a single product, check its live page price once, on demand only. Not built.
 - [ ] **Saved searches** (a personal list) and **price alerts.** Moved out of v1 on 2026-12-15. The 6-hour result cache stays in v1.
 - [ ] **"Check on Shopee" link.** Moved out of v1 on 2026-12-15.
 - [ ] **Recheck Beyond the Box once (added 2026-12-15, P-23).** On a different day, same seed 20261215, same sample method, one attempt. Cause of the A9 page-load timeouts unknown.
+- [ ] **Recent-search chips (added 2026-12-16, S2).** Small pill chips under the search box, same style as the home page "Try:" chips; de-duplicated ignoring case and surrounding spaces (newest kept), newest first, at most 8; a click starts that search. No history is stored today: needs a source first (this browser's localStorage, or the user's own `search_jobs` rows). Not built.
+- [ ] **Check `scripts/dev.ps1` with the real worker (added 2026-12-16, S2).** Run `powershell -File scripts/dev.ps1`: the worker and dev both start, a search gets prices, and Ctrl+C stops both. Closing the window may leave the worker running. Not checked.
+- [ ] **Check the S2 fix on the deployed site (added 2026-12-16).** Signed in, search 3 times from the search page: one search box stays. Not checked.
