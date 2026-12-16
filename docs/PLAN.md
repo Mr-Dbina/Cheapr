@@ -237,6 +237,21 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 - **B14. (YOU) Fill the invite list (FR-20).** Add each friend's email to `invites` in the Supabase dashboard (on Neon: by SQL in the Neon console, see "Invite list (P-14)" under "Release B: public link" above). Done when one invited friend starts a search from the link (SM-5).
 - **B15. README and screenshots (portfolio goal, tracker Phase 8).** A `README.md` that says what Cheapr does, its known limits, how to run it and the worker, and screenshots of the deployed site at 390 px and 1440 px. Serves the portfolio goal; no FR. Done when the README is on `main` with its screenshots.
 
+### Release N: universal store coverage
+
+- **Owner decision 2026-12-16.** Cheapr becomes a universal product price comparison engine, not merely a fashion or electronics price finder.
+- **N0 to N0c, done 2026-12-16 (read-only probes, git a8158b2 for N0b, 93656e2 for N0c; results in `docs/STORE-PROBE.md`).** 78 stores probed; 38 domain rows (37 stores) answer both `/products.json` and `/search/suggest.json` (class S1, one request each), none blocked.
+  Findings: S1 shows only that the endpoint answers, not that results are relevant; no 10-price check has been done on any. No grocery store was found that answers.
+- **Research summary (secondary source, unverified by Cheapr).** A research file outside the repo, not used for code or statuses: (1) viable access paths are official platform APIs, public Shopify JSON feeds and affiliate product feeds; (2) Lazada Open Platform (item_search, affiliate API, OAuth) and TikTok Shop (approval-gated affiliate search) exist, neither applied for; Shopee, Zalora and Carousell unusable, Shopee stays out of v1; (3) Shopify stores tolerate about 2 requests per second, and `products.json` stock can lag the storefront; (4) it names paid scraping APIs, excluded by the owner's rule; (5) extra Shopify candidates not yet probed: National Book Store (nationalbookstore.com), Fully Booked (fullybookedonline.com), R.O.X. (rox.com.ph), Watch Republic (watchrepublicshop.com), The Collectible Store, Bow & Wow, Toys R Us Philippines; (6) some retailers it names do not exist or have no Philippine site, so verify each by entity first. Cross-checks by Cheapr: Mizuno PH (phl.mizuno.com) is Shopify and answered both endpoints, contradicting its claim that brand storefronts have no public path; it lists Fully Booked as both Shopify and custom PHP, so that stays open until probed.
+- **N1, done 2026-12-16 (this commit).** A required `category` on every store in `lib/stores.ts` (closed union `StoreCategory` in `lib/types.ts`: electronics, fashion, home, appliances, sports, beauty, baby, toys, pharmacy, pets, books, hobby, supplements, watches, outdoor, general). Lazada is general; the 4 shipped gadget stores and Beyond the Box are electronics. 11 stores registered, not shipped, chosen by the assistant for the owner (who may overrule): Penshoppe (fashion), BENCH (fashion), SM Home (home), Mandaue Foam (home), Robinsons Appliances (appliances), Toby's Sports (sports), Happy Skin (beauty), Baby Company (baby), Toy Kingdom (toys), Southstar Drug (pharmacy), Pet Express (pets). Their Shopify config sits in `CANDIDATE_SHOPIFY_STORES` (`lib/connectors/stores.ts`), not in `SHOPIFY_STORES`, so live searches send them no request; `SHIPPED_STORE_IDS` is now an explicit list with the same 5 stores. No store was requested in N1.
+- **Proposed (not decided):**
+  - **N2.** A 10-price check per new store in the A9 style, query terms chosen before running. A store ships only if it passes.
+  - **N3.** Category routing: a search queries only stores whose category fits (a possible use of A10 Groq).
+  - **N4.** A fresh hold-out matching check per category.
+  - **N5.** A read-only probe of research item 5 under the N0 rules.
+  - **N6.** An owner decision on applying for Lazada Open Platform or affiliate access (terms and approval unchecked).
+  - Grocery has no probed store. Shopify stock can lag, so price freshness must be shown.
+
 ### Coverage check
 
 | FR | Steps | | FR | Steps |

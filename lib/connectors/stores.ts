@@ -16,3 +16,20 @@ export const SHOPIFY_STORES: ShopifyStore[] = [
   { storeId: 'digitalwalker', origin: 'https://digitalwalker.ph' },
   { storeId: 'beyondthebox', origin: 'https://beyondthebox.ph' },
 ]
+
+
+// N1 (2026-12-16): probed S1 in N0c (docs/STORE-PROBE.md), not price-checked, not shipped.
+// Kept out of SHOPIFY_STORES so live searches send them no request until a store ships.
+export const CANDIDATE_SHOPIFY_STORES: ShopifyStore[] = [
+  { storeId: 'penshoppe', origin: 'https://penshoppe.com' },
+  { storeId: 'bench', origin: 'https://shop.bench.com.ph' },
+  { storeId: 'smhome', origin: 'https://smhome.ph' },
+  { storeId: 'mandauefoam', origin: 'https://mandauefoam.ph' },
+  { storeId: 'robinsonsappliances', origin: 'https://robinsonsappliances.com.ph' },
+  { storeId: 'tobys', origin: 'https://tobys.com' },
+  { storeId: 'happyskin', origin: 'https://happyskincosmetics.com' },
+  { storeId: 'babycompany', origin: 'https://babycompany.ph' },
+  { storeId: 'toykingdom', origin: 'https://toykingdom.ph' },
+  { storeId: 'southstar', origin: 'https://southstardrug.com.ph' },
+  { storeId: 'petexpress', origin: 'https://petexpress.com.ph' },
+]

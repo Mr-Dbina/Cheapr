@@ -1,4 +1,8 @@
 export type StoreId = 'lazada' | 'datablitz' | 'pcworx' | 'dynaquest' | 'digitalwalker' | 'beyondthebox'
+  | 'penshoppe' | 'bench' | 'smhome' | 'mandauefoam' | 'robinsonsappliances' | 'tobys' | 'happyskin' | 'babycompany' | 'toykingdom' | 'southstar' | 'petexpress'
+
+export type StoreCategory = 'electronics' | 'fashion' | 'home' | 'appliances' | 'sports' | 'beauty' | 'baby' | 'toys'
+  | 'pharmacy' | 'pets' | 'books' | 'hobby' | 'supplements' | 'watches' | 'outdoor' | 'general'
 
 export type ProductKind = 'mouse' | 'keyboard' | 'gpu' | 'audio' | 'battery' | 'other'
 
