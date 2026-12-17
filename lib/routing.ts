@@ -1,4 +1,4 @@
-import { STORES } from './stores.ts'
+import { SHIPPED_STORE_IDS, STORES } from './stores.ts'
 import type { StoreCategory, StoreId } from './types'
 
 // N3: which store categories a search is about. Plain data the owner can edit: lowercase words or short phrases.
@@ -115,7 +115,9 @@ export function routeQuery(query: string): Set<StoreCategory> {
  * The stores to ask, in shipped order: general stores (Lazada) always; stores whose category the search names;
  * if that adds none, the electronics stores (so today's 5 shipped stores are all asked for every search).
  */
-export function selectStores(query: string, shipped: readonly StoreId[]): StoreId[] {
+export function selectStores(query: string, ids: readonly StoreId[]): StoreId[] {
+  // N3c: an unshipped store (Beyond the Box, candidates) is never asked, whatever list the caller passes.
+  const shipped = ids.filter(id => SHIPPED_STORE_IDS.includes(id))
   const matched = routeQuery(query)
   const category = (id: StoreId) => STORES[id].category
   const hits = shipped.filter(id => category(id) !== 'general' && matched.has(category(id)))

@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import { createSearchAll } from './connectors/index.ts'
 import type { Connector } from './connectors/types.ts'
 import { routeQuery, selectStores } from './routing.ts'
-import { SHIPPED_STORE_IDS } from './stores.ts'
+import { SHIPPED_STORE_IDS, STORES } from './stores.ts'
 import type { StoreId } from './types.ts'
 
 // Made-up queries and store lists only. Penshoppe is a fashion store, Toby's a sports store (lib/stores.ts).
@@ -75,4 +75,27 @@ test('N3: searchAll sends no request to a store routing did not choose', async (
   const { errors } = await searchAll('linen t-shirt')
   assert.deepEqual(asked.sort(), ['lazada', 'penshoppe'])
   assert.deepEqual(errors, [])
+})
+
+test('N3c: an unshipped store in the injected list is never asked', async () => {
+  const asked: StoreId[] = []
+  const fake = (storeId: StoreId) => ({ storeId, search: async () => { asked.push(storeId); return [] } }) as unknown as Connector
+  const searchAll = createSearchAll([...MIXED, 'beyondthebox' as StoreId].map(fake), 1000, selectStores)
+  for (const q of ['keyboard', 'xyzzy', 'linen t-shirt']) await searchAll(q)
+  assert.ok(asked.length && !asked.includes('beyondthebox'))
+})
+
+test('N3c: with every registered store, only shipped stores are asked, per query', () => {
+  const all = Object.keys(STORES) as StoreId[]
+  const expect: [string, StoreId[]][] = [
+    ['bucket hat', ['lazada', 'penshoppe', 'bench']], ['badminton racket', ['lazada', 'tobys']],
+    ['lip balm', ['lazada', 'happyskin']], ['keyboard', ['lazada', ...GADGETS.slice(1)]], ['xyzzy', GADGETS],
+  ]
+  for (const [q, ids] of expect) {
+    assert.deepEqual(selectStores(q, all), ids, q)
+    assert.deepEqual(selectStores(q, SHIPPED_STORE_IDS), ids, q)
+  }
+  for (const q of [...expect.map(e => e[0]), 'sofa', 'diapers', 'dog food', 'vitamin c', 'lego', 'aircon']) {
+    assert.ok(selectStores(q, all).every(id => SHIPPED_STORE_IDS.includes(id)), q)
+  }
 })
