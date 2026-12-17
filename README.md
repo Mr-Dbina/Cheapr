@@ -12,7 +12,14 @@ Live: https://cheapr-azure.vercel.app (anyone can see saved prices; starting a n
 ## How it works
 
 - Type a brand and model ("Logitech G304") or a broad term ("sunscreen"). Matching listings from different stores are grouped into one card with the cheapest price; broad searches show a mixed grid.
-- Stores searched: Lazada, Datablitz, PCWorx, DynaQuest and Digital Walker. More stores are registered but not shipped until each passes a 10-price check (`lib/stores.ts`).
+- Stores searched (9; each non-Lazada store is a Shopify store that passed a 10-price check):
+  - General: Lazada
+  - Electronics: Datablitz, PCWorx, DynaQuest, Digital Walker
+  - Fashion: Penshoppe, BENCH
+  - Sports: Toby's Sports
+  - Beauty: Happy Skin
+- Every search asks Lazada, plus the stores whose category the search names (electronics stores when it names none). More stores are registered but not searched until they pass the price check (`lib/stores.ts`).
+- Direction: the goal is a universal product price comparison engine. Coverage is still partial (no grocery store yet).
 - The deployed site never contacts the stores. A worker on the owner's PC takes queued searches from Postgres (Neon), searches the stores, and saves the result. The site shows the newest saved result to everyone and asks for a new one when it is missing or 6 hours old.
 - Sign-in is Google through Neon Auth. Only emails on the invite list can start new searches.
 
