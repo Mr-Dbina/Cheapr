@@ -7,9 +7,9 @@ export const STORES: Record<StoreId, { name: string; color: string; searchUrl: s
   dynaquest: { name: 'DynaQuest', color: '#1d4ed8', searchUrl: 'https://dynaquestpc.com/search?q=', category: 'electronics' },
   digitalwalker: { name: 'Digital Walker', color: '#3f3f46', searchUrl: 'https://digitalwalker.ph/search?q=', category: 'electronics' },
   beyondthebox: { name: 'Beyond the Box', color: '#7e22ce', searchUrl: 'https://beyondthebox.ph/search?q=', category: 'electronics' },
-  // N1 (2026-12-16): registered, not shipped. Each needs its 10-price check (A9 style, proposed N2) first.
-  penshoppe: { name: 'Penshoppe', color: '#111827', searchUrl: 'https://penshoppe.com/search?q=', category: 'fashion' },
-  bench: { name: 'BENCH', color: '#1f2937', searchUrl: 'https://shop.bench.com.ph/search?q=', category: 'fashion' },
+  // N1 (2026-12-16): registered. N3b (2026-12-17): Penshoppe, BENCH, Toby's Sports, Happy Skin shipped (N2 10 of 10); the rest not shipped.
+  penshoppe: { name: 'Penshoppe', color: '#4d7c0f', searchUrl: 'https://penshoppe.com/search?q=', category: 'fashion' },
+  bench: { name: 'BENCH', color: '#7c3aed', searchUrl: 'https://shop.bench.com.ph/search?q=', category: 'fashion' },
   smhome: { name: 'SM Home', color: '#1e40af', searchUrl: 'https://smhome.ph/search?q=', category: 'home' },
   mandauefoam: { name: 'Mandaue Foam', color: '#c2410c', searchUrl: 'https://mandauefoam.ph/search?q=', category: 'home' },
   robinsonsappliances: { name: 'Robinsons Appliances', color: '#15803d', searchUrl: 'https://robinsonsappliances.com.ph/search?q=', category: 'appliances' },
@@ -24,4 +24,4 @@ export const STORES: Record<StoreId, { name: string; color: string; searchUrl: s
 export const STORE_IDS = Object.keys(STORES) as StoreId[]
 // FR-6: a Shopify store shows in live results only after its 10-price check passed (A9). Beyond the Box is not shipped (P-23).
 // N1: an explicit list, so registering a store never ships it.
-export const SHIPPED_STORE_IDS: StoreId[] = ['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker']
+export const SHIPPED_STORE_IDS: StoreId[] = ['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker', 'penshoppe', 'bench', 'tobys', 'happyskin']

@@ -9,9 +9,23 @@ import type { StoreId } from './types.ts'
 // Made-up queries and store lists only. Penshoppe is a fashion store, Toby's a sports store (lib/stores.ts).
 const MIXED: StoreId[] = ['lazada', 'datablitz', 'penshoppe', 'pcworx', 'tobys']
 
-test('N3: with the real shipped list every query asks the same 5 stores as before', () => {
-  for (const q of ['linen t-shirt', 'xyzzy', 'badminton racket', 'dog leash', 'gaming laptop', 'stroller', '', '   ']) {
-    assert.deepEqual(selectStores(q, SHIPPED_STORE_IDS), SHIPPED_STORE_IDS, q)
+const GADGETS: StoreId[] = ['lazada', 'datablitz', 'pcworx', 'dynaquest', 'digitalwalker']
+
+test('N3b: with the real shipped list each store is chosen by words of its own category', () => {
+  const own: [string, StoreId[]][] = [
+    ['linen t-shirt', ['penshoppe', 'bench']], ['badminton racket', ['tobys']], ['lip balm', ['happyskin']],
+    ['gaming laptop', ['datablitz', 'pcworx', 'dynaquest', 'digitalwalker']],
+  ]
+  for (const [q, ids] of own) {
+    const chosen = selectStores(q, SHIPPED_STORE_IDS)
+    assert.equal(chosen[0], 'lazada', q)
+    for (const id of ids) assert.ok(chosen.includes(id), `${q}: ${id}`)
+  }
+})
+
+test('N3b: electronics and unknown queries ask Lazada and the 4 gadget stores only, none of the new four', () => {
+  for (const q of ['keyboard', 'xyzzy', 'dog leash', 'stroller', '', '   ']) {
+    assert.deepEqual(selectStores(q, SHIPPED_STORE_IDS), GADGETS, q)
   }
 })
 
