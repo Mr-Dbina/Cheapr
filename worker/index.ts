@@ -5,7 +5,9 @@ import { existsSync } from 'node:fs'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { neon } from '@neondatabase/serverless'
 import { searchAll } from '../lib/connectors/index.ts'
+import { selectStores } from '../lib/routing.ts'
 import { shippedOnly } from '../lib/search.ts'
+import { SHIPPED_STORE_IDS } from '../lib/stores.ts'
 import { jobStatus, WORKER } from './job.ts'
 
 if (existsSync('.env.neon')) process.loadEnvFile('.env.neon')
@@ -29,17 +31,19 @@ async function clearStaleJobs() {
 
 async function runJob(job: Job) {
   const started = Date.now()
+  // Same routing call searchAll makes; every shipped store has a connector, so this is the exact list asked.
+  const asked = `asked=[${selectStores(job.query, SHIPPED_STORE_IDS).join(',')}]`
   try {
     const result = shippedOnly(await searchAll(job.query))
     const [saved] = await sql`insert into search_results (query_key, query, listings, errors)
       values (${job.query_key}, ${job.query}, ${JSON.stringify(result.listings)}, ${JSON.stringify(result.errors)}) returning id`
     const status = jobStatus(result)
     await sql`update search_jobs set status = ${status}, finished_at = now(), result_id = ${saved.id} where id = ${job.id}`
-    console.log(`${status} "${job.query}": ${result.listings.length} rows, ${result.errors.length} store error(s), ${((Date.now() - started) / 1000).toFixed(1)} s`)
+    console.log(`${status} "${job.query}": ${result.listings.length} rows, ${result.errors.length} store error(s), ${asked}, ${((Date.now() - started) / 1000).toFixed(1)} s`)
   } catch (e) {
     const reason = e instanceof Error ? e.message.split('\n')[0] : String(e)
     await sql`update search_jobs set status = 'failed', finished_at = now(), error = ${reason.slice(0, 300)} where id = ${job.id}`
-    console.log(`failed "${job.query}": ${reason}`)
+    console.log(`failed "${job.query}": ${asked}: ${reason}`)
   }
 }
 

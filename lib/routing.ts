@@ -36,7 +36,7 @@ export const CATEGORY_KEYWORDS: Record<StoreCategory, string[]> = {
   ],
   beauty: [
     'lipstick', 'lip tint', 'lip balm', 'foundation', 'concealer', 'powder', 'blush', 'eyeliner', 'mascara', 'eyeshadow',
-    'makeup', 'cosmetics', 'skincare', 'moisturizer', 'serum', 'toner', 'cleanser', 'sunscreen', 'sunblock', 'face mask',
+    'makeup', 'cosmetics', 'skincare', 'moisturizer', 'serum', 'toner', 'cleanser', 'micellar', 'sunscreen', 'sunblock', 'face mask',
     'lotion', 'perfume', 'cologne', 'shampoo', 'conditioner', 'hair dye', 'nail polish', 'facial wash', 'deodorant',
     'body wash', 'pabango',
   ],

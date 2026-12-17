@@ -99,3 +99,7 @@ test('N3c: with every registered store, only shipped stores are asked, per query
     assert.ok(selectStores(q, all).every(id => SHIPPED_STORE_IDS.includes(id)), q)
   }
 })
+
+test('N4a: "micellar water" asks Lazada and Happy Skin only, not the electronics fallback', () => {
+  assert.deepEqual(selectStores('micellar water', SHIPPED_STORE_IDS), ['lazada', 'happyskin'])
+})
