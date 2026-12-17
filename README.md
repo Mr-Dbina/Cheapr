@@ -19,7 +19,7 @@ Live: https://cheapr-azure.vercel.app (anyone can see saved prices; starting a n
   - Sports: Toby's Sports
   - Beauty: Happy Skin
 - Every search asks Lazada, plus the stores whose category the search names (electronics stores when it names none). More stores are registered but not searched until they pass the price check (`lib/stores.ts`).
-- Direction: the goal is a universal product price comparison engine. Coverage is still partial (no grocery store yet).
+- v1 compares prices across 9 Philippine stores in 5 categories (general, electronics, fashion, sports, beauty). Items outside those categories are mostly found on Lazada alone. Adding more categories and stores is parked after v1.
 - The deployed site never contacts the stores. A worker on the owner's PC takes queued searches from Postgres (Neon), searches the stores, and saves the result. The site shows the newest saved result to everyone and asks for a new one when it is missing or 6 hours old.
 - Sign-in is Google through Neon Auth. Only emails on the invite list can start new searches.
 
