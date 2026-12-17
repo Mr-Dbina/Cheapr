@@ -112,7 +112,7 @@ Not in v1. The full "Later" list is in section 12.3.
 
 "Saved result" means the stored result of one search (the 6-hour cache). It is not a personal list of saved searches, which is Later.
 
-- **FR-18.** A saved result for the same query under 6 hours old is shown at once, without new store requests. [Spec] [Decision] Status: Built (B7, B9, 2026-12-16, Neon). **Unverified:** the 6-hour reuse is not yet checked on the deployed site (owner live check).
+- **FR-18.** A saved result for the same query under 6 hours old is shown at once, without new store requests. [Spec] [Decision] Status: **Met** (B7, B9, 2026-12-16, Neon). Owner live check 2026-12-18: repeating a search within 6 hours started no new worker job and reused the saved result.
 - **FR-19.** When the worker is off, the newest saved result for the query is shown with its age, and the page says new prices need the worker. When there is no saved result, the page says so. [Spec] Status: Built (B5, B10, 2026-12-16, Neon). Checked on the deployed site (B13, 2026-12-16): worker off, the saved "Logitech G304" result loaded; a new query showed "No saved prices yet" and the offline message.
 - **FR-20.** Visitors sign in with Google. Only accounts whose email is on the invite list can start a new search. The user adds people to the list by email; strangers cannot sign up. A signed-out visitor and a signed-in non-invited account both fail to start one, including by calling the server or the database directly: the server and the database policies enforce it, not the page. [Spec] [Decision] Status: Built (B2, B3, B6, B8, 2026-12-16, Neon: server route plus Postgres role grants). Checked on the deployed site (B13, 2026-12-16): signed out 401; Google sign-in works and an invited account starts searches; a non-invited Google account gets 403. [docs/TRACKER.md]
 - **FR-21.** Visitors who cannot start a search, including signed-out visitors, can still open saved results. [Spec] Status: Built (B7, B10, 2026-12-16, Neon). Checked on the deployed site (B13, B15 2026-12-16: saved "Logitech G304" results shown signed out).
@@ -127,8 +127,8 @@ Not in v1. The full "Later" list is in section 12.3.
 
 ### Reliability
 - **NFR-3.** One store failing never empties the whole results page (same check as FR-15).
-- **NFR-4.** The store rate limit and result cache are shared by every server process, not kept per process. [docs/TRACKER.md] Built by design: one worker does all store requests and the cache is the `search_results` table. Status: **Open**, not yet verified on the deployed site (owner live check: 2 searches at once).
-- **NFR-5.** The Lazada scraper runs one search at a time. [Spec] Status: **Open**, the one-at-a-time worker log is not yet checked live (owner live check).
+- **NFR-4.** The store rate limit and result cache are shared by every server process, not kept per process. [docs/TRACKER.md] Built by design: one worker does all store requests and the cache is the `search_results` table. Status: **Met**, owner live check 2026-12-18 on the deployed site: 2 signed-in searches started at once ran one at a time through the single worker, and a repeat search within 6 hours reused the saved result with no new job (FR-18). No per-window cap or 429 test is part of this requirement. Raw worker log lines were not pasted.
+- **NFR-5.** The Lazada scraper runs one search at a time. [Spec] Status: **Met**, owner live check 2026-12-18: 2 simultaneous signed-in searches "work one at a time". Raw worker log lines were not pasted.
 
 ### Legal and terms-of-service risk
 - **NFR-6.** No paid scraper, no CAPTCHA bypass, no store login, no personal store account. [Decision] [Spec]
@@ -154,8 +154,8 @@ Not in v1. The full "Later" list is in section 12.3.
 - **SM-1.** 90% or more correct matches in a 20-query manual check. [Spec] Result: 6 / 7 = 85.7%, under target; misses q06 and h02 accepted (P-29a).
 - **SM-2.** Lazada: every shown price equals the price in Lazada's search data at search time (the 8 of 8 standard). Pages with after-load promos are excluded and covered by the FR-2 note. [Decision] Result: 8 of 8 (9 of 10 raw mark waived).
 - **SM-3.** Shopify: 9 of 10 prices equal the live product page. A store whose prices fail is marked "not shipped". [Spec] [Decision] Result (A9, 2026-12-15): 4 stores at 10 of 10 (Datablitz, PCWorx, DynaQuest, Digital Walker); Beyond the Box not shipped. N2 (2026-12-17): Penshoppe, BENCH, Toby's Sports, Happy Skin 10 of 10.
-- **SM-4.** The user and the people on the invite list try it and no serious problems are left. [Tracker, Phase 7] Status: **Open** (owner live check, B14).
-- **SM-5.** A friend on the invite list can open the link and use it. [Tracker, Phase 8] Status: **Open**, no invited friend has started a search yet (B14).
+- **SM-4.** The user and the people on the invite list try it and no serious problems are left. [Tracker, Phase 7] Status: **Met**, owner report 2026-12-18: an invited friend ran a live search from the link, "done no issue" (B14).
+- **SM-5.** A friend on the invite list can open the link and use it. [Tracker, Phase 8] Status: **Met**, owner report 2026-12-18: an invited friend opened the live link and ran a search, "done no issue" (B14).
 
 ## 11. Risks
 
