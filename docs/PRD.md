@@ -83,7 +83,7 @@ Not in v1. The full "Later" list is in section 12.3.
 
 ### Search (Release A)
 
-- **FR-1.** The search box accepts any item text, not only gadgets. A query over 80 characters or an empty query does not start a search. [Decision] Status: Built.
+- **FR-1.** The search box accepts any item text, not only gadgets. The search box accepts at most 80 characters; an empty query does not start a search. A longer query typed directly into the web address is cut to its first 80 characters and searched; the page shows the query that was searched. [Decision] Status: Built.
 - **FR-2.** Searching any item shows Lazada results with the price at search time. The page shows once, under the Lazada results, a note that Lazada promos may lower the price at checkout. [Decision] Status: Built (local).
 - **FR-3.** Lazada items marked LazSelects (app-only) are not shown. [Decision] Status: Built.
 - **FR-4.** A Lazada result link opens the product with the variant whose price was shown (check: rice cooker shows ₱975 and opens the 1.4L variant). [Tracker] Status: Built.
