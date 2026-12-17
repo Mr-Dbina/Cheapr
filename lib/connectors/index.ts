@@ -2,6 +2,8 @@ import { MAX_QUERY_LENGTH } from '../query.ts'
 import { lazadaConnector } from './lazada.ts'
 import { shopifyConnector } from './shopify.ts'
 import { SHOPIFY_STORES } from './stores.ts'
+import { selectStores } from '../routing.ts'
+import type { StoreId } from '../types'
 import type { Connector, Listing, SearchAllResult, StoreError } from './types'
 
 const STORE_TIMEOUT_MS = 5000
@@ -9,7 +11,9 @@ const CACHE_TTL_MS = 60 * 60 * 1000
 const CACHE_MAX = 500
 
 /** One store failing or hanging never affects the others. Failed stores are not cached. */
-export function createSearchAll(connectors: Connector[], timeoutMs = STORE_TIMEOUT_MS) {
+/** select picks the stores to ask for a query (N3 routing); by default every connector is asked. */
+export function createSearchAll(connectors: Connector[], timeoutMs = STORE_TIMEOUT_MS,
+  select: (query: string, ids: StoreId[]) => StoreId[] = (_, ids) => ids) {
   // shortcut: in memory, so each server process has its own and a restart clears it. Use Supabase when it is added.
   const cache = new Map<string, { expires: number; listings: Listing[] }>()
 
@@ -35,17 +39,19 @@ export function createSearchAll(connectors: Connector[], timeoutMs = STORE_TIMEO
 
     const listings: Listing[] = []
     const errors: StoreError[] = []
-    const settled = await Promise.allSettled(connectors.map(c => searchStore(c, query)))
+    const chosen = select(query, connectors.map(c => c.storeId))
+    const asked = connectors.filter(c => chosen.includes(c.storeId))
+    const settled = await Promise.allSettled(asked.map(c => searchStore(c, query)))
     settled.forEach((r, i) => {
       if (r.status === 'fulfilled') return listings.push(...r.value)
       const e: unknown = r.reason
       const reason = e instanceof Error ? (e.name === 'TimeoutError' ? 'timeout' : e.message) : String(e)
-      console.warn(`[${connectors[i].storeId}] search failed: ${reason}`)
-      errors.push({ storeId: connectors[i].storeId, reason, ...(e instanceof Error && e.name === 'BlockedError' && { blocked: true as const }),
+      console.warn(`[${asked[i].storeId}] search failed: ${reason}`)
+      errors.push({ storeId: asked[i].storeId, reason, ...(e instanceof Error && e.name === 'BlockedError' && { blocked: true as const }),
         ...(e instanceof Error && e.name === 'LocalOnlyError' && { localOnly: true as const }) })
     })
     return { listings, errors }
   }
 }
 
-export const searchAll = createSearchAll([lazadaConnector, ...SHOPIFY_STORES.map(s => shopifyConnector(s))])
+export const searchAll = createSearchAll([lazadaConnector, ...SHOPIFY_STORES.map(s => shopifyConnector(s))], STORE_TIMEOUT_MS, selectStores)

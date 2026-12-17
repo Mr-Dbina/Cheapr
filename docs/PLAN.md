@@ -248,8 +248,16 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
   - **N2.** A 10-price check per new store in the A9 style, query terms chosen before running. A store ships only if it passes.
   - **N2 result (2026-12-17, `docs/N2-STORE-CHECK.md`):** done, run once, nothing shipped. PASS 10 of 10 (owner rule for N2; A9 passes at 9): Penshoppe, BENCH, Toby's Sports, Happy Skin. INSUFFICIENT, 0 priced checks: SM Home, Mandaue Foam, Robinsons Appliances (page reader found no price), Baby Company (page load aborted), Toy Kingdom, Southstar Drug, Pet Express (browser window closed, no page checked). None blocked. Relevance (informational) 9 or 10 of 10 everywhere except Robinsons Appliances 2 of 10.
   - **After N2 (proposed, not decided):** ship nothing until N3 (category routing); a relevance gate is proposed for N3; the owner chooses which PASS stores to ship.
-  - **N3.** Category routing: a search queries only stores whose category fits (a possible use of A10 Groq).
-  - **N4.** A fresh hold-out matching check per category.
+  - **N3, done 2026-12-17 (this commit; deterministic keywords, no Groq, decided by the assistant for the owner, who may overrule).** `lib/routing.ts`: `routeQuery` and `selectStores`, called in `createSearchAll` (shared by the local app and the worker) and in `everyStoreFailed`. Rule:
+    1. Lazada (category general) is always asked.
+    2. Shipped stores whose category the search names are asked (whole words, one trailing "s" or "es" dropped, no substring matches).
+    3. If step 2 adds no store, every shipped electronics store is asked.
+    4. No store twice; shipped-list order kept. With today's 5 shipped stores every search asks the same stores as before.
+    The keyword table (`CATEGORY_KEYWORDS`, plain data from general knowledge) is unverified by any accuracy measure; accuracy is measured in N4 with fresh queries chosen before running. `general` has no keywords; it is reached only by step 1.
+  - **N3b.** Ship the 4 PASS stores (Penshoppe, BENCH, Toby's Sports, Happy Skin): add them to `SHIPPED_STORE_IDS` and wire their Shopify settings into the live list, then an A11-style walkthrough on one query per category.
+  - **N4.** A fresh hold-out check of routing and matching per category, queries chosen before running.
+  - **N2b.** Re-check Toy Kingdom, Southstar Drug, Pet Express and Baby Company with the same terms and seed, because no page was loaded for them. Note: Robinsons Appliances had relevance 2 of 10.
+  - **Coverage line.** A line in the UI saying which stores were checked for a search.
   - **N5.** A read-only probe of research item 5 under the N0 rules.
   - **N6.** An owner decision on applying for Lazada Open Platform or affiliate access (terms and approval unchecked).
   - Grocery has no probed store. Shopify stock can lag, so price freshness must be shown.
