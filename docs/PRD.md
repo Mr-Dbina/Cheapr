@@ -137,7 +137,7 @@ Not in v1. The full "Later" list is in section 12.3.
 - **NFR-9.** Scraping is a terms-of-service gray area and can stop at any time. FR-14 is the response: stop and say so. [Spec]
 
 ### Security and layout
-- **NFR-10.** No secret key (database connection strings, Neon Auth cookie secret, Groq key) is sent to the browser. [Tracker, Phase 7] Status: **Unverified** (B11 not ticked). B11 scan: scratch-clone production build (`next build`, no `.env` present, 2026-12-18), `.next/static` scan of 15 JS files: 0 hits for database URLs (`postgres://`, `postgresql://`, `neondb`, `npg_`), `DATABASE_URL`, `SITE_DATABASE_URL`, `COOKIE_SECRET`, `NEON_AUTH_`, `GOOGLE_CLIENT_SECRET`, `SERVICE_ROLE`, `sk-`, `gsk_`, `GROQ_API_KEY`, JWTs and private keys; 4 hits for `AUTH_SECRET` in one chunk, all environment variable names (`BETTER_AUTH_SECRET` 2, `AUTH_SECRET` 2) in the better-auth client library, 0 with a value assigned; no `NEXT_PUBLIC_` variable in source. Vercel's build and runtime env vars were not inspected. Owner decides whether the name-only hits close B11.
+- **NFR-10.** No secret key (database connection strings, Neon Auth cookie secret, Groq key) is sent to the browser. [Tracker, Phase 7] Status: **Met** (owner-accepted 2026-12-18, B11 ticked; scope: the scratch-clone build scan only). B11 scan: scratch-clone production build (`next build`, no `.env` present, 2026-12-18), `.next/static` scan of 15 JS files: 0 hits for database URLs (`postgres://`, `postgresql://`, `neondb`, `npg_`), `DATABASE_URL`, `SITE_DATABASE_URL`, `COOKIE_SECRET`, `NEON_AUTH_`, `GOOGLE_CLIENT_SECRET`, `SERVICE_ROLE`, `sk-`, `gsk_`, `GROQ_API_KEY`, JWTs and private keys; 4 hits for `AUTH_SECRET` in one chunk, all environment variable names (`BETTER_AUTH_SECRET` 2, `AUTH_SECRET` 2) in the better-auth client library, 0 with a value assigned; no `NEXT_PUBLIC_` variable in source. The 4 hits are in `chunks\36h2c2av-kl9r.js`; the owner accepted them as no leak (0 secret values, 0 `NEXT_PUBLIC_` variables). Vercel's build output, the deployed bundle and Vercel's runtime env vars were not separately inspected.
 - **NFR-11.** Every page works at 390 px and 1440 px wide. [Spec] Status: Built for current pages.
 
 ## 9. Store coverage and honest limits
@@ -163,7 +163,7 @@ Not in v1. The full "Later" list is in section 12.3.
 - **R-2.** The public link depends on the PC for new searches. If the PC is off, only saved results work.
 - **R-3.** The promo gap makes Cheapr look more expensive than Lazada checkout for some items.
 - **R-4.** With any-item search, the gadget stores add little for most queries. Partly addressed by the Release N owner decision: 9 shipped stores across 5 categories (general, electronics, fashion, sports, beauty). Searches outside those categories are still mostly Lazada-only. Further expansion parked after v1.
-- **R-5.** Shopify stores may refuse requests from Vercel's servers (not checked).
+- **R-5.** Shopify stores may refuse requests from Vercel's servers. Superseded (P-11, B12 dropped 2026-12-15): the deployed site makes no store requests; the owner's PC worker makes all of them, so this risk no longer applies.
 - **R-6.** Scope: login, invite list, queue worker, saved results and deploy are about 2 to 3 days of the tracker's estimates on top of the current app. Handled by finishing Release A first.
 
 ## 12. Decisions and Later

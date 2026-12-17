@@ -240,7 +240,7 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
 ### v1: done when
 
 - **Done when (v1 = Release A + B, `docs/PRD.md`):** FR-1 to FR-23 built and checked on the deployed site (B13); SM-1 90% or more (now 6 / 7 = 85.7%, misses accepted), SM-2 Lazada 8 of 8, SM-3 9 of 10 prices per shipped Shopify store; SM-4 and SM-5 (an invited friend uses the link, B14).
-- Open on 2026-12-18 (owner live checks in `docs/TRACKER.md`): B11 build-scan decision, FR-18 6-hour reuse, NFR-1, NFR-4, NFR-5, B14 / SM-4 / SM-5.
+- Open on 2026-12-18 (owner live checks in `docs/TRACKER.md`): FR-18 6-hour reuse, NFR-1, NFR-4, NFR-5, B14 / SM-4 / SM-5. B11 done 2026-12-18 (owner accepted the scratch-clone build scan; Vercel env vars not inspected).
 
 ### Release N: universal store coverage (parked after v1)
 
