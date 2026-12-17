@@ -262,6 +262,7 @@ Every step names the FRs it serves. Steps marked "check" confirm built work and 
     Price match not confirmed: all 3 cheapest rows were Lazada and each product page showed no price text in the headless browser (no reload). No new-store page was opened.
   - **N3c, done 2026-12-17.** `selectStores` (`lib/routing.ts`) keeps only `SHIPPED_STORE_IDS` before routing, so live search (local app and worker) never requests Beyond the Box or the 7 candidates; the `shippedOnly` hide step stays as a safety net. Tests with made-up data; no live request.
   - **N4.** A fresh hold-out check of routing and matching per category, queries chosen before running.
+    Frozen query set (12 queries, expected stores, rubric) in `docs/N4-QUERIES.md`, 2026-12-17: awaiting owner approval and the live run.
   - **Lazada page price (found in N3b).** Lazada product pages showed no price in the walkthrough browser, so the link-click price check cannot be done there. **Proposed:** owner checks one link by hand, or a reader for Lazada pages.
   - **N2b.** Re-check Toy Kingdom, Southstar Drug, Pet Express and Baby Company with the same terms and seed, because no page was loaded for them. Note: Robinsons Appliances had relevance 2 of 10.
   - **Coverage line.** A line in the UI saying which stores were checked for a search.
